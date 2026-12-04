@@ -1,0 +1,120 @@
+import json
+
+import requests
+from django.http import JsonResponse
+from django.shortcuts import render
+from django.views.decorators.csrf import csrf_exempt
+from django.views.decorators.http import require_POST
+
+from . import budget, itinerary, recommender
+from .geo import haversine
+from .models import Destination, Place
+from .scoring import FOOD
+
+UA = {"User-Agent": "SmartTravelDiscovery/1.0 (college project)"}
+
+
+def index(request):
+    return render(request, "index.html")
+
+
+def _origin(src):
+    try:
+        return float(src.get("lat")), float(src.get("lng"))
+    except (TypeError, ValueError):
+        return None
+
+
+def _json(request):
+    try:
+        return json.loads(request.body or "{}")
+    except ValueError:
+        return {}
+
+
+def serialize(p, origin=None):
+    d = dict(id=p.id, name=p.name, category=p.category, lat=p.lat, lng=p.lng, cuisine=p.cuisine,
+             hours=p.opening_hours, website=p.website, description=p.description, image=p.image_url,
+             hidden_gem=p.is_hidden_gem, why=p.gem_reason,
+             source_url=f"https://www.openstreetmap.org/{p.osm_type}/{p.osm_id}")
+    if origin:
+        d["distance_km"] = round(haversine(origin[0], origin[1], p.lat, p.lng), 1)
+    return d
+
+
+def api_destinations(request):
+    return JsonResponse({"destinations": [
+        dict(slug=d.slug, name=d.name, lat=d.lat, lng=d.lng, count=d.places.count(), style=d.style, tagline=d.tagline,
+             bounds=[[d.south, d.west], [d.north, d.east]]) for d in Destination.objects.order_by("id")]})
+
+
+def api_places(request):
+    g = request.GET
+    qs = Place.objects.filter(destination__slug=g.get("destination", "goa"))
+    if g.get("category"):
+        qs = qs.filter(category__in=g["category"].split(","))
+    if g.get("gem") == "hidden":
+        qs = qs.filter(is_hidden_gem=True)
+    elif g.get("gem") == "popular":
+        qs = qs.filter(is_hidden_gem=False)
+    if g.get("q"):
+        qs = qs.filter(name__icontains=g["q"])
+    origin = _origin(g)
+    data = [serialize(p, origin) for p in qs]
+    if origin:
+        data.sort(key=lambda d: d["distance_km"])
+    return JsonResponse({"places": data})
+
+
+def api_geocode(request):
+    q = request.GET.get("q", "").strip()
+    if not q:
+        return JsonResponse({"results": []})
+    try:
+        r = requests.get("https://nominatim.openstreetmap.org/search", headers=UA, timeout=10,
+                         params={"q": q, "format": "json", "limit": 5})
+        r.raise_for_status()
+        rows = r.json()
+    except (requests.RequestException, ValueError):
+        return JsonResponse({"error": "Place search is unavailable right now. Try again shortly."}, status=502)
+    return JsonResponse({"results": [{"name": x["display_name"], "lat": float(x["lat"]), "lng": float(x["lon"])} for x in rows]})
+
+
+@csrf_exempt
+@require_POST
+def api_recommend(request):
+    b = _json(request)
+    qs = Place.objects.filter(destination__slug=b.get("destination", "goa"))
+    origin = _origin(b)
+    sights, food = recommender.recommend(list(qs), b.get("interests", []), float(b.get("hidden_pref", 0.5)))
+    pack = lambda rows: [dict(serialize(p, origin), score=round(s, 2), reasons=w) for p, s, w in rows]
+    return JsonResponse({"sights": pack(sights), "food": pack(food)})
+
+
+@csrf_exempt
+@require_POST
+def api_itinerary(request):
+    b = _json(request)
+    qs = Place.objects.filter(destination__slug=b.get("destination", "goa"))
+    days = max(1, min(int(b.get("days", 2) or 2), 10))
+    chosen = list(qs.filter(id__in=b.get("place_ids", [])))
+    if not chosen:
+        return JsonResponse({"days": []})
+    plan = itinerary.plan(chosen, list(qs.filter(category__in=FOOD)), days)
+    return JsonResponse({"days": [dict(day=i + 1, km=d["km"], places=[dict(serialize(p), suggested=s) for p, s in d["places"]])
+                                  for i, d in enumerate(plan)]})
+
+
+@csrf_exempt
+@require_POST
+def api_budget(request):
+    b = _json(request)
+    try:
+        days = max(1, min(int(b.get("days", 3)), 30))
+        travelers = max(1, min(int(b.get("travelers", 2)), 20))
+        total = float(b["total_budget"]) if b.get("total_budget") else None
+    except (TypeError, ValueError):
+        return JsonResponse({"error": "Please enter valid numbers."}, status=400)
+    slug = b.get("destination", "goa")
+    d = Destination.objects.filter(slug=slug).first()
+    return JsonResponse(budget.estimate(days, travelers, b.get("level", "mid"), total, slug, d.name if d else slug))

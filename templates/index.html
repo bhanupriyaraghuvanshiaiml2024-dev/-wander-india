@@ -1,0 +1,1095 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wander India: find places beyond the postcards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<style>
+:root{--ink:#14213d;--blue:#1d4e89;--palm:#2f7d4f;--gold:#e0a800;--bg:#f3f6f9;--card:#fff;--line:#dbe3ec;--mute:#5b6b7f}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:Figtree,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:15px}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,sans-serif;margin:0}
+.app{display:grid;grid-template-columns:440px 1fr;height:100vh}
+.side{display:flex;flex-direction:column;background:var(--bg);border-right:1px solid var(--line);min-height:0}
+.head{padding:16px 18px 0}
+.head h1{font-size:26px;letter-spacing:-.5px}
+.head p{margin:2px 0 10px;color:var(--mute)}
+.tabs{display:flex;gap:4px;padding:0 14px;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;border:0;background:none;padding:10px 4px;font:600 14px Figtree;color:var(--mute);cursor:pointer;border-bottom:3px solid transparent}
+.tabs button.on{color:var(--blue);border-color:var(--blue)}
+.body{flex:1;overflow:auto;padding:14px 16px 40px}
+.map{height:100%;width:100%}
+.mapwrap{position:relative;min-height:0}
+input,select{font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);width:100%}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-weight:600}
+.btn.alt{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+.btn.sm{padding:6px 10px;font-size:13px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px}
+.box h3{font-size:16px;margin-bottom:6px}
+.mute{color:var(--mute);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:500}
+.pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:10px 0}
+.seg button{flex:1;border:0;background:#fff;padding:8px;font-weight:600;color:var(--mute)}
+.seg button.on{background:var(--blue);color:#fff}
+.card{display:flex;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:8px;cursor:pointer;align-items:center}
+.card:hover{border-color:var(--blue)}
+.card img,.ph{width:64px;height:64px;border-radius:8px;object-fit:cover;flex:none;background:#e8eef5;display:grid;place-items:center;font-size:26px}
+.cb{flex:1;min-width:0}
+.t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin-top:3px}
+.chip{color:#fff;border-radius:6px;padding:1px 7px;font-weight:600}
+.gem{background:#fff4cc;color:#7a5a00;border-radius:6px;padding:1px 7px;font-weight:600}
+.add{width:34px;height:34px;border-radius:50%;border:1px solid var(--blue);background:#fff;color:var(--blue);font-size:18px;flex:none}
+.add.on{background:var(--palm);border-color:var(--palm);color:#fff}
+.detail{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:14px}
+.detail img{width:100%;height:170px;object-fit:cover;display:block}
+.detail .ph{width:100%;height:90px;border-radius:0}
+.detail .in{padding:12px 14px}
+.detail p{margin:8px 0;line-height:1.5}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.links a{color:var(--blue);font-weight:600;font-size:13.5px}
+.err{background:#fde8e6;color:#8a1c12;border-radius:8px;padding:9px 12px;margin-bottom:12px;font-size:14px}
+.empty{text-align:center;color:var(--mute);padding:24px 10px}
+.day h3{margin:14px 0 8px}
+table{width:100%;border-collapse:collapse}
+td{padding:6px 0;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.tag-est{background:#fff4cc;color:#7a5a00;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:600}
+label.f{display:block;font-weight:600;font-size:13.5px;margin:10px 0 4px}
+.leaflet-container{font-family:Figtree,sans-serif}
+@media(max-width:860px){
+ .app{grid-template-columns:1fr;grid-template-rows:42vh 1fr;height:100vh}
+ .mapwrap{order:-1}
+ .side{border-right:0}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.24.7/babel.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+{% verbatim %}
+<script type="text/babel">
+
+const {useState,useEffect,useRef}=React;
+
+const CATS={
+temple:["Temple / shrine","#b5462a","🛕"],
+ghat:["Ghat","#2a6f97","🪔"],
+beach:["Beach","#1d7fb8","🏖️"],
+waterfall:["Waterfall","#0e9aa7","💧"],
+fort:["Fort","#8a5a1f","🏰"],
+heritage:["Heritage","#9c6b14","🏛️"],
+viewpoint:["Viewpoint","#6b4fbb","🌄"],
+nature:["Nature","#2f7d4f","🌿"],
+attraction:["Attraction","#c0392b","📍"],
+restaurant:["Restaurant","#d9731a","🍽️"],
+cafe:["Cafe","#7a4a2b","☕"],
+street_food:["Street food","#c2185b","🌮"],
+market:["Market","#a23b8c","🛍️"]
+};
+
+const INTERESTS=[
+["spiritual","🙏 Spiritual"],
+["nature","🌿 Nature"],
+["adventure","🧗 Adventure"],
+["history","🏰 History"],
+["culture","🎭 Culture"],
+["beaches","🏖️ Beaches"],
+["food","🍽️ Food"],
+["shopping","🛍️ Shopping"]
+];
+
+const inr=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+
+async function api(path,body){
+  const r=await fetch(path,body?{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(body)
+  }:undefined);
+
+  const j=await r.json().catch(()=>({}));
+
+  if(!r.ok) throw new Error(j.error||("Server error "+r.status));
+
+  return j;
+}
+
+function hav(a,b,c,d){
+  const R=6371,p=Math.PI/180,
+  x=Math.sin((c-a)*p/2)**2+
+  Math.cos(a*p)*Math.cos(c*p)*Math.sin((d-b)*p/2)**2;
+
+  return 2*R*Math.asin(Math.sqrt(x));
+}
+
+const gmaps=(p,o)=>
+  "https://www.google.com/maps/dir/?api=1&destination="+
+  p.lat+","+p.lng+
+  (o?"&origin="+o.lat+","+o.lng:"");
+
+function MapView({places,sel,onSel,origin,center,bounds}){
+
+  const el=useRef(),map=useRef(),layer=useRef(),me=useRef();
+
+  useEffect(()=>{
+    map.current=L.map(el.current).setView(center,10);
+
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{
+      maxZoom:19,
+      attribution:"&copy; OpenStreetMap contributors"
+    }).addTo(map.current);
+
+    layer.current=L.layerGroup().addTo(map.current);
+
+    setTimeout(()=>map.current.invalidateSize(),200);
+  },[]);
+
+  useEffect(()=>{
+    layer.current.clearLayers();
+
+    places.forEach(p=>{
+      const c=CATS[p.category]||CATS.attraction;
+
+      L.circleMarker([p.lat,p.lng],{
+        radius:p.hidden_gem?9:7,
+        color:p.hidden_gem?"#e0a800":"#fff",
+        weight:p.hidden_gem?3:1.5,
+        fillColor:c[1],
+        fillOpacity:.95
+      })
+      .addTo(layer.current)
+      .bindTooltip(p.name)
+      .on("click",()=>onSel(p));
+    });
+  },[places]);
+
+  useEffect(()=>{
+    if(bounds)map.current.fitBounds(bounds);
+    else map.current.setView(center,10);
+  },[center[0],center[1]]);
+
+  useEffect(()=>{
+    if(sel)map.current.flyTo(
+      [sel.lat,sel.lng],
+      Math.max(map.current.getZoom(),13)
+    );
+  },[sel]);
+
+  useEffect(()=>{
+    if(me.current){
+      me.current.remove();
+      me.current=null;
+    }
+
+    if(origin){
+      me.current=L.marker([origin.lat,origin.lng])
+        .addTo(map.current)
+        .bindTooltip(origin.label||"Start");
+    }
+  },[origin]);
+
+  return <div ref={el} className="map" role="application" aria-label="Map of places"/>;
+}
+
+function Card({p,onSel,inTrip,toggle}){
+
+  const c=CATS[p.category]||CATS.attraction;
+
+  return <div className="card" onClick={()=>onSel(p)}>
+
+    {p.image?
+      <img src={p.image} loading="lazy" alt=""
+        onError={e=>{e.target.style.display="none"}}/>:
+      <div className="ph">{c[2]}</div>
+    }
+
+    <div className="cb">
+      <div className="t">{p.name}</div>
+
+      <div className="m">
+        <span className="chip" style={{background:c[1]}}>{c[0]}</span>
+
+        {p.hidden_gem&&<span className="gem">💎 Hidden gem</span>}
+
+        {p.distance_km!=null&&<span>{p.distance_km} km away</span>}
+      </div>
+
+      {p.reasons&&<div className="m">{p.reasons.join(", ")}</div>}
+    </div>
+
+    <button
+      className={"add"+(inTrip?" on":"")}
+      aria-label={inTrip?"Remove from trip":"Add to trip"}
+      onClick={e=>{
+        e.stopPropagation();
+        toggle(p);
+      }}
+    >
+      {inTrip?"✓":"+"}
+    </button>
+  </div>;
+}
+
+function Detail({p,onClose,inTrip,toggle,origin}){
+
+  const c=CATS[p.category]||CATS.attraction;
+
+  return <div className="detail">
+
+    {p.image?
+      <img src={p.image} alt={p.name}
+        onError={e=>{e.target.style.display="none"}}/>:
+      <div className="ph">{c[2]}</div>
+    }
+
+    <div className="in">
+
+      <div className="row" style={{justifyContent:"space-between"}}>
+        <h2 style={{fontSize:20}}>{p.name}</h2>
+        <button className="btn alt sm" onClick={onClose}>Close</button>
+      </div>
+
+      <div className="m">
+        <span className="chip" style={{background:c[1]}}>{c[0]}</span>
+
+        {p.hidden_gem&&<span className="gem">💎 Hidden gem</span>}
+
+        {p.distance_km!=null&&
+          <span>{p.distance_km} km straight-line from {origin?origin.label:"you"}</span>
+        }
+      </div>
+
+      <p>{p.description||"No description available in open data for this place."}</p>
+
+      {p.why&&<p><b>Why it stands out:</b> {p.why}</p>}
+
+      {p.cuisine&&<p><b>Cuisine:</b> {p.cuisine.replace(/;/g,", ")}</p>}
+
+      {p.hours&&<p><b>Opening hours:</b> {p.hours}</p>}
+
+      <p className="mute">Ratings and reviews: none available in open data, so none are shown.</p>
+
+      <div className="links">
+        <button className="btn sm" onClick={()=>toggle(p)}>
+          {inTrip?"Remove from trip":"Add to trip"}
+        </button>
+
+        <a href={gmaps(p,origin)} target="_blank" rel="noopener">Open in Google Maps</a>
+
+        {p.website&&<a href={p.website} target="_blank" rel="noopener">Website</a>}
+
+        <a href={p.source_url} target="_blank" rel="noopener">OpenStreetMap</a>
+      </div>
+
+    </div>
+  </div>;
+}
+
+function LocationBox({origin,setOrigin,dest}){
+
+  const [text,setText]=useState(""),
+  [msg,setMsg]=useState(""),
+  [opts,setOpts]=useState([]);
+
+  const locate=()=>{
+
+    if(!navigator.geolocation){
+      setMsg("This browser can't share location. Type a starting place instead.");
+      return;
+    }
+
+    setMsg("Waiting for your permission…");
+
+    navigator.geolocation.getCurrentPosition(
+
+      p=>{
+        setOrigin({
+          lat:p.coords.latitude,
+          lng:p.coords.longitude,
+          label:"your location"
+        });
+
+        setMsg("");
+        setOpts([]);
+      },
+
+      e=>setMsg("Couldn't get your location ("+e.message+"). Type a starting place instead."),
+
+      {timeout:10000}
+    );
+  };
+
+  const search=async()=>{
+
+    if(!text.trim())return;
+
+    try{
+      const d=await api("/api/geocode?q="+encodeURIComponent(text));
+
+      setOpts(d.results);
+      setMsg(d.results.length?"":"No match. Try a nearby city name.");
+    }
+
+    catch(e){
+      setMsg(e.message);
+    }
+  };
+
+  const km=origin&&dest?
+    Math.round(hav(origin.lat,origin.lng,dest.lat,dest.lng)):null;
+
+  return <div className="box">
+
+    <h3>Planning to come, or already here?</h3>
+
+    <p className="mute" style={{margin:"0 0 8px"}}>
+      Location is optional. We only ask when you tap the button, and we don't store it.
+    </p>
+
+    <div className="row">
+      <button className="btn" onClick={locate}>
+        I'm in {dest?dest.name:"the area"}: use my location
+      </button>
+    </div>
+
+    <label className="f" htmlFor="start">Or type where you're starting from</label>
+
+    <div className="row" style={{flexWrap:"nowrap"}}>
+      <input id="start" value={text}
+        placeholder="e.g. Pune"
+        onChange={e=>setText(e.target.value)}
+        onKeyDown={e=>e.key==="Enter"&&search()}
+      />
+
+      <button className="btn alt" onClick={search}>Find</button>
+    </div>
+
+    {msg&&<p className="mute">{msg}</p>}
+
+    {opts.map((o,i)=>
+      <div key={i} className="card"
+        onClick={()=>{
+          setOrigin({
+            lat:o.lat,
+            lng:o.lng,
+            label:o.name.split(",")[0]
+          });
+          setOpts([]);
+        }}>
+        <div className="cb">
+          <div className="t">{o.name}</div>
+        </div>
+      </div>
+    )}
+
+    {origin&&
+      <p style={{margin:"8px 0 0"}}>
+        Starting from <b>{origin.label}</b>
+        {km!=null&&<>
+          · about <b>{km} km</b> to {dest.name} in a straight line (by road it will be longer)
+        </>}
+
+        <button className="btn alt sm" onClick={()=>setOrigin(null)}>Clear</button>
+      </p>
+    }
+
+  </div>;
+}
+
+function Discover({dest,places,filters,setFilters,origin,setOrigin,sel,setSel,trip,toggle}){
+
+  const setCat=c=>setFilters(f=>({
+    ...f,
+    cats:f.cats.includes(c)?
+      f.cats.filter(x=>x!==c):
+      [...f.cats,c]
+  }));
+
+  const inTrip=p=>trip.some(t=>t.id===p.id);
+
+  return <>
+
+    <LocationBox origin={origin} setOrigin={setOrigin} dest={dest}/>
+
+    {sel&&
+      <Detail p={sel}
+        onClose={()=>setSel(null)}
+        inTrip={inTrip(sel)}
+        toggle={toggle}
+        origin={origin}/>
+    }
+
+    <input aria-label="Search places"
+      placeholder={"Search places in "+(dest?dest.name:"India")}
+      value={filters.q}
+      onChange={e=>setFilters({...filters,q:e.target.value})}
+    />
+
+    <div className="seg" role="group" aria-label="Popularity">
+      {[["all","All"],["popular","Popular"],["hidden","💎 Hidden gems"]].map(([k,l])=>
+        <button key={k}
+          className={filters.gem===k?"on":""}
+          onClick={()=>setFilters({...filters,gem:k})}>
+          {l}
+        </button>
+      )}
+    </div>
+
+    <div className="chips">
+      {Object.entries(CATS).map(([k,v])=>
+        <button key={k}
+          className={"pill"+(filters.cats.includes(k)?" on":"")}
+          onClick={()=>setCat(k)}>
+          {v[2]} {v[0]}
+        </button>
+      )}
+    </div>
+
+    <p className="mute">
+      {places.length} places
+      {places.length>80?" (showing the first 80, use filters to narrow)":""}
+    </p>
+
+    {places.length===0?
+      <div className="empty">No places match. Clear a filter or search a different name.</div>:
+      places.slice(0,80).map(p=>
+        <Card key={p.id} p={p}
+          onSel={setSel}
+          inTrip={inTrip(p)}
+          toggle={toggle}/>
+      )
+    }
+
+  </>;
+}
+
+function ForYou({dest,origin,prefs,setPrefs,level,setLevel,days,trip,toggle,setSel,setErr,setTab,setTrip}){
+
+  const [res,setRes]=useState(null),
+  [busy,setBusy]=useState(false);
+
+  const inTrip=p=>trip.some(t=>t.id===p.id);
+
+  const flip=k=>setPrefs(p=>({
+    ...p,
+    interests:p.interests.includes(k)?
+      p.interests.filter(x=>x!==k):
+      [...p.interests,k]
+  }));
+
+  const go=async()=>{
+
+    if(!prefs.interests.length){
+      setErr("Pick at least one interest first.");
+      return;
+    }
+
+    setBusy(true);
+    setErr("");
+
+    try{
+      setRes(await api("/api/recommend",{
+        destination:dest.slug,
+        interests:prefs.interests,
+        hidden_pref:prefs.hidden,
+        lat:origin&&origin.lat,
+        lng:origin&&origin.lng
+      }));
+    }
+
+    catch(e){
+      setErr("Recommendations failed: "+e.message);
+    }
+
+    setBusy(false);
+  };
+
+  const addAll=()=>{
+    const pick=res.sights.slice(0,days*3).concat(res.food.slice(0,days));
+
+    setTrip(t=>[
+      ...t,
+      ...pick.filter(p=>!t.some(x=>x.id===p.id))
+    ]);
+
+    setTab("trip");
+  };
+
+  return <>
+
+    <div className="box">
+      <h3>What do you enjoy?</h3>
+
+      <div className="chips">
+        {INTERESTS.map(([k,l])=>
+          <button key={k}
+            className={"pill"+(prefs.interests.includes(k)?" on":"")}
+            onClick={()=>flip(k)}>
+            {l}
+          </button>
+        )}
+      </div>
+
+      <label className="f" htmlFor="hp">Famous spots ↔ Hidden gems</label>
+
+      <input id="hp" type="range" min="0" max="1" step="0.1"
+        value={prefs.hidden}
+        onChange={e=>setPrefs({...prefs,hidden:+e.target.value})}
+      />
+
+      <div className="row" style={{marginTop:6}}>
+        <div style={{flex:1}}>
+          <label className="f" htmlFor="dy">Days</label>
+          <input id="dy" type="number" min="1" max="10"
+            value={days} readOnly/>
+        </div>
+
+        <div style={{flex:1}}>
+          <label className="f" htmlFor="lv">Budget style</label>
+          <select id="lv" value={level}
+            onChange={e=>setLevel(e.target.value)}>
+            <option value="budget">Budget</option>
+            <option value="mid">Comfortable</option>
+            <option value="premium">Premium</option>
+          </select>
+        </div>
+      </div>
+
+      <div style={{marginTop:12}}>
+        <button className="btn" onClick={go} disabled={busy}>
+          {busy?"Finding…":"Show my picks"}
+        </button>
+      </div>
+    </div>
+
+    {res&&<>
+      {res.sights.length===0&&res.food.length===0&&
+        <div className="empty">No matches yet for those interests.</div>
+      }
+
+      {res.sights.length>0&&<>
+        <h3 style={{margin:"6px 0 8px"}}>Places for you</h3>
+        {res.sights.map(p=>
+          <Card key={p.id} p={p}
+            onSel={q=>setSel(q)}
+            inTrip={inTrip(p)}
+            toggle={toggle}/>
+        )}
+      </>}
+
+      {res.food.length>0&&<>
+        <h3 style={{margin:"14px 0 8px"}}>Food for you</h3>
+        {res.food.map(p=>
+          <Card key={p.id} p={p}
+            onSel={q=>setSel(q)}
+            inTrip={inTrip(p)}
+            toggle={toggle}/>
+        )}
+      </>}
+
+      {(res.sights.length>0||res.food.length>0)&&
+        <button className="btn" onClick={addAll}>
+          Build a {days}-day plan from these picks
+        </button>
+      }
+    </>}
+
+  </>;
+}
+
+function Trip({dest,trip,toggle,plan,days,setDays,travelers,setTravelers,level,setLevel,total,setTotal,budget,setSel,clear}){
+
+  const tooMany=trip.length>days*6;
+
+  return <>
+
+    <div className="box">
+      <h3>Your trip</h3>
+
+      <div className="row">
+        <div style={{flex:1}}>
+          <label className="f" htmlFor="d2">Days</label>
+          <input id="d2" type="number" min="1" max="10"
+            value={days}
+            onChange={e=>setDays(Math.max(1,Math.min(10,+e.target.value||1)))}/>
+        </div>
+
+        <div style={{flex:1}}>
+          <label className="f" htmlFor="tv">Travellers</label>
+          <input id="tv" type="number" min="1" max="20"
+            value={travelers}
+            onChange={e=>setTravelers(Math.max(1,Math.min(20,+e.target.value||1)))}/>
+        </div>
+      </div>
+
+      {trip.length===0?
+        <div className="empty">Nothing here yet. Tap + on any place in Discover or For You.</div>:
+        <>
+          <p className="mute">
+            {trip.length} places saved. Days are grouped by how close places are to each other.
+          </p>
+
+          {tooMany&&
+            <div className="err">That's a lot for {days} day(s). Remove a few places or add days.</div>
+          }
+
+          <button className="btn alt sm" onClick={clear}>Clear all</button>
+        </>
+      }
+    </div>
+
+    {plan.map(d=>
+      <div className="day" key={d.day}>
+        <h3>Day {d.day}
+          <span className="mute" style={{fontWeight:400}}>
+            about {d.km} km between stops
+          </span>
+        </h3>
+
+        {d.places.map(p=>
+          <div key={p.id}>
+            <Card p={p} onSel={setSel}
+              inTrip={trip.some(t=>t.id===p.id)}
+              toggle={q=>toggle(q)}/>
+
+            {p.suggested&&
+              <p className="mute" style={{margin:"-4px 0 8px 6px"}}>
+                Suggested meal stop near this day's route. Tap + to keep it.
+              </p>
+            }
+          </div>
+        )}
+      </div>
+    )}
+
+    <div className="box" style={{marginTop:16}}>
+      <h3>Budget <span className="tag-est">Estimate, not verified</span></h3>
+
+      <div className="row">
+        <div style={{flex:1}}>
+          <label className="f" htmlFor="bl">Style</label>
+          <select id="bl" value={level}
+            onChange={e=>setLevel(e.target.value)}>
+            <option value="budget">Budget</option>
+            <option value="mid">Comfortable</option>
+            <option value="premium">Premium</option>
+          </select>
+        </div>
+
+        <div style={{flex:1}}>
+          <label className="f" htmlFor="tb">Your total budget (₹)</label>
+          <input id="tb" type="number" min="0"
+            placeholder="optional"
+            value={total}
+            onChange={e=>setTotal(e.target.value)}/>
+        </div>
+      </div>
+
+      {budget?<>
+        <table style={{marginTop:10}}>
+          <tbody>
+            {Object.entries(budget.items).map(([k,v])=>
+              <tr key={k}>
+                <td>{k}</td>
+                <td>{inr(v.low)} – {inr(v.high)}</td>
+              </tr>
+            )}
+
+            <tr>
+              <td><b>Total ({budget.level_name})</b></td>
+              <td><b>{inr(budget.total.low)} – {inr(budget.total.high)}</b></td>
+            </tr>
+          </tbody>
+        </table>
+
+        {budget.fit==="within"&&
+          <p style={{color:"#1f6b3d"}}><b>Your budget covers this estimate.</b></p>
+        }
+
+        {budget.fit==="tight"&&
+          <p style={{color:"#8a5a00"}}>
+            <b>Tight:</b> it covers the middle estimate but not the high end.
+          </p>
+        }
+
+        {budget.fit==="over"&&
+          <p style={{color:"#8a1c12"}}>
+            <b>Over budget:</b> about {inr(budget.total.estimate-budget.total_budget)} short at this style. Try fewer days or the Budget style.
+          </p>
+        }
+
+        <p className="mute">
+          {budget.note} Accommodation counts {Math.max(days-1,0)} night(s), 2 people per room.
+        </p>
+      </>:<p className="mute">Calculating…</p>}
+
+    </div>
+  </>;
+}
+
+function App(){
+
+  const [dest,setDest]=useState(null),
+  [dests,setDests]=useState([]),
+  [tab,setTab]=useState("discover"),
+  [places,setPlaces]=useState([]),
+  [err,setErr]=useState("");
+
+  const [filters,setFilters]=useState({
+    q:"",
+    cats:[],
+    gem:"all"
+  });
+
+  const [origin,setOrigin]=useState(null),
+  [sel,setSel]=useState(null);
+
+  const [trip,setTrip]=useState(()=>{
+    try{
+      return JSON.parse(localStorage.getItem("trip")||"[]");
+    }catch(e){
+      return [];
+    }
+  });
+
+  const [days,setDays]=useState(3),
+  [travelers,setTravelers]=useState(2),
+  [level,setLevel]=useState("mid"),
+  [total,setTotal]=useState("");
+
+  const [prefs,setPrefs]=useState({
+    interests:[],
+    hidden:0.6
+  });
+
+  const [plan,setPlan]=useState([]),
+  [budget,setBudget]=useState(null);
+
+  useEffect(()=>{
+    api("/api/destinations").then(d=>{
+
+      if(!d.destinations.length){
+        setErr("No destinations yet. Run: python manage.py ingest all");
+      }else{
+        setDests(d.destinations);
+
+        let saved=null;
+
+        try{
+          saved=localStorage.getItem("tripDest");
+        }catch(e){}
+
+        setDest(
+          d.destinations.find(x=>x.slug===saved)||d.destinations[0]
+        );
+      }
+
+    }).catch(e=>setErr("Can't reach the server: "+e.message));
+
+  },[]);
+
+  useEffect(()=>{
+
+    if(!dest)return;
+
+    const t=setTimeout(()=>{
+
+      const p=new URLSearchParams({
+        destination:dest.slug
+      });
+
+      if(filters.q)p.set("q",filters.q);
+
+      if(filters.cats.length)p.set("category",filters.cats.join(","));
+
+      if(filters.gem!=="all")p.set("gem",filters.gem);
+
+      if(origin){
+        p.set("lat",origin.lat);
+        p.set("lng",origin.lng);
+      }
+
+      api("/api/places?"+p)
+        .then(d=>{
+          setPlaces(d.places);
+          setErr("");
+        })
+        .catch(e=>setErr("Couldn't load places: "+e.message));
+
+    },250);
+
+    return()=>clearTimeout(t);
+
+  },[dest,filters,origin]);
+
+  useEffect(()=>{
+    try{
+      localStorage.setItem("trip",JSON.stringify(trip));
+    }catch(e){}
+  },[trip]);
+
+  useEffect(()=>{
+    try{
+      if(dest)localStorage.setItem("tripDest",dest.slug);
+    }catch(e){}
+  },[dest]);
+
+  const pick=d=>{
+
+    if(!dest||d.slug===dest.slug)return;
+
+    if(trip.length&&!window.confirm("Switching destination clears your current trip. Continue?"))return;
+
+    setTrip([]);
+    setPlan([]);
+    setSel(null);
+    setFilters({
+      q:"",
+      cats:[],
+      gem:"all"
+    });
+    setDest(d);
+  };
+
+  useEffect(()=>{
+
+    if(!dest)return;
+
+    if(!trip.length){
+      setPlan([]);
+      return;
+    }
+
+    const t=setTimeout(()=>
+      api("/api/itinerary",{
+        destination:dest.slug,
+        place_ids:trip.map(p=>p.id),
+        days
+      })
+      .then(d=>setPlan(d.days))
+      .catch(e=>setErr("Couldn't build the plan: "+e.message)),
+      300
+    );
+
+    return()=>clearTimeout(t);
+
+  },[dest,trip,days]);
+
+  useEffect(()=>{
+
+    if(!dest)return;
+
+    const t=setTimeout(()=>
+      api("/api/budget",{
+        destination:dest.slug,
+        days,
+        travelers,
+        level,
+        total_budget:total||null
+      })
+      .then(setBudget)
+      .catch(e=>setErr(e.message)),
+      250
+    );
+
+    return()=>clearTimeout(t);
+
+  },[dest,days,travelers,level,total]);
+
+  const toggle=p=>setTrip(t=>
+    t.some(x=>x.id===p.id)?
+      t.filter(x=>x.id!==p.id):
+      [...t,p]
+  );
+
+  const mapPlaces=tab==="trip"&&trip.length?trip:places;
+
+  const common={
+    dest,
+    trip,
+    toggle,
+    setSel
+  };
+
+  return <div className="app">
+
+    <aside className="side">
+
+      <div className="head">
+
+        <h1>Wander {dest?dest.name:"India"}</h1>
+
+        <p>
+          {dest&&dest.tagline?
+            dest.tagline:
+            "Find places beyond the postcards."
+          }
+        </p>
+
+        {[
+          ["traditional","🛕 Traditional"],
+          ["leisure","🏖️ Leisure"]
+        ].map(([g,l])=>{
+
+          const list=dests.filter(x=>x.style===g);
+
+          return list.length?
+            <div key={g} style={{marginBottom:8}}>
+
+              <div className="mute" style={{fontSize:12,marginBottom:4}}>
+                {l}
+              </div>
+
+              <div className="chips" style={{margin:0}}>
+                {list.map(x=>
+                  <button key={x.slug}
+                    className={"pill"+(dest&&dest.slug===x.slug?" on":"")}
+                    onClick={()=>pick(x)}>
+                    {x.name}
+                  </button>
+                )}
+              </div>
+
+            </div>:null;
+
+        })}
+
+      </div>
+
+      <div className="tabs" role="tablist">
+
+        {[
+          ["discover","Discover"],
+          ["foryou","For you"],
+          ["trip","My trip ("+trip.length+")"]
+        ].map(([k,l])=>
+          <button key={k}
+            role="tab"
+            aria-selected={tab===k}
+            className={tab===k?"on":""}
+            onClick={()=>setTab(k)}>
+            {l}
+          </button>
+        )}
+
+      </div>
+
+      <div className="body">
+
+        {err&&<div className="err" role="alert">{err}</div>}
+
+        {tab==="discover"&&
+          <Discover
+            {...common}
+            places={places}
+            filters={filters}
+            setFilters={setFilters}
+            origin={origin}
+            setOrigin={setOrigin}
+            sel={sel}
+          />
+        }
+
+        {tab==="foryou"&&<>
+          {sel&&
+            <Detail p={sel}
+              onClose={()=>setSel(null)}
+              inTrip={trip.some(t=>t.id===sel.id)}
+              toggle={toggle}
+              origin={origin}/>
+          }
+
+          {dest&&
+            <ForYou
+              {...common}
+              origin={origin}
+              prefs={prefs}
+              setPrefs={setPrefs}
+              level={level}
+              setLevel={setLevel}
+              days={days}
+              setErr={setErr}
+              setTab={setTab}
+              setTrip={setTrip}
+            />
+          }
+        </>}
+
+        {tab==="trip"&&<>
+          {sel&&
+            <Detail p={sel}
+              onClose={()=>setSel(null)}
+              inTrip={trip.some(t=>t.id===sel.id)}
+              toggle={toggle}
+              origin={origin}/>
+          }
+
+          <Trip
+            {...common}
+            plan={plan}
+            days={days}
+            setDays={setDays}
+            travelers={travelers}
+            setTravelers={setTravelers}
+            level={level}
+            setLevel={setLevel}
+            total={total}
+            setTotal={setTotal}
+            budget={budget}
+            clear={()=>setTrip([])}
+          />
+        </>}
+
+        <p className="mute" style={{marginTop:24}}>
+          Data: OpenStreetMap, Wikidata, Wikipedia, Wikimedia Commons.
+          Hidden gems are estimated from how little a place is documented online.
+        </p>
+
+      </div>
+    </aside>
+
+    <div className="mapwrap">
+
+      {dest?
+        <MapView
+          places={mapPlaces}
+          sel={sel}
+          onSel={p=>setSel(p)}
+          origin={origin}
+          center={[dest.lat,dest.lng]}
+          bounds={dest.bounds}
+        />:
+        <div className="empty">Loading map…</div>
+      }
+
+    </div>
+
+  </div>;
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+
+</script>
+{% endverbatim %}
+
+</body>
+</html>
