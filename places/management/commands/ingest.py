@@ -34,7 +34,7 @@ FILTERS = [
     'nwr["amenity"="place_of_worship"]["wikidata"]', 'nwr["amenity"="place_of_worship"]["tourism"]',
     'nwr["amenity"="place_of_worship"]["historic"]',
     # ghats (Varanasi) are mapped as piers
-    'nwr["man_made"="pier"]["name"~"Ghat",i]',
+    'nwr["name"~"Ghat",i]',
     'nwr["amenity"~"^(restaurant|cafe|fast_food|marketplace)$"]',
 ]
 

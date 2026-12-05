@@ -10,6 +10,9 @@ BASE = {"ghat": 3.0, "temple": 2.5, "waterfall": 3.0, "fort": 3.0, "viewpoint": 
 
 
 def categorize(t):
+    name_words = str(t.get("name", "")).lower().replace("-", " ").split()
+    if "ghat" in name_words:
+        return "ghat"
     if t.get("natural") == "beach": return "beach"
     if t.get("waterway") == "waterfall": return "waterfall"
     h = t.get("historic")

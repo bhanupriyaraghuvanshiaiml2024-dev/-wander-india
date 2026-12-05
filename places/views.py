@@ -1,5 +1,5 @@
 import json
-
+import os
 import requests
 from django.http import JsonResponse
 from django.shortcuts import render
@@ -15,7 +15,9 @@ UA = {"User-Agent": "SmartTravelDiscovery/1.0 (college project)"}
 
 
 def index(request):
-    return render(request, "index.html")
+    return render(request, "index.html", {
+        "CARTO_API_KEY": os.getenv("CARTO_API_KEY", "")
+    })
 
 
 def _origin(src):

@@ -8,7 +8,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-
 <style>
 :root{--ink:#14213d;--blue:#1d4e89;--palm:#2f7d4f;--gold:#e0a800;--bg:#f3f6f9;--card:#fff;--line:#dbe3ec;--mute:#5b6b7f}
 *{box-sizing:border-box}
@@ -84,6 +83,9 @@ label.f{display:block;font-weight:600;font-size:13.5px;margin:10px 0 4px}
 <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://unpkg.com/@babel/standalone@7.24.7/babel.min.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  window.CARTO_API_KEY = "{{ CARTO_API_KEY|escapejs }}";
+</script>
 
 {% verbatim %}
 <script type="text/babel">
@@ -152,12 +154,13 @@ function MapView({places,sel,onSel,origin,center,bounds}){
 
   useEffect(()=>{
     map.current=L.map(el.current).setView(center,10);
-
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{
-      maxZoom:19,
-      attribution:"&copy; OpenStreetMap contributors"
-    }).addTo(map.current);
-
+L.tileLayer(
+  "https://basemaps.cartocdn.com/rastertiles/light_all/{z}/{x}/{y}.png?key=" + encodeURIComponent(window.CARTO_API_KEY),
+  {
+    maxZoom: 20,
+    attribution: "&copy; OpenStreetMap contributors &copy; CARTO"
+  }
+).addTo(map.current);
     layer.current=L.layerGroup().addTo(map.current);
 
     setTimeout(()=>map.current.invalidateSize(),200);
@@ -505,6 +508,7 @@ function ForYou({dest,origin,prefs,setPrefs,level,setLevel,days,trip,toggle,setS
 
     setBusy(true);
     setErr("");
+    setRes(null);
 
     try{
       setRes(await api("/api/recommend",{
@@ -581,32 +585,36 @@ function ForYou({dest,origin,prefs,setPrefs,level,setLevel,days,trip,toggle,setS
       </div>
     </div>
 
-    {res&&<>
-      {res.sights.length===0&&res.food.length===0&&
-        <div className="empty">No matches yet for those interests.</div>
+    
+    {res && <>
+      {res.sights.length === 0 && res.food.length === 0 &&
+        <div className="empty">
+          No recommendations found for this destination.
+          Try selecting different interests or exploring another destination.
+        </div>
       }
 
-      {res.sights.length>0&&<>
+      {res.sights.length > 0 && <>
         <h3 style={{margin:"6px 0 8px"}}>Places for you</h3>
-        {res.sights.map(p=>
+        {res.sights.map(p =>
           <Card key={p.id} p={p}
-            onSel={q=>setSel(q)}
+            onSel={q => setSel(q)}
             inTrip={inTrip(p)}
             toggle={toggle}/>
         )}
       </>}
 
-      {res.food.length>0&&<>
+      {res.food.length > 0 && <>
         <h3 style={{margin:"14px 0 8px"}}>Food for you</h3>
-        {res.food.map(p=>
+        {res.food.map(p =>
           <Card key={p.id} p={p}
-            onSel={q=>setSel(q)}
+            onSel={q => setSel(q)}
             inTrip={inTrip(p)}
             toggle={toggle}/>
         )}
       </>}
 
-      {(res.sights.length>0||res.food.length>0)&&
+      {(res.sights.length > 0 || res.food.length > 0) &&
         <button className="btn" onClick={addAll}>
           Build a {days}-day plan from these picks
         </button>
