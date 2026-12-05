@@ -39,10 +39,14 @@ FILTERS = [
 ]
 
 
+
 def commons_url(filename):
     filename = filename.replace("File:", "").replace(" ", "_")
-    return "https://commons.wikimedia.org/wiki/Special:FilePath/" + quote(filename) + "?width=640"
-
+    return (
+        "https://commons.wikimedia.org/wiki/Special:FilePath/"
+        + quote(filename)
+        + "?width=1200"
+    )
 
 class Command(BaseCommand):
     help = "Fetch real place data for a destination and store it in PostgreSQL."
@@ -138,7 +142,8 @@ class Command(BaseCommand):
             if not d:
                 continue
             p.sitelinks = d["n"]
-            p.image_url = p.image_url or d["img"]
+            if d["img"]:
+             p.image_url = d["img"]
             if not p.description and d["title"]:
                 try:
                     s = requests.get("https://en.wikipedia.org/api/rest_v1/page/summary/" + quote(d["title"]),
