@@ -33,16 +33,58 @@ def _json(request):
     except ValueError:
         return {}
 
-
 def serialize(p, origin=None):
-    d = dict(id=p.id, name=p.name, category=p.category, lat=p.lat, lng=p.lng, cuisine=p.cuisine,
-             hours=p.opening_hours, website=p.website, description=p.description, image=p.image_url,
-             hidden_gem=p.is_hidden_gem, why=p.gem_reason,
-             source_url=f"https://www.openstreetmap.org/{p.osm_type}/{p.osm_id}")
+    tags = p.tags or {}
+
+    address_parts = [
+        tags.get("addr:full"),
+        tags.get("addr:housenumber"),
+        tags.get("addr:street"),
+        tags.get("addr:suburb"),
+        tags.get("addr:city"),
+    ]
+
+    address = ", ".join(
+        dict.fromkeys(
+            str(part).strip()
+            for part in address_parts
+            if part and str(part).strip()
+        )
+    )
+
+    if not address:
+        address = "Information not available"
+
+    best_time = "Best time information currently unavailable."
+
+    d = dict(
+        id=p.id,
+        name=p.name,
+        category=p.category,
+        lat=p.lat,
+        lng=p.lng,
+        cuisine=p.cuisine,
+        hours=p.opening_hours,
+        website=p.website,
+        description=p.description or "Information not available",
+        image=p.image_url,
+        address=address,
+        best_time=best_time,
+        hidden_gem=p.is_hidden_gem,
+        place_type="Hidden Gem" if p.is_hidden_gem else "Popular Place",
+        why=p.gem_reason,
+        source_url=f"https://www.openstreetmap.org/{p.osm_type}/{p.osm_id}",
+    )
+
     if origin:
-        d["distance_km"] = round(haversine(origin[0], origin[1], p.lat, p.lng), 1)
+        d["distance_km"] = round(
+            haversine(origin[0], origin[1], p.lat, p.lng),
+            1
+        )
+
     return d
 
+     
 
 def api_destinations(request):
     return JsonResponse({"destinations": [

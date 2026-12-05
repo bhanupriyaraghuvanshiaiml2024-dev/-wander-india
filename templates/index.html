@@ -281,13 +281,30 @@ function Detail({p,onClose,inTrip,toggle,origin}){
         }
       </div>
 
-      <p>{p.description||"No description available in open data for this place."}</p>
+      <p>{p.description || "Information not available"}</p>
 
-      {p.why&&<p><b>Why it stands out:</b> {p.why}</p>}
+      <p>
+        <b>Place type:</b>{" "}
+        {p.place_type || (p.hidden_gem ? "Hidden Gem" : "Popular Place")}
+      </p>
 
-      {p.cuisine&&<p><b>Cuisine:</b> {p.cuisine.replace(/;/g,", ")}</p>}
+      <p>
+        <b>Address:</b>{" "}
+        {p.address || "Information not available"}
+      </p>
 
-      {p.hours&&<p><b>Opening hours:</b> {p.hours}</p>}
+      <p>
+        <b>Best time to visit:</b>{" "}
+        {p.best_time || "Best time information currently unavailable."}
+      </p>
+
+      {p.why && <p><b>Why it stands out:</b> {p.why}</p>}
+
+      {p.cuisine && (
+        <p><b>Cuisine:</b> {p.cuisine.replace(/;/g, ", ")}</p>
+      )}
+
+      {p.hours && <p><b>Opening hours:</b> {p.hours}</p>}
 
       <p className="mute">Ratings and reviews: none available in open data, so none are shown.</p>
 
