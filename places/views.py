@@ -68,6 +68,7 @@ def serialize(p, origin=None):
         website=p.website,
         description=p.description or "Information not available",
         image=p.image_url,
+        gallery=p.gallery_images or [],
         address=address,
         best_time=best_time,
         hidden_gem=p.is_hidden_gem,

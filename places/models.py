@@ -31,6 +31,7 @@ class Place(models.Model):
     website = models.URLField(max_length=500, blank=True)
     description = models.TextField(blank=True)
     image_url = models.URLField(max_length=700, blank=True)
+    gallery_images = models.JSONField(default=list, blank=True)
     wikidata = models.CharField(max_length=20, blank=True)
     sitelinks = models.IntegerField(default=0)
     tags = models.JSONField(default=dict)
