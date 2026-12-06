@@ -10,15 +10,29 @@
 <style>
 
 :root{
-  --ink:#2F1B50;
-  --blue:#56347F;
-  --palm:#8057AC;
-  --gold:#D5AD70;
-  --bg:#F2EDFA;
-  --card:#FFFDFF;
-  --line:#DED2EF;
-  --mute:#786C86;
-  --accent:#A77BD2;
+  --ink:#263B3B;
+  --teal:#087E83;
+  --turquoise:#20B8A5;
+  --coral:#FF8057;
+  --coral-hover:#FF8D69;
+  --sunshine:#FFD166;
+  --cream:#FFF5E8;
+  --teal-tint:#F2FAF8;
+  --coral-tint:#FFF0E8;
+  --sunshine-tint:#FFF4D6;
+  --success:#087E83;
+  --warning:#6E4A00;
+  --danger:#8A2C22;
+  --card:#FFFFFF;
+  --line:#E8D8C6;
+  --mute:#596D6D;
+  --focus:var(--teal);
+  --cta:var(--coral);
+  --blue:var(--teal);
+  --palm:var(--turquoise);
+  --gold:var(--sunshine);
+  --bg:var(--cream);
+  --accent:var(--turquoise);
 }
 
 *{box-sizing:border-box}
@@ -58,6 +72,7 @@ h1,h2,h3{
   font-size:34px;
   letter-spacing:-1px;
   font-weight:700;
+  color:var(--teal);
 }
 
 .head p{
@@ -110,22 +125,31 @@ input,select{
   width:100%;
 }
 
+input[type="range"]{
+  accent-color:var(--teal);
+}
+
+input::placeholder{
+  color:var(--mute);
+  opacity:1;
+}
+
 input:focus,select:focus{
-  border-color:var(--blue);
+  border-color:var(--teal);
   outline:none;
-  box-shadow:0 0 0 3px #245c4b18;
+  box-shadow:0 0 0 3px rgba(8,126,131,.18);
 }
 
 button{font:inherit;cursor:pointer}
 
 :focus-visible{
-  outline:3px solid var(--gold);
+  outline:3px solid var(--focus);
   outline-offset:2px;
 }
 
 .btn{
-  background:var(--blue);
-  color:#fff;
+  background:var(--cta);
+  color:var(--ink);
   border:0;
   border-radius:10px;
   padding:11px 18px;
@@ -134,14 +158,14 @@ button{font:inherit;cursor:pointer}
 }
 
 .btn:hover{
-  background:#183d35;
+  background:var(--coral-hover);
   transform:translateY(-1px);
 }
 
 .btn.alt{
   background:#fff;
-  color:var(--blue);
-  border:1px solid var(--blue);
+  color:var(--teal);
+  border:1px solid var(--teal);
 }
 
 .btn.sm{
@@ -162,12 +186,13 @@ button{font:inherit;cursor:pointer}
   border-radius:16px;
   padding:18px;
   margin-bottom:16px;
-  box-shadow:0 3px 12px #20352f08;
+  box-shadow:0 3px 12px rgba(38,59,59,.06);
 }
 
 .box h3{
   font-size:20px;
   margin-bottom:8px;
+  color:var(--teal);
 }
 
 .mute{
@@ -193,14 +218,14 @@ button{font:inherit;cursor:pointer}
 }
 
 .pill:hover{
-  border-color:var(--blue);
-  color:var(--blue);
+  border-color:var(--turquoise);
+  color:var(--teal);
 }
 
 .pill.on{
-  background:var(--blue);
+  background:var(--teal);
   color:#fff;
-  border-color:var(--blue);
+  border-color:var(--teal);
 }
 
 .seg{
@@ -224,7 +249,7 @@ button{font:inherit;cursor:pointer}
 }
 
 .seg button.on{
-  background:var(--blue);
+  background:var(--teal);
   color:#fff;
 }
 
@@ -251,12 +276,12 @@ button{font:inherit;cursor:pointer}
   border-radius:15px;
   cursor:pointer;
   transition:transform .2s,box-shadow .2s,border-color .2s;
-  box-shadow:0 2px 8px #20352f08;
+  box-shadow:0 2px 8px rgba(38,59,59,.06);
 }
 
 .card:hover{
-  border-color:var(--palm);
-  box-shadow:0 7px 18px #20352f14;
+  border-color:var(--turquoise);
+  box-shadow:0 7px 18px rgba(8,126,131,.14);
   transform:translateY(-3px);
 }
 
@@ -269,7 +294,7 @@ button{font:inherit;cursor:pointer}
   object-fit:cover;
   object-position:center;
   flex:none;
-  background:#eee9df;
+  background:var(--cream);
   display:grid;
   place-items:center;
   font-size:27px;
@@ -278,6 +303,17 @@ button{font:inherit;cursor:pointer}
 .cb{
   flex:1;
   min-width:0;
+}
+
+.card-description{
+  display:-webkit-box;
+  overflow:hidden;
+  margin:7px 0 0;
+  color:var(--mute);
+  font-size:12px;
+  line-height:1.45;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
 }
 
 .t{
@@ -309,8 +345,8 @@ button{font:inherit;cursor:pointer}
 }
 
 .gem{
-  background:#fff1cf;
-  color:#805a13;
+  background:var(--sunshine-tint);
+  color:var(--warning);
   border-radius:6px;
   padding:4px 8px;
   font-weight:600;
@@ -321,16 +357,16 @@ button{font:inherit;cursor:pointer}
   width:33px;
   height:33px;
   border-radius:50%;
-  border:1px solid var(--blue);
+  border:1px solid var(--teal);
   background:#fff;
-  color:var(--blue);
+  color:var(--teal);
   font-size:19px;
   flex:none;
 }
 
 .add.on{
-  background:var(--palm);
-  border-color:var(--palm);
+  background:var(--teal);
+  border-color:var(--teal);
   color:#fff;
 }
 
@@ -357,8 +393,8 @@ button{font:inherit;cursor:pointer}
 
 
 .add.on{
-  background:var(--palm);
-  border-color:var(--palm);
+  background:var(--teal);
+  border-color:var(--teal);
   color:#fff;
 }
 
@@ -373,7 +409,7 @@ button{font:inherit;cursor:pointer}
   border-radius: 16px;
   overflow: hidden;
   margin-bottom: 16px;
-  box-shadow: 0 3px 12px #20352f0a;
+  box-shadow: 0 3px 12px rgba(38,59,59,.06);
   align-items: stretch;
 }
 
@@ -385,7 +421,7 @@ button{font:inherit;cursor:pointer}
   object-fit: contain;
   object-position: center;
   display: block;
-  background: #f5f5f5;
+  background: var(--cream);
   border-radius: 0;
 }
 
@@ -431,14 +467,14 @@ button{font:inherit;cursor:pointer}
 }
 
 .links a{
-  color:var(--blue);
+  color:var(--teal);
   font-weight:600;
   font-size:14px;
 }
 
 .err{
-  background:#fde8e6;
-  color:#8a1c12;
+  background:var(--coral-tint);
+  color:var(--danger);
   border-radius:10px;
   padding:12px 14px;
   margin-bottom:14px;
@@ -471,8 +507,8 @@ td:last-child{
 }
 
 .tag-est{
-  background:#fff1cf;
-  color:#805a13;
+  background:var(--sunshine-tint);
+  color:var(--warning);
   border-radius:7px;
   padding:3px 9px;
   font-size:12px;
@@ -488,7 +524,7 @@ label.f{
 
 .head{
   padding:22px 28px 18px;
-  background:#f6f3eb;
+  background:var(--cream);
 }
 
 .brand-row{
@@ -503,7 +539,7 @@ label.f{
   height:43px;
   display:grid;
   place-items:center;
-  background:#245c4b;
+  background:var(--teal);
   color:white;
   font-size:24px;
   font-weight:700;
@@ -549,9 +585,9 @@ label.f{
   inset:0;
   background:linear-gradient(
     90deg,
-    #102b27dd 0%,
-    #183d3570 50%,
-    #183d3510 100%
+    rgba(7,44,45,.88) 0%,
+    rgba(7,44,45,.44) 50%,
+    rgba(7,44,45,.06) 100%
   );
   z-index:-1;
 }
@@ -566,7 +602,7 @@ label.f{
   font-size:11px;
   font-weight:700;
   letter-spacing:2px;
-  color:#f5d49a;
+  color:var(--sunshine);
 }
 
 .hero h1{
@@ -579,7 +615,7 @@ label.f{
 .hero-content p{
   font-size:17px;
   line-height:1.5;
-  color:#f5f0e6;
+  color:rgba(255,255,255,.94);
   margin:0 0 18px;
 }
 
@@ -665,7 +701,7 @@ label.f{
 }
 
 .intro-label{
-  color:var(--accent);
+  color:var(--teal);
   font-size:11px;
   font-weight:700;
   letter-spacing:1.5px;
@@ -686,7 +722,7 @@ label.f{
   width:48px;
   height:48px;
   border-radius:50%;
-  background:#e9eee6;
+  background:var(--teal-tint);
   color:var(--blue);
   display:grid;
   place-items:center;
@@ -719,8 +755,8 @@ label.f{
 }
 
 .destination-panel:hover{
-  border-color:#b8cbbd;
-  box-shadow:0 7px 20px #20352f10;
+  border-color:var(--turquoise);
+  box-shadow:0 7px 20px rgba(8,126,131,.1);
 }
 
 .destination-panel-head{
@@ -735,7 +771,7 @@ label.f{
   height:50px;
   flex:none;
   border-radius:14px;
-  background:#f4f0e5;
+  background:var(--sunshine-tint);
   display:grid;
   place-items:center;
   font-size:27px;
@@ -744,7 +780,7 @@ label.f{
 .destination-label{
   font-size:20px;
   font-weight:700;
-  color:var(--ink);
+  color:var(--teal);
 }
 
 .destination-description{
@@ -775,7 +811,7 @@ label.f{
   padding:12px 17px;
   border:1px solid var(--line);
   border-radius:11px;
-  background:#faf9f5;
+  background:#FFFCF7;
   color:var(--ink);
   font-size:16px;
   font-weight:600;
@@ -784,15 +820,15 @@ label.f{
 
 .destination-option:hover{
   border-color:var(--palm);
-  background:#f0f5ef;
+  background:var(--teal-tint);
   transform:translateY(-2px);
 }
 
 .destination-option.selected{
-  background:var(--blue);
+  background:var(--teal);
   color:white;
-  border-color:var(--blue);
-  box-shadow:0 3px 9px #245c4b20;
+  border-color:var(--teal);
+  box-shadow:0 3px 9px rgba(8,126,131,.2);
 }
 
 @media(max-width:760px){
@@ -828,14 +864,14 @@ label.f{
   padding:34px;
   margin:0 0 22px;
   border-radius:22px;
-  background:#eeeae0;
+  background:var(--cream);
   overflow:hidden;
 }
 .destination-copy{min-width:0;padding:12px 0}
 .destination-eyebrow{
   display:inline-block;
   margin-bottom:16px;
-  color:var(--accent);
+  color:var(--teal);
   font-size:12px;
   font-weight:700;
   letter-spacing:2px;
@@ -850,7 +886,7 @@ label.f{
 .destination-copy p{
   max-width:520px;
   margin:0;
-  color:#626b63;
+  color:var(--mute);
   font-size:18px;
   line-height:1.65;
 }
@@ -863,7 +899,7 @@ label.f{
 }
 .destination-meta span:first-child{
   padding:10px 15px;
-  border:1px solid #245c4b50;
+  border:1px solid rgba(8,126,131,.35);
   border-radius:30px;
   color:var(--blue);
   font-size:14px;
@@ -889,7 +925,7 @@ label.f{
   min-height:0;
   object-fit:cover;
   border-radius:16px;
-  background:#d8d9ce;
+  background:var(--teal-tint);
 }
 .destination-gallery .gallery-main{grid-row:1 / 3}
 .destination-gallery img{display:block}
@@ -898,10 +934,10 @@ label.f{
   align-items:center;
   justify-content:center;
   padding:15px;
-  color:#315648;
+  color:var(--teal);
   font-weight:700;
   text-align:center;
-  background:linear-gradient(145deg,#d9e0d4,#eee1cc);
+  background:linear-gradient(145deg,var(--teal-tint),var(--sunshine-tint));
 }
 .gallery-placeholder.gallery-main{font-size:22px}
 .gallery-placeholder.gallery-small{font-size:15px}
@@ -941,7 +977,7 @@ label.f{
   padding-top:16px;
 }
 
-.body > input[aria-label="Search places"]{
+.body .places-filter-panel > input[aria-label="Search places"]{
   padding:11px 15px;
   border-radius:12px;
   margin-bottom:2px;
@@ -965,7 +1001,7 @@ label.f{
   padding:2px 0 8px;
   overflow-x:auto;
   scrollbar-width:thin;
-  scrollbar-color:#b8c7bb transparent;
+  scrollbar-color:var(--turquoise) transparent;
 }
 
 .pill{
@@ -975,7 +1011,7 @@ label.f{
   font-size:13px;
 }
 
-.body > .mute{
+.body .places-filter-panel > .places-count{
   margin:9px 0 12px;
 }
 
@@ -1069,8 +1105,8 @@ label.f{
 }
 
 .destination-panel:hover{
-  border-color:#b8cbbd;
-  box-shadow:0 6px 18px #20352f0d;
+  border-color:var(--turquoise);
+  box-shadow:0 6px 18px rgba(8,126,131,.1);
 }
 
 .destination-panel-head{
@@ -1107,12 +1143,1895 @@ label.f{
 }
 
 .destination-option.selected{
-  box-shadow:0 3px 9px #245c4b20;
+  box-shadow:0 3px 9px rgba(8,126,131,.2);
 }
 
 @media(max-width:700px){
   .destination-panels{
     grid-template-columns:1fr;
+  }
+}
+
+/* ===== Best Time to Visit ===== */
+
+.best-time-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px 26px;
+  margin: 0 0 24px;
+  box-shadow: 0 3px 12px rgba(8,126,131,.08);
+}
+
+.best-time-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 15px;
+}
+
+.best-time-icon {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: var(--teal-tint);
+  border-radius: 14px;
+  font-size: 25px;
+}
+
+.best-time-eyebrow {
+  color: var(--teal);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.best-time-heading h2 {
+  color: var(--blue);
+  font-size: 21px;
+  margin-top: 4px;
+}
+
+.best-time-months {
+  color: var(--blue);
+  font-family: "Bricolage Grotesque";
+  font-size: 30px;
+  font-weight: 700;
+  margin: 8px 0;
+}
+
+.best-time-highlight {
+  display: inline-block;
+  background: var(--sunshine-tint);
+  color: var(--warning);
+  border-radius: 20px;
+  padding: 8px 13px;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 4px 0 10px;
+}
+
+.best-time-description {
+  color: var(--mute);
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 8px 0;
+}
+
+.best-time-note {
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 600;
+  margin: 8px 0 0;
+}
+
+.best-time-seasons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.best-time-season {
+  padding: 16px;
+  background: var(--teal-tint);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+}
+
+.best-time-season-label {
+  color: var(--teal);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.best-time-season h3 {
+  color: var(--blue);
+  font-size: 22px;
+  margin: 8px 0;
+}
+
+.best-time-season p {
+  color: var(--mute);
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+@media(max-width:600px) {
+  .best-time-card {
+    padding: 18px;
+  }
+
+  .best-time-heading h2 {
+    font-size: 18px;
+  }
+
+  .best-time-seasons {
+    grid-template-columns: 1fr;
+  }
+
+  .best-time-months {
+    font-size: 26px;
+  }
+}
+
+/* ===== Landing Page ===== */
+.landing-page{
+  min-height:100vh;
+  background:var(--cream);
+  color:var(--ink);
+}
+
+.landing-nav{
+  height:78px;
+  display:flex;
+  align-items:center;
+  gap:28px;
+  padding:0 clamp(20px,5vw,72px);
+  background:#fff;
+  border-bottom:1px solid var(--line);
+  position:relative;
+  z-index:20;
+}
+
+.landing-brand{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  border:0;
+  background:none;
+  padding:0;
+  color:var(--ink);
+  text-align:left;
+}
+
+.landing-brand-mark{
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  background:var(--blue);
+  color:#fff;
+  font-family:"Bricolage Grotesque";
+  font-size:23px;
+  font-weight:700;
+}
+
+.landing-brand-name{
+  font-size:14px;
+  font-weight:800;
+  letter-spacing:1.5px;
+}
+
+.landing-brand-sub{
+  margin-top:2px;
+  color:var(--mute);
+  font-size:11px;
+}
+
+.landing-links{
+  display:flex;
+  align-items:center;
+  gap:22px;
+  margin-left:auto;
+}
+
+.landing-links button,
+.landing-my-trip{
+  border:0;
+  background:none;
+  color:var(--mute);
+  font-size:14px;
+  font-weight:600;
+  padding:8px 0;
+}
+
+.landing-links button:hover,
+.landing-my-trip:hover{
+  color:var(--blue);
+}
+
+.landing-my-trip{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  padding:10px 15px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:#fff;
+}
+
+.landing-trip-count{
+  min-width:20px;
+  height:20px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:var(--blue);
+  color:#fff;
+  font-size:11px;
+}
+
+.landing-hero{
+  min-height:520px;
+  display:grid;
+  grid-template-columns:minmax(0,.92fr) minmax(420px,1.08fr);
+  gap:38px;
+  align-items:center;
+  padding:48px clamp(20px,5vw,72px) 56px;
+  background:
+    radial-gradient(circle at 8% 20%,var(--sunshine-tint) 0,transparent 30%),
+    linear-gradient(135deg,var(--cream) 0%,#FFFCF7 100%);
+  overflow:hidden;
+}
+
+.landing-copy{
+  max-width:650px;
+  position:relative;
+  z-index:2;
+}
+
+.landing-eyebrow{
+  display:block;
+  margin-bottom:16px;
+  color:var(--teal);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:2.2px;
+}
+
+.landing-copy h1{
+  max-width:620px;
+  margin:0 0 18px;
+  color:var(--teal);
+  font-size:clamp(46px,5.7vw,82px);
+  line-height:.98;
+  letter-spacing:-4px;
+}
+
+.landing-copy h1 span{
+  color:var(--blue);
+  font-style:italic;
+  font-family:Georgia,serif;
+  font-weight:500;
+}
+
+.landing-copy p{
+  max-width:560px;
+  margin:0;
+  color:var(--mute);
+  font-size:18px;
+  line-height:1.7;
+}
+
+.landing-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:28px;
+}
+
+.landing-primary,
+.landing-secondary{
+  min-height:50px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:999px;
+  padding:14px 22px;
+  font-size:15px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.landing-primary{
+  border:1px solid var(--coral);
+  background:var(--coral);
+  color:var(--ink);
+  transition:background .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+
+.landing-primary:hover{
+  background:var(--coral-hover);
+  transform:translateY(-2px);
+}
+
+.landing-secondary{
+  border:1px solid var(--line);
+  background:#fff;
+  color:var(--ink);
+}
+
+.landing-collage{
+  min-height:430px;
+  display:grid;
+  grid-template-columns:1.32fr .68fr;
+  grid-template-rows:1fr 1fr;
+  gap:12px;
+  position:relative;
+}
+
+.landing-collage-main,
+.landing-collage-side{
+  border-radius:22px;
+  background:var(--teal-tint);
+  overflow:hidden;
+  position:relative;
+}
+
+.landing-collage-main{
+  grid-row:1 / 3;
+  background:linear-gradient(145deg,var(--sunshine-tint),var(--teal));
+}
+
+.landing-collage-side:last-child{
+  background:linear-gradient(145deg,var(--teal-tint),var(--turquoise));
+}
+
+.landing-collage-main::after,
+.landing-collage-side::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(145deg,transparent 35%,rgba(7,44,45,.24));
+}
+
+.landing-collage-label{
+  position:absolute;
+  left:22px;
+  bottom:20px;
+  z-index:2;
+  color:#fff;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:1.2px;
+  text-shadow:0 2px 12px rgba(0,0,0,.28);
+}
+
+.landing-collage img{
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+}
+
+.landing-collage-image{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  z-index:0;
+}
+
+.landing-collage-main > img,
+.landing-collage-side > img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  z-index:0;
+}
+
+.landing-collage-main > .landing-collage-label,
+.landing-collage-side > .landing-collage-label{
+  z-index:3;
+}
+
+.landing-featured{
+  padding:38px clamp(20px,5vw,72px) 64px;
+  background:var(--card);
+}
+
+.landing-featured-head{
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:20px;
+  margin-bottom:18px;
+}
+
+.landing-featured-head span{
+  color:var(--teal);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1.8px;
+}
+
+.landing-featured-head h2{
+  margin:6px 0 0;
+  color:var(--teal);
+  font-size:34px;
+}
+
+.landing-featured-head button{
+  border:0;
+  background:none;
+  color:var(--teal);
+  font-size:14px;
+  font-weight:800;
+}
+
+.landing-destination-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:18px;
+}
+
+.landing-destination-card{
+  min-height:320px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  border:0;
+  border-radius:18px;
+  padding:18px;
+  background:linear-gradient(145deg,var(--sunshine-tint),var(--teal));
+  color:#fff;
+  text-align:left;
+  cursor:pointer;
+  overflow:hidden;
+  position:relative;
+  transition:.2s;
+}
+
+.landing-destination-card:nth-child(2n){
+  background:linear-gradient(145deg,var(--teal-tint),var(--turquoise));
+}
+
+.landing-destination-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 28px rgba(8,126,131,.16);
+}
+
+.landing-destination-card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,transparent 35%,rgba(7,44,45,.62));
+}
+
+.landing-destination-card.active{
+  outline:3px solid var(--gold);
+  outline-offset:-3px;
+}
+
+.landing-destination-card strong,
+.landing-destination-card span{
+  position:relative;
+  z-index:2;
+}
+
+.landing-destination-card strong{
+  font-family:"Bricolage Grotesque";
+  font-size:26px;
+  line-height:1.05;
+}
+
+.landing-destination-card span{
+  margin-top:7px;
+  font-size:13px;
+  line-height:1.5;
+  opacity:.92;
+}
+
+.landing-destination-photo{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  z-index:0;
+  transition:transform .45s ease;
+}
+
+.landing-destination-card:hover .landing-destination-photo{
+  transform:scale(1.035);
+}
+
+.screen-nav{
+  height:64px;
+  display:flex;
+  align-items:center;
+  gap:18px;
+  padding:0 28px;
+  background:#fff;
+  border-bottom:1px solid var(--line);
+  position:sticky;
+  top:0;
+  z-index:30;
+}
+
+.screen-nav button{
+  border:0;
+  background:none;
+  color:var(--ink);
+  font-weight:700;
+  white-space:nowrap;
+}
+
+.screen-nav button:first-child{
+  margin-right:auto;
+  color:var(--teal);
+}
+
+.section-context{
+  margin:0 0 18px;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--line);
+}
+
+.section-context span{
+  display:block;
+  margin-bottom:5px;
+  color:var(--mute);
+  font-size:12px;
+  font-weight:600;
+}
+
+.section-context h2{
+  color:var(--blue);
+  font-size:clamp(23px,3vw,32px);
+}
+
+.trip-planner-anchor{scroll-margin-top:82px}
+
+@media(max-width:1050px){
+  .landing-links button:nth-child(2),
+  .landing-links button:nth-child(3),
+  .landing-links button:nth-child(4){
+    display:none;
+  }
+  .landing-hero{
+    grid-template-columns:1fr 1fr;
+  }
+  .landing-destination-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+
+@media(max-width:760px){
+  .landing-nav{
+    height:auto;
+    min-height:68px;
+    padding:12px 16px;
+  }
+  .landing-links{
+    display:none;
+  }
+  .landing-my-trip{
+    margin-left:auto;
+  }
+  .landing-hero{
+    grid-template-columns:1fr;
+    padding:34px 16px 42px;
+  }
+  .landing-copy h1{
+    font-size:48px;
+    letter-spacing:-2.5px;
+  }
+  .landing-copy p{
+    font-size:16px;
+  }
+  .landing-collage{
+    min-height:330px;
+  }
+  .landing-featured{
+    padding:30px 16px 44px;
+  }
+  .landing-featured-head h2{
+    font-size:28px;
+  }
+  .landing-destination-grid{
+    grid-template-columns:1fr 1fr;
+  }
+  .landing-destination-card{
+    min-height:260px;
+  }
+  .screen-nav{
+    overflow-x:auto;
+    padding:0 14px;
+  }
+}
+
+@media(max-width:480px){
+  .landing-destination-grid{
+    grid-template-columns:1fr;
+  }
+  .landing-actions{
+    display:grid;
+  }
+  .landing-collage{
+    grid-template-columns:1fr 1fr;
+  }
+}
+
+/* Cinematic welcome screen */
+.landing-page{
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  place-items:center;
+  width:100%;
+  min-height:100vh;
+  min-height:100svh;
+  overflow:hidden;
+  padding:32px 22px;
+  background:
+    radial-gradient(ellipse at 50% 35%,#348C8B 0%,#17484B 48%,#082B32 100%);
+  color:#fff;
+}
+
+.landing-page::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  background:
+    linear-gradient(90deg,rgba(7,44,45,.46),rgba(7,44,45,.12) 50%,rgba(7,44,45,.42)),
+    linear-gradient(0deg,rgba(5,35,38,.48),rgba(5,35,38,.12) 55%,rgba(5,35,38,.28));
+}
+
+.landing-slideshow,
+.landing-slide{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+
+.landing-slideshow{
+  z-index:0;
+}
+
+.landing-slide{
+  display:block;
+  object-fit:cover;
+  object-position:center;
+  opacity:0;
+  transform:scale(1.025);
+  transition:opacity 1.4s ease,transform 8s ease;
+}
+
+.landing-slide.active{
+  opacity:1;
+  transform:scale(1.08);
+}
+
+.landing-content{
+  position:relative;
+  z-index:2;
+  width:min(100%,1000px);
+  text-align:center;
+  animation:landing-arrive 900ms ease both;
+}
+
+.landing-title{
+  margin:0;
+  color:#fff;
+  font-family:"Bricolage Grotesque",Figtree,sans-serif;
+  font-size:clamp(54px,11vw,142px);
+  font-weight:700;
+  line-height:.92;
+  letter-spacing:clamp(-8px,-.65vw,-2px);
+  text-shadow:0 6px 38px rgba(0,0,0,.24);
+}
+
+.landing-tagline{
+  margin:26px 0 34px;
+  color:rgba(255,255,255,.94);
+  font-size:clamp(17px,2.4vw,27px);
+  font-weight:500;
+  letter-spacing:.035em;
+  line-height:1.45;
+  text-shadow:0 2px 18px rgba(0,0,0,.35);
+}
+
+.landing-explore-button{
+  min-width:190px;
+  min-height:58px;
+  padding:16px 30px;
+  border:1px solid var(--coral);
+  border-radius:999px;
+  background:var(--coral);
+  color:var(--ink);
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:.16em;
+  cursor:pointer;
+  box-shadow:0 12px 34px rgba(0,0,0,.2);
+  transition:transform .2s ease,background .2s ease,box-shadow .2s ease;
+}
+
+.landing-explore-button:hover{
+  transform:translateY(-3px);
+  background:var(--coral-hover);
+  box-shadow:0 17px 40px rgba(0,0,0,.28);
+}
+
+.landing-explore-button:focus-visible{
+  outline:3px solid var(--sunshine);
+  outline-offset:5px;
+}
+
+@keyframes landing-arrive{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .landing-content{animation:none}
+  .landing-slide{transition:none}
+  .landing-explore-button{transition:none}
+}
+
+/* Explore India screen */
+.explore-page{
+  min-height:100vh;
+  background:var(--cream);
+  color:var(--ink);
+}
+
+.explore-topbar{
+  height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding:0 clamp(20px,6vw,88px);
+  background:#fff;
+  border-bottom:1px solid var(--line);
+}
+
+.explore-wordmark{
+  border:0;
+  background:none;
+  color:var(--teal);
+  font-family:"Bricolage Grotesque",Figtree,sans-serif;
+  font-size:15px;
+  font-weight:800;
+  letter-spacing:.12em;
+  cursor:pointer;
+}
+
+.explore-back{
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:#fff;
+  color:var(--teal);
+  padding:10px 16px;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.explore-back:hover{
+  border-color:var(--turquoise);
+  background:var(--teal-tint);
+}
+
+.explore-content{
+  width:min(100%,1440px);
+  margin:0 auto;
+  padding:clamp(34px,5vw,68px) clamp(18px,5vw,72px) 76px;
+}
+
+.explore-intro{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:32px;
+  margin-bottom:34px;
+}
+
+.explore-eyebrow{
+  color:var(--teal);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.2em;
+}
+
+.explore-intro h1{
+  margin:8px 0 7px;
+  color:var(--teal);
+  font-size:clamp(40px,5.4vw,66px);
+  letter-spacing:-.045em;
+  line-height:1;
+}
+
+.explore-intro p{
+  margin:0;
+  color:var(--mute);
+  font-size:17px;
+  line-height:1.55;
+}
+
+.explore-search{
+  position:relative;
+  width:min(100%,370px);
+  flex:none;
+}
+
+.explore-search input{
+  height:52px;
+  padding:0 18px 0 46px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:#fff;
+  box-shadow:0 5px 18px rgba(38,59,59,.045);
+  font-size:14px;
+}
+
+.explore-search-icon{
+  position:absolute;
+  top:50%;
+  left:17px;
+  color:var(--mute);
+  font-size:18px;
+  line-height:1;
+  transform:translateY(-50%);
+  pointer-events:none;
+}
+
+.explore-section-heading{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:16px;
+  margin:0 0 18px;
+}
+
+.explore-section-heading h2{
+  margin:0;
+  color:var(--teal);
+  font-size:24px;
+  letter-spacing:-.02em;
+}
+
+.explore-result-count{
+  color:var(--mute);
+  font-size:13px;
+}
+
+.explore-destination-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:22px;
+}
+
+.explore-destination-card{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  padding:0;
+  border:1px solid var(--line);
+  border-radius:20px;
+  background:#fff;
+  color:inherit;
+  text-align:left;
+  box-shadow:0 8px 26px rgba(38,59,59,.055);
+  cursor:pointer;
+  transition:transform .22s ease,box-shadow .22s ease;
+}
+
+.explore-destination-card:hover{
+  transform:translateY(-5px);
+  border-color:var(--turquoise);
+  box-shadow:0 18px 38px rgba(8,126,131,.14);
+}
+
+.explore-destination-image{
+  position:relative;
+  display:block;
+  width:100%;
+  height:clamp(230px,24vw,310px);
+  overflow:hidden;
+  background:linear-gradient(145deg,var(--sunshine-tint),var(--teal-tint));
+}
+
+.explore-destination-image img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  object-position:center;
+  transition:transform .5s ease;
+}
+
+.explore-destination-card:hover .explore-destination-image img{
+  transform:scale(1.045);
+}
+
+.explore-photo-fallback{
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  padding:20px;
+  background:linear-gradient(145deg,var(--teal),#075B60);
+  color:#fff;
+  font-family:"Bricolage Grotesque",Figtree,sans-serif;
+  font-size:22px;
+  font-weight:700;
+  text-shadow:0 2px 12px rgba(0,0,0,.25);
+}
+
+.explore-card-copy{
+  display:block;
+  padding:20px 21px 22px;
+}
+
+.explore-card-copy strong{
+  display:block;
+  color:var(--ink);
+  font-family:"Bricolage Grotesque",Figtree,sans-serif;
+  font-size:23px;
+  line-height:1.2;
+}
+
+.explore-card-copy span{
+  display:block;
+  margin-top:7px;
+  color:var(--mute);
+  font-size:14px;
+  line-height:1.55;
+}
+
+.explore-empty{
+  grid-column:1/-1;
+  padding:60px 20px;
+  border:1px dashed var(--line);
+  border-radius:18px;
+  color:var(--mute);
+  text-align:center;
+}
+
+@media(max-width:980px){
+  .explore-destination-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .explore-intro{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+  .explore-search{
+    width:min(100%,520px);
+  }
+}
+
+@media(max-width:600px){
+  .explore-topbar{
+    height:66px;
+    padding:0 16px;
+  }
+  .explore-content{
+    padding:34px 16px 52px;
+  }
+  .explore-intro{
+    gap:20px;
+    margin-bottom:26px;
+  }
+  .explore-intro p{
+    font-size:15px;
+  }
+  .explore-destination-grid{
+    grid-template-columns:1fr;
+    gap:16px;
+  }
+  .explore-destination-image{
+    height:270px;
+  }
+}
+
+/* Individual destination detail */
+.destination-detail{
+  min-height:100vh;
+  background:var(--cream);
+  color:var(--ink);
+}
+
+.destination-detail-topbar{
+  height:74px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding:0 clamp(20px,6vw,88px);
+  background:#fff;
+  border-bottom:1px solid var(--line);
+}
+
+.destination-detail-wordmark{
+  color:var(--teal);
+  font-family:"Bricolage Grotesque",Figtree,sans-serif;
+  font-size:14px;
+  font-weight:800;
+  letter-spacing:.12em;
+}
+
+.destination-detail-back{
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:#fff;
+  color:var(--teal);
+  padding:10px 16px;
+  font-size:13px;
+  font-weight:700;
+}
+
+.destination-detail-back:hover{
+  border-color:var(--turquoise);
+  background:var(--teal-tint);
+}
+
+.destination-detail-actions{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.destination-detail-for-you{
+  border:0;
+  background:none;
+  color:var(--teal);
+  padding:10px 0;
+  font-size:13px;
+  font-weight:700;
+}
+
+.destination-detail-for-you:hover{color:var(--teal)}
+
+.destination-detail-hero{
+  position:relative;
+  display:flex;
+  align-items:flex-end;
+  min-height:clamp(470px,64vw,700px);
+  overflow:hidden;
+  background:linear-gradient(135deg,var(--turquoise),var(--teal));
+}
+
+.destination-detail-hero-image{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.destination-detail-hero::after{
+  position:absolute;
+  inset:0;
+  content:"";
+  background:linear-gradient(90deg,rgba(7,44,45,.72),rgba(7,44,45,.12) 82%),
+    linear-gradient(0deg,rgba(7,44,45,.62),transparent 72%);
+}
+
+.destination-detail-hero-copy{
+  position:relative;
+  z-index:1;
+  width:min(100%,1440px);
+  margin:0 auto;
+  padding:80px clamp(22px,7vw,100px);
+  color:#fff;
+}
+
+.destination-detail-eyebrow{
+  display:block;
+  margin-bottom:16px;
+  color:var(--sunshine);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.22em;
+}
+
+.destination-detail-hero h1{
+  max-width:900px;
+  font-size:clamp(54px,9vw,112px);
+  line-height:.98;
+  letter-spacing:-.055em;
+  text-wrap:balance;
+}
+
+.destination-detail-tagline{
+  max-width:660px;
+  margin:20px 0 0;
+  color:rgba(255,255,255,.9);
+  font-size:clamp(16px,2vw,21px);
+  line-height:1.6;
+}
+
+.destination-detail-count{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-top:26px;
+  padding:10px 15px;
+  border:1px solid rgba(255,255,255,.48);
+  border-radius:999px;
+  color:#fff;
+  font-size:13px;
+  font-weight:700;
+  backdrop-filter:blur(8px);
+}
+
+.destination-detail-content{
+  width:min(100%,1320px);
+  margin:0 auto;
+  padding:70px clamp(18px,5vw,68px) 90px;
+}
+
+.destination-detail-section{
+  margin-top:68px;
+}
+
+.destination-detail-section:first-child{margin-top:0}
+
+.destination-detail-section-heading{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:20px;
+  margin-bottom:24px;
+}
+
+.destination-detail-section-heading span{
+  display:block;
+  margin-bottom:8px;
+  color:var(--teal);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.2em;
+}
+
+.destination-detail-section-heading h2{
+  color:var(--teal);
+  font-size:clamp(27px,4vw,40px);
+  letter-spacing:-.035em;
+}
+
+.destination-detail-section-heading p{
+  max-width:480px;
+  margin:0;
+  color:var(--mute);
+  font-size:14px;
+  line-height:1.6;
+}
+
+.destination-detail-gallery{
+  display:grid;
+  grid-template-columns:1.35fr 1fr;
+  grid-template-rows:repeat(2,minmax(170px,230px));
+  gap:14px;
+}
+
+.destination-detail-gallery-item{
+  position:relative;
+  overflow:hidden;
+  border-radius:18px;
+  background:linear-gradient(145deg,var(--sunshine-tint),var(--teal-tint));
+}
+
+.destination-detail-gallery-item:first-child{grid-row:1 / 3}
+
+.destination-detail-gallery-item img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .5s ease;
+}
+
+.destination-detail-gallery-item:hover img{transform:scale(1.035)}
+
+.destination-detail-gallery-fallback{
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  padding:20px;
+  color:var(--ink);
+  font-family:"Bricolage Grotesque",Figtree,sans-serif;
+  font-size:20px;
+  font-weight:700;
+  text-align:center;
+  text-shadow:none;
+}
+
+.destination-detail-card-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px;
+}
+
+.destination-detail-plan-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+  margin-bottom:24px;
+}
+
+.destination-detail-nav-card{
+  min-height:205px;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  padding:23px;
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:#fff;
+  color:var(--ink);
+  text-align:left;
+  box-shadow:0 8px 26px rgba(38,59,59,.055);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+
+.destination-detail-nav-card:hover{
+  transform:translateY(-4px);
+  border-color:var(--turquoise);
+  box-shadow:0 16px 34px rgba(8,126,131,.13);
+}
+
+.destination-detail-plan-grid .destination-detail-nav-card{min-height:160px}
+
+.destination-detail-nav-icon{
+  display:grid;
+  width:46px;
+  height:46px;
+  place-items:center;
+  margin-bottom:22px;
+  border-radius:14px;
+  background:var(--teal-tint);
+  font-size:22px;
+}
+
+.destination-detail-nav-card strong{
+  font-family:"Bricolage Grotesque",Figtree,sans-serif;
+  font-size:19px;
+  line-height:1.25;
+}
+
+.destination-detail-nav-card span:last-child{
+  margin-top:8px;
+  color:var(--mute);
+  font-size:13px;
+  line-height:1.5;
+}
+
+@media(max-width:900px){
+  .destination-detail-card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .destination-detail-plan-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(max-width:650px){
+  .destination-detail-topbar{height:66px;padding:0 12px}
+  .destination-detail-actions{gap:10px}
+  .destination-detail-wordmark{font-size:12px;letter-spacing:.08em}
+  .destination-detail-for-you{font-size:12px}
+  .destination-detail-back{padding:9px 11px;font-size:12px}
+  .destination-detail-hero{min-height:560px}
+  .destination-detail-hero-copy{padding:60px 22px}
+  .destination-detail-content{padding:48px 16px 64px}
+  .destination-detail-section{margin-top:52px}
+  .destination-detail-section-heading{align-items:flex-start;flex-direction:column}
+  .destination-detail-gallery{
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:240px 145px;
+    gap:9px;
+  }
+  .destination-detail-gallery-item:first-child{grid-column:1 / 3;grid-row:auto}
+  .destination-detail-gallery-item{border-radius:13px}
+  .destination-detail-card-grid,.destination-detail-plan-grid{grid-template-columns:1fr}
+  .destination-detail-nav-card,.destination-detail-plan-grid .destination-detail-nav-card{min-height:140px}
+  .destination-detail-nav-icon{margin-bottom:15px}
+}
+
+/* Premium destination subpages */
+.section-page{
+  min-height:100vh;
+  background:var(--cream);
+  color:var(--ink);
+}
+
+.section-page-topbar{
+  position:sticky;
+  top:0;
+  z-index:20;
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  gap:20px;
+  min-height:72px;
+  padding:10px clamp(18px,5vw,72px);
+  border-bottom:1px solid var(--line);
+  background:rgba(255,252,247,.96);
+  backdrop-filter:blur(12px);
+}
+
+.section-page-back,
+.section-page-actions button{
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:10px 15px;
+  background:#fff;
+  color:var(--teal);
+  font-size:13px;
+  font-weight:700;
+  white-space:nowrap;
+}
+
+.section-page-back{
+  justify-self:start;
+  color:var(--teal);
+}
+
+.section-page-back:hover,
+.section-page-actions button:hover{
+  border-color:var(--turquoise);
+  background:var(--teal-tint);
+}
+
+.section-page-brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--teal);
+  font-family:"Bricolage Grotesque",Figtree,sans-serif;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:.12em;
+  white-space:nowrap;
+}
+
+.section-page-logo{
+  display:grid;
+  width:36px;
+  height:36px;
+  place-items:center;
+  border-radius:12px;
+  background:var(--teal);
+  color:#fff;
+  font-size:19px;
+  letter-spacing:0;
+}
+
+.section-page-actions{
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+}
+
+.section-page-actions span{
+  display:inline-grid;
+  min-width:20px;
+  height:20px;
+  place-items:center;
+  margin-left:3px;
+  border-radius:50%;
+  background:var(--teal-tint);
+  color:var(--teal);
+}
+
+.section-page-content{
+  width:min(100%,1320px);
+  margin:0 auto;
+  padding:30px clamp(18px,5vw,68px) 76px;
+}
+
+.section-page-hero{
+  display:grid;
+  grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);
+  min-height:320px;
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:24px;
+  background:#fff;
+  box-shadow:0 12px 32px rgba(38,59,59,.07);
+}
+
+.section-page-hero-copy{
+  align-self:center;
+  padding:clamp(28px,5vw,58px);
+}
+
+.section-page-eyebrow{
+  display:block;
+  margin-bottom:12px;
+  color:var(--teal);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.2em;
+}
+
+.section-page-hero h1{
+  color:var(--teal);
+  font-size:clamp(34px,5vw,58px);
+  letter-spacing:-.045em;
+  line-height:1.04;
+  text-wrap:balance;
+}
+
+.section-page-hero-copy>p{
+  max-width:620px;
+  margin:16px 0 0;
+  color:var(--mute);
+  font-size:15px;
+  line-height:1.65;
+}
+
+.section-page-hero-copy .section-page-tagline{
+  margin-top:7px;
+  font-size:13px;
+}
+
+.section-page-count{
+  display:inline-flex;
+  margin-top:20px;
+  padding:8px 13px;
+  border:1px solid rgba(255,209,102,.72);
+  border-radius:999px;
+  background:var(--sunshine-tint);
+  color:var(--warning);
+  font-size:12px;
+  font-weight:700;
+}
+
+.section-page-cover{
+  position:relative;
+  min-height:320px;
+  overflow:hidden;
+  background:linear-gradient(145deg,var(--teal),#075B60);
+}
+
+.section-page-cover::after{
+  position:absolute;
+  inset:0;
+  content:"";
+  background:linear-gradient(0deg,rgba(7,44,45,.62),transparent 55%);
+  pointer-events:none;
+}
+
+.section-page-cover img,
+.section-page-cover-fallback{
+  display:block;
+  width:100%;
+  height:100%;
+  min-height:320px;
+  object-fit:cover;
+}
+
+.section-page-cover-fallback{
+  display:grid;
+  place-items:center;
+  color:#fff;
+  font-family:"Bricolage Grotesque",Figtree,sans-serif;
+  font-size:clamp(26px,4vw,42px);
+  font-weight:700;
+}
+
+.section-page-cover>span{
+  position:absolute;
+  z-index:1;
+  right:20px;
+  bottom:18px;
+  left:20px;
+  color:#fff;
+  font-family:"Bricolage Grotesque",Figtree,sans-serif;
+  font-size:20px;
+  font-weight:700;
+  text-shadow:0 2px 12px rgba(0,0,0,.3);
+}
+
+.section-page-main{
+  margin-top:28px;
+}
+
+.section-page .location-box-premium,
+.section-page .places-filter-panel,
+.section-page .planner-panel{
+  border-color:var(--line);
+  border-radius:20px;
+  background:#fff;
+  box-shadow:0 8px 24px rgba(38,59,59,.055);
+}
+
+.section-page .location-box-premium{
+  margin-bottom:18px;
+  padding:20px;
+}
+
+.section-page .location-box-premium h3,
+.section-page .planner-panel h3{
+  color:var(--teal);
+  font-family:"Bricolage Grotesque",Figtree,sans-serif;
+}
+
+.section-page .places-filter-panel{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:14px;
+  margin-bottom:22px;
+  padding:20px;
+}
+
+.section-page .places-filter-panel>input{
+  width:100%;
+  max-width:640px;
+  margin:0;
+  padding:13px 16px;
+  border-color:var(--line);
+  border-radius:13px;
+  background:#FFFCF7;
+  color:var(--ink);
+}
+
+.section-page .places-filter-panel>input:focus{
+  border-color:var(--teal);
+  box-shadow:0 0 0 3px rgba(8,126,131,.16);
+}
+
+.section-page .places-filter-panel .seg{
+  width:min(100%,460px);
+  margin:0;
+  border-color:var(--line);
+  border-radius:13px;
+}
+
+.section-page .places-filter-panel .seg button{
+  color:var(--mute);
+}
+
+.section-page .places-filter-panel .seg button.on{
+  background:var(--teal);
+  color:#fff;
+}
+
+.section-page .places-filter-panel .chips{
+  width:100%;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:0;
+  padding:2px 0;
+  overflow:visible;
+}
+
+.section-page .for-you-panel .chips{
+  flex-wrap:wrap;
+  gap:10px;
+  margin:14px 0;
+  padding:2px 0;
+  overflow:visible;
+}
+
+.section-page .places-filter-panel .pill,
+.section-page .for-you-panel .pill{
+  min-height:44px;
+  padding:10px 15px;
+  border-color:var(--line);
+  border-radius:999px;
+  background:#fff;
+  color:var(--ink);
+  font-family:"Bricolage Grotesque",Figtree,sans-serif;
+  font-size:14px;
+  font-weight:700;
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,background .18s ease;
+}
+
+.section-page .places-filter-panel .pill:hover,
+.section-page .for-you-panel .pill:hover{
+  transform:translateY(-1px);
+  border-color:var(--turquoise);
+  background:var(--teal-tint);
+  box-shadow:0 6px 16px rgba(8,126,131,.1);
+}
+
+.section-page .places-filter-panel .pill:focus-visible,
+.section-page .for-you-panel .pill:focus-visible{
+  outline:3px solid rgba(8,126,131,.26);
+  outline-offset:2px;
+}
+
+.section-page .places-filter-panel .pill.on,
+.section-page .for-you-panel .pill.on{
+  border-color:var(--teal);
+  background:var(--teal);
+  color:#fff;
+  box-shadow:0 6px 16px rgba(8,126,131,.18);
+}
+
+.section-page .places-count{
+  margin:0;
+  color:var(--mute);
+}
+
+.section-page .places-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+  margin-top:0;
+}
+
+.section-page .card.card-premium{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:0;
+  min-height:370px;
+  overflow:hidden;
+  padding:0;
+  border-color:var(--line);
+  border-radius:19px;
+  background:#fff;
+  box-shadow:0 8px 24px rgba(38,59,59,.055);
+}
+
+.section-page .card.card-premium:hover{
+  border-color:var(--turquoise);
+  box-shadow:0 16px 34px rgba(8,126,131,.13);
+  transform:translateY(-4px);
+}
+
+.section-page .card-premium>img,
+.section-page .card-premium>.ph{
+  width:100%;
+  height:205px;
+  min-width:0;
+  min-height:205px;
+  border-radius:0;
+  object-fit:cover;
+}
+
+.section-page .card-premium>.ph{
+  background:linear-gradient(145deg,var(--sunshine-tint),var(--teal-tint));
+}
+
+.section-page .card-premium .cb{
+  padding:16px 18px 58px;
+}
+
+.section-page .card-premium .t{
+  color:var(--ink);
+  font-family:"Bricolage Grotesque",Figtree,sans-serif;
+  font-size:20px;
+  line-height:1.2;
+}
+
+.section-page .card-premium .m{
+  margin-top:10px;
+}
+
+.section-page .card-premium .card-description{
+  margin-top:10px;
+  color:var(--mute);
+  font-size:13px;
+  line-height:1.55;
+  -webkit-line-clamp:3;
+}
+
+.section-page .card-premium .card-location{
+  display:-webkit-box;
+  overflow:hidden;
+  margin:8px 0 0;
+  color:var(--mute);
+  font-size:12px;
+  line-height:1.45;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+}
+
+.section-page .card-premium .add{
+  position:absolute;
+  right:16px;
+  bottom:15px;
+  width:36px;
+  height:36px;
+  border-color:var(--teal);
+  background:#fff;
+  color:var(--teal);
+}
+
+.section-page .card-premium .add.on{
+  border-color:var(--teal);
+  background:var(--teal);
+  color:#fff;
+}
+
+.section-page .detail.detail-premium{
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  overflow:hidden;
+  border-color:var(--line);
+  border-radius:22px;
+  background:#fff;
+  box-shadow:0 12px 32px rgba(38,59,59,.08);
+}
+
+.section-page .detail-premium>img,
+.section-page .detail-premium>.ph{
+  width:100%;
+  height:100%;
+  min-height:400px;
+  object-fit:cover;
+}
+
+.section-page .detail-premium .in{
+  max-height:none;
+  padding:clamp(20px,3vw,34px);
+}
+
+.section-page .detail-premium .in h2{
+  color:var(--teal);
+  font-family:"Bricolage Grotesque",Figtree,sans-serif;
+}
+
+.section-page .planner-panel{
+  padding:clamp(18px,3vw,28px);
+}
+
+.section-page .planner-panel select,
+.section-page .planner-panel input{
+  border-color:var(--line);
+  border-radius:12px;
+}
+
+.section-page .planner-panel .btn:not(.alt){
+  background:var(--cta);
+  color:var(--ink);
+}
+
+.section-page .planner-panel .btn:not(.alt):hover{
+  background:var(--coral-hover);
+}
+
+.section-page .planner-day{
+  margin:18px 0 24px;
+  padding:18px;
+  border:1px solid var(--line);
+  border-radius:20px;
+  background:#fff;
+  box-shadow:0 8px 24px rgba(38,59,59,.05);
+}
+
+.section-page .planner-day h3{
+  color:var(--teal);
+  font-family:"Bricolage Grotesque",Figtree,sans-serif;
+}
+
+.section-page .best-time-card{
+  max-width:none;
+  margin:0;
+  padding:clamp(22px,4vw,38px);
+  border-color:var(--line);
+  border-radius:22px;
+  box-shadow:0 10px 28px rgba(38,59,59,.06);
+}
+
+.section-page .section-page-empty{
+  padding:clamp(28px,6vw,58px) 22px;
+  border:1px solid var(--line);
+  border-radius:22px;
+  background:#fff;
+  text-align:center;
+  box-shadow:0 8px 24px rgba(38,59,59,.05);
+}
+
+.section-page-empty>span{
+  font-size:34px;
+}
+
+.section-page-empty h2{
+  margin-top:12px;
+  color:var(--teal);
+  font-size:clamp(23px,3vw,31px);
+}
+
+.section-page-empty p{
+  margin:10px 0 0;
+  color:var(--mute);
+  line-height:1.6;
+}
+
+@media(max-width:980px){
+  .section-page .places-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+
+@media(max-width:700px){
+  .section-page-topbar{
+    grid-template-columns:1fr auto;
+    gap:10px;
+    padding:10px 14px;
+  }
+  .section-page-brand{
+    justify-self:end;
+    font-size:11px;
+  }
+  .section-page-logo{
+    width:32px;
+    height:32px;
+  }
+  .section-page-actions{
+    grid-column:1 / -1;
+    justify-content:space-between;
+  }
+  .section-page-actions button{
+    flex:1;
+  }
+  .section-page-content{
+    padding:22px 14px 52px;
+  }
+  .section-page-hero{
+    grid-template-columns:1fr;
+  }
+  .section-page-hero-copy{
+    padding:26px 22px;
+  }
+  .section-page-cover{
+    min-height:220px;
+  }
+  .section-page-cover img,
+  .section-page-cover-fallback{
+    min-height:220px;
+    max-height:260px;
+  }
+  .section-page-main{
+    margin-top:20px;
+  }
+  .section-page .places-grid{
+    grid-template-columns:1fr;
+    gap:14px;
+  }
+  .section-page .card.card-premium{
+    min-height:0;
+  }
+  .section-page .card-premium>img,
+  .section-page .card-premium>.ph{
+    height:220px;
+    min-height:220px;
+  }
+  .section-page .detail.detail-premium{
+    grid-template-columns:1fr;
+  }
+  .section-page .detail-premium>img,
+  .section-page .detail-premium>.ph{
+    height:260px;
+    min-height:260px;
+  }
+  .section-page .planner-day{
+    padding:12px;
+  }
+  .section-page .planner-panel .row{
+    align-items:stretch;
   }
 }
 
@@ -1134,18 +3053,48 @@ const {useState,useEffect,useRef}=React;
 const CATS={
 temple:["Temple / shrine","#b5462a","🛕"],
 ghat:["Ghat","#2a6f97","🪔"],
-beach:["Beach","#1d7fb8","🏖️"],
-waterfall:["Waterfall","#0e9aa7","💧"],
+beach:["Beach","#1D6F8A","🏖️"],
+waterfall:["Waterfall","#0B6F79","💧"],
 fort:["Fort","#8a5a1f","🏰"],
 heritage:["Heritage","#9c6b14","🏛️"],
-viewpoint:["Viewpoint","#6b4fbb","🌄"],
+viewpoint:["Viewpoint","#5D6A28","🌄"],
 nature:["Nature","#2f7d4f","🌿"],
 attraction:["Attraction","#c0392b","📍"],
-restaurant:["Restaurant","#d9731a","🍽️"],
+restaurant:["Restaurant","#A84F08","🍽️"],
 cafe:["Cafe","#7a4a2b","☕"],
-street_food:["Street food","#c2185b","🌮"],
-market:["Market","#a23b8c","🛍️"]
+street_food:["Street food","#9B3F31","🌮"],
+market:["Market","#2F6765","🛍️"]
 };
+
+const FOOD_CULTURE_CATEGORIES=[
+  "restaurant","cafe","street_food","market","heritage","temple","ghat"
+];
+const EXPERIENCE_CATEGORIES=[
+  "nature","waterfall","beach","viewpoint","attraction"
+];
+const DETAIL_SECTION_TITLES={
+  popular:"Popular Places",
+  hidden:"Hidden Gems",
+  food:"Food & Culture",
+  experiences:"Experiences",
+  "best-time":"Best Time to Visit",
+  foryou:"For You",
+  trip:"Trip Planner",
+  itinerary:"Itinerary Planner",
+  budget:"Budget Planner"
+};
+const DESTINATION_SECTIONS=[
+  "popular","hidden","food","experiences","best-time","foryou",
+  "itinerary","budget","trip"
+];
+
+function placeFiltersForView(view) {
+  if(view==="popular")return {q:"",cats:[],gem:"popular"};
+  if(view==="hidden")return {q:"",cats:[],gem:"hidden"};
+  if(view==="food")return {q:"",cats:FOOD_CULTURE_CATEGORIES,gem:"all"};
+  if(view==="experiences")return {q:"",cats:EXPERIENCE_CATEGORIES,gem:"all"};
+  return {q:"",cats:[],gem:"all"};
+}
 
 const INTERESTS=[
 ["spiritual","🙏 Spiritual"],
@@ -1228,6 +3177,116 @@ function destinationScene(destination) {
   };
 }
 
+const BEST_TIME = {
+  jaipur: {
+    title: "October – March",
+    highlight: "November & February",
+    description: "The weather is pleasant for exploring forts, palaces, colourful markets and outdoor attractions.",
+    note: "Especially ideal months for sightseeing."
+  },
+
+  amritsar: {
+    title: "October – March",
+    highlight: "Festival season",
+    description: "Enjoy comfortable weather while exploring the Golden Temple and experiencing the city's cultural celebrations.",
+    note: "Diwali and Guru Nanak Jayanti add to the experience."
+  },
+
+  goa: {
+    title: "November – April",
+    highlight: "November, December & January",
+    description: "Enjoy pleasant beach weather, coastal experiences, water activities and Goa's vibrant culture.",
+    note: "Popular travel season for beach holidays."
+  },
+
+  manali: {
+    seasons: [
+      {
+        title: "March – June",
+        label: "Summer & sightseeing",
+        description: "Pleasant weather for mountain views, sightseeing, nature walks and outdoor activities."
+      },
+      {
+        title: "December – February",
+        label: "Winter & snowfall",
+        description: "A winter experience with snow-covered landscapes and opportunities to enjoy the snowy mountains."
+      }
+    ]
+  },
+
+  varanasi: {
+    title: "October – March",
+    highlight: "November is especially ideal",
+    description: "Pleasant weather for exploring the ghats, enjoying Ganga boat rides and visiting temples.",
+    note: "November is special for Dev Deepawali celebrations."
+  }
+};
+
+function getBestTime(destination) {
+  const slug = (destination?.slug || "").toLowerCase();
+  const name = (destination?.name || "").toLowerCase();
+
+  if (slug.includes("jaipur") || name.includes("jaipur"))
+    return BEST_TIME.jaipur;
+
+  if (slug.includes("amritsar") || name.includes("amritsar"))
+    return BEST_TIME.amritsar;
+
+  if (slug.includes("goa") || name.includes("goa"))
+    return BEST_TIME.goa;
+
+  if (slug.includes("manali") || name.includes("manali"))
+    return BEST_TIME.manali;
+
+  if (slug.includes("varanasi") || name.includes("varanasi") || name.includes("banaras"))
+    return BEST_TIME.varanasi;
+
+  return null;
+}
+
+function BestTimeCard({dest}) {
+  const info = getBestTime(dest);
+
+  if (!info) return null;
+
+  return (
+    <section className="best-time-card">
+      <div className="best-time-heading">
+        <div className="best-time-icon">🌤️</div>
+        <div>
+          <span className="best-time-eyebrow">PLAN YOUR VISIT</span>
+          <h2>Best Time to Visit {dest.name}</h2>
+        </div>
+      </div>
+
+      {info.seasons ? (
+        <div className="best-time-seasons">
+          {info.seasons.map((season, index) => (
+            <div className="best-time-season" key={index}>
+              <span className="best-time-season-label">
+                {season.label}
+              </span>
+              <h3>{season.title}</h3>
+              <p>{season.description}</p>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <>
+          <div className="best-time-months">{info.title}</div>
+          <div className="best-time-highlight">
+            ✦ {info.highlight}
+          </div>
+          <p className="best-time-description">
+            {info.description}
+          </p>
+          <p className="best-time-note">{info.note}</p>
+        </>
+      )}
+    </section>
+  );
+}
+
 const inr=n=>"₹"+Math.round(n).toLocaleString("en-IN");
 
 async function api(path,body){
@@ -1257,20 +3316,28 @@ const gmaps=(p,o)=>
   p.lat+","+p.lng+
   (o?"&origin="+o.lat+","+o.lng:"");
 
+const hasPlaceCoordinates=p=>{
+  if(p.lat===null||p.lat===undefined||p.lat===""||
+     p.lng===null||p.lng===undefined||p.lng==="")return false;
+  const lat=Number(p.lat),lng=Number(p.lng);
+  return Number.isFinite(lat)&&Number.isFinite(lng)&&
+    lat>=-90&&lat<=90&&lng>=-180&&lng<=180;
+};
 
-function Card({p,onSel,inTrip,toggle}){
+function Card({
+  p,onSel,inTrip,toggle,showDescription=false,variant="default"
+}){
 
   const c=CATS[p.category]||CATS.attraction;
+  const premium=variant==="premium";
 
-  return <div className="card" onClick={()=>onSel(p)}>
-
-   
-
+  return <div className={"card"+(premium?" card-premium":"")} onClick={()=>onSel(p)}>
 
 {p.image?
   <img
     src={p.image}
     alt={p.name}
+    loading="lazy"
     onError={e=>{e.target.style.display="none"}}
   />:
   <div className="ph">{c[2]}</div>
@@ -1290,6 +3357,14 @@ function Card({p,onSel,inTrip,toggle}){
         {p.distance_km!=null&&<span>{p.distance_km} km away</span>}
       </div>
 
+      {showDescription&&p.description&&p.description!=="Information not available"&&
+        <p className="card-description">{p.description}</p>
+      }
+
+      {premium&&p.address&&
+        <p className="card-location">⌖ {p.address}</p>
+      }
+
       {p.reasons&&<div className="m">{p.reasons.join(", ")}</div>}
     </div>
 
@@ -1306,11 +3381,11 @@ function Card({p,onSel,inTrip,toggle}){
   </div>;
 }
 
-function Detail({p,onClose,inTrip,toggle,origin}){
+function Detail({p,onClose,inTrip,toggle,origin,premium=false}){
 
   const c=CATS[p.category]||CATS.attraction;
 
-  return <div className="detail">
+  return <div className={"detail"+(premium?" detail-premium":"")}>
 
    {p.image?
   <img
@@ -1370,18 +3445,24 @@ function Detail({p,onClose,inTrip,toggle,origin}){
           {inTrip?"Remove from trip":"Add to trip"}
         </button>
 
-        <a href={gmaps(p,origin)} target="_blank" rel="noopener">Open in Google Maps</a>
+        {hasPlaceCoordinates(p)&&
+          <a className="btn sm" href={gmaps(p,origin)} target="_blank" rel="noopener">
+            Open in Google Maps
+          </a>
+        }
 
         {p.website&&<a href={p.website} target="_blank" rel="noopener">Website</a>}
 
-        <a href={p.source_url} target="_blank" rel="noopener">OpenStreetMap</a>
+        {p.source_url&&
+          <a href={p.source_url} target="_blank" rel="noopener">OpenStreetMap</a>
+        }
       </div>
 
     </div>
   </div>;
 }
 
-function LocationBox({origin,setOrigin,dest}){
+function LocationBox({origin,setOrigin,dest,premium=false}){
 
   const [text,setText]=useState(""),
   [msg,setMsg]=useState(""),
@@ -1434,7 +3515,7 @@ function LocationBox({origin,setOrigin,dest}){
   const km=origin&&dest?
     Math.round(hav(origin.lat,origin.lng,dest.lat,dest.lng)):null;
 
-  return <div className="box">
+  return <div className={"box location-box"+(premium?" location-box-premium":"")}>
 
     <h3>Planning to come, or already here?</h3>
 
@@ -1492,80 +3573,163 @@ function LocationBox({origin,setOrigin,dest}){
   </div>;
 }
 
-function Discover({dest,places,filters,setFilters,origin,setOrigin,sel,setSel,trip,toggle}){
-
+function PlaceFilterPanel({
+  dest,filters,setFilters,categoryOptions=Object.keys(CATS),
+  showPopularity=true,restrictCategorySelection=false,
+  placesLoading=false,placesCount=0,showAllPlaces=false
+}){
   const setCat=c=>setFilters(f=>({
     ...f,
     cats:f.cats.includes(c)?
-      f.cats.filter(x=>x!==c):
+      (restrictCategorySelection&&f.cats.length===1?
+        f.cats:
+        f.cats.filter(x=>x!==c)):
       [...f.cats,c]
   }));
 
-  const inTrip=p=>trip.some(t=>t.id===p.id);
-
-  return <>
-
-    <LocationBox origin={origin} setOrigin={setOrigin} dest={dest}/>
-
-    {sel&&
-      <Detail p={sel}
-        onClose={()=>setSel(null)}
-        inTrip={inTrip(sel)}
-        toggle={toggle}
-        origin={origin}/>
-    }
-
+  return <div className="places-filter-panel">
     <input aria-label="Search places"
       placeholder={"Search places in "+(dest?dest.name:"India")}
       value={filters.q}
       onChange={e=>setFilters({...filters,q:e.target.value})}
     />
 
-    <div className="seg" role="group" aria-label="Popularity">
-      {[["all","All"],["popular","Popular"],["hidden","💎 Hidden gems"]].map(([k,l])=>
-        <button key={k}
-          className={filters.gem===k?"on":""}
-          onClick={()=>setFilters({...filters,gem:k})}>
-          {l}
-        </button>
-      )}
-    </div>
+    {showPopularity&&
+      <div className="seg" role="group" aria-label="Popularity">
+        {[["all","All"],["popular","Popular"],["hidden","💎 Hidden gems"]].map(([k,l])=>
+          <button key={k}
+            className={filters.gem===k?"on":""}
+            onClick={()=>setFilters({...filters,gem:k})}>
+            {l}
+          </button>
+        )}
+      </div>
+    }
 
     <div className="chips">
-      {Object.entries(CATS).map(([k,v])=>
-        <button key={k}
-          className={"pill"+(filters.cats.includes(k)?" on":"")}
-          onClick={()=>setCat(k)}>
-          {v[2]} {v[0]}
-        </button>
-      )}
+      {categoryOptions.filter(k=>CATS[k]).map(k=>{
+        const v=CATS[k];
+        return (
+          <button key={k}
+            className={"pill"+(filters.cats.includes(k)?" on":"")}
+            onClick={()=>setCat(k)}>
+            {v[2]} {v[0]}
+          </button>
+        );
+      })}
     </div>
 
-    <p className="mute">
-      {places.length} places
-      {places.length>80?" (showing the first 80, use filters to narrow)":""}
+    <p className="mute places-count">
+      {placesLoading?"Loading places…":placesCount+" places"+
+        (placesCount>80&&!showAllPlaces?" (showing the first 80, use filters to narrow)":"")}
     </p>
-
-   
-{places.length===0?
-  <div className="empty">
-    No places match. Clear a filter or search a different name.
-  </div>:
-  <div className="places-grid">
-    {places.slice(0,80).map(p=>
-      <Card key={p.id} p={p}
-        onSel={setSel}
-        inTrip={inTrip(p)}
-        toggle={toggle}/>
-    )}
-  </div>
+  </div>;
 }
 
+function PlaceResults({
+  dest,places,trip,toggle,setSel,placesLoading=false,placesError="",
+  showDescriptions=false,showAllPlaces=false,premium=false,noResultsMessage
+}){
+  const inTrip=p=>trip.some(t=>t.id===p.id);
 
-  </>;
+  return placesLoading?
+    <div className="empty" role="status">Loading places for {dest.name}…</div>:
+    placesError?
+      <div className="err" role="alert">{placesError}</div>:
+      places.length===0?
+        <div className="empty" role="status">{noResultsMessage}</div>:
+        <div className="places-grid">
+          {places.slice(0,showAllPlaces?places.length:80).map(p=>
+            <Card key={p.id} p={p}
+              onSel={setSel}
+              inTrip={inTrip(p)}
+              toggle={toggle}
+              showDescription={showDescriptions}
+              variant={premium?"premium":"default"}/>
+          )}
+        </div>;
 }
 
-function ForYou({dest,origin,prefs,setPrefs,level,setLevel,days,trip,toggle,setSel,setErr,setTab,setTrip}){
+function Discover({
+  dest,places,filters,setFilters,origin,setOrigin,sel,setSel,trip,toggle,
+  placesLoading=false,placesError="",categoryOptions=Object.keys(CATS),
+  showDescriptions=false,showAllPlaces=false,restrictCategorySelection=false,
+  premium=false,
+  noResultsMessage="No places match. Clear a filter or search a different name."
+}){
+  const inTrip=p=>trip.some(t=>t.id===p.id);
+
+  return <div className={"discover-view"+(premium?" premium-discover":"")}>
+    <LocationBox origin={origin} setOrigin={setOrigin} dest={dest} premium={premium}/>
+
+    {sel&&
+      <Detail p={sel}
+        onClose={()=>setSel(null)}
+        inTrip={inTrip(sel)}
+        toggle={toggle}
+        origin={origin}
+        premium={premium}/>
+    }
+
+    <PlaceFilterPanel
+      dest={dest}
+      filters={filters}
+      setFilters={setFilters}
+      categoryOptions={categoryOptions}
+      restrictCategorySelection={restrictCategorySelection}
+      placesLoading={placesLoading}
+      placesCount={places.length}
+      showAllPlaces={showAllPlaces}/>
+
+    <PlaceResults
+      dest={dest}
+      places={places}
+      trip={trip}
+      toggle={toggle}
+      setSel={setSel}
+      placesLoading={placesLoading}
+      placesError={placesError}
+      showDescriptions={showDescriptions||premium}
+      showAllPlaces={showAllPlaces}
+      premium={premium}
+      noResultsMessage={noResultsMessage}/>
+  </div>;
+}
+
+function DestinationPlaces({
+  dest,places,filters,setFilters,origin,setOrigin,trip,toggle,setSel,
+  placesLoading,placesError,categoryOptions
+}){
+  return <div className="destination-place-list">
+    <LocationBox origin={origin} setOrigin={setOrigin} dest={dest} premium={true}/>
+    <PlaceFilterPanel
+      dest={dest}
+      filters={filters}
+      setFilters={setFilters}
+      categoryOptions={categoryOptions}
+      showPopularity={false}
+      placesLoading={placesLoading}
+      placesCount={places.length}
+      showAllPlaces={true}/>
+    <PlaceResults
+      dest={dest}
+      places={places}
+      trip={trip}
+      toggle={toggle}
+      setSel={setSel}
+      placesLoading={placesLoading}
+      placesError={placesError}
+      showDescriptions={true}
+      showAllPlaces={true}
+      premium={true}
+      noResultsMessage={`No places match in ${dest.name}. Adjust your search or filters.`}/>
+  </div>;
+}
+
+function ForYou({
+  dest,origin,prefs,setPrefs,level,setLevel,days,trip,toggle,setSel,sel,
+  setErr,setTrip,onNavigate,premium=false
+}){
 
   const [res,setRes]=useState(null),
   [busy,setBusy]=useState(false);
@@ -1615,234 +3779,724 @@ function ForYou({dest,origin,prefs,setPrefs,level,setLevel,days,trip,toggle,setS
       ...pick.filter(p=>!t.some(x=>x.id===p.id))
     ]);
 
-    setTab("trip");
+    onNavigate("trip");
   };
+
+  return <div className={premium?"destination-for-you":"legacy-for-you"}>
+
+    {sel?
+      <Detail p={sel}
+        onClose={()=>setSel(null)}
+        inTrip={inTrip(sel)}
+        toggle={toggle}
+        origin={origin}
+        premium={premium}/>:
+      <>
+        <div className={"box"+(premium?" planner-panel for-you-panel":"")}>
+          <h3>What do you enjoy?</h3>
+
+          <div className="chips">
+            {INTERESTS.map(([k,l])=>
+              <button key={k}
+                className={"pill"+(prefs.interests.includes(k)?" on":"")}
+                onClick={()=>flip(k)}>
+                {l}
+              </button>
+            )}
+          </div>
+
+          <label className="f" htmlFor="hp">Famous spots ↔ Hidden gems</label>
+
+          <input id="hp" type="range" min="0" max="1" step="0.1"
+            value={prefs.hidden}
+            onChange={e=>setPrefs({...prefs,hidden:+e.target.value})}
+          />
+
+          <div className="row" style={{marginTop:6}}>
+            <div style={{flex:1}}>
+              <label className="f" htmlFor="dy">Days</label>
+              <input id="dy" type="number" min="1" max="10"
+                value={days} readOnly/>
+            </div>
+
+            <div style={{flex:1}}>
+              <label className="f" htmlFor="lv">Budget style</label>
+              <select id="lv" value={level}
+                onChange={e=>setLevel(e.target.value)}>
+                <option value="budget">Budget</option>
+                <option value="mid">Comfortable</option>
+                <option value="premium">Premium</option>
+              </select>
+            </div>
+          </div>
+
+          <div style={{marginTop:12}}>
+            <button className="btn" onClick={go} disabled={busy}>
+              {busy?"Finding…":"Show my picks"}
+            </button>
+          </div>
+        </div>
+
+        {res && <>
+          {res.sights.length === 0 && res.food.length === 0 &&
+            <div className="empty">
+              No recommendations found for this destination.
+              Try selecting different interests or exploring another destination.
+            </div>
+          }
+
+          {res.sights.length > 0 && <>
+            <h3 style={{margin:"6px 0 8px"}}>Places for you</h3>
+            <div className="places-grid">
+              {res.sights.map(p =>
+                <Card key={p.id} p={p}
+                  onSel={setSel}
+                  inTrip={inTrip(p)}
+                  toggle={toggle}
+                  showDescription={premium}
+                  variant={premium?"premium":"default"}/>
+              )}
+            </div>
+          </>}
+
+          {res.food.length > 0 && <>
+            <h3 style={{margin:"14px 0 8px"}}>Food for you</h3>
+            <div className="places-grid">
+              {res.food.map(p =>
+                <Card key={p.id} p={p}
+                  onSel={setSel}
+                  inTrip={inTrip(p)}
+                  toggle={toggle}
+                  showDescription={premium}
+                  variant={premium?"premium":"default"}/>
+              )}
+            </div>
+          </>}
+
+          {(res.sights.length > 0 || res.food.length > 0) &&
+            <button className="btn" onClick={addAll}>
+              Build a {days}-day plan from these picks
+            </button>
+          }
+        </>}
+      </>
+    }
+
+  </div>;
+}
+
+function Landing({slides,activeSlide,onExplore}) {
+  return (
+    <main className="landing-page">
+      <div className="landing-slideshow" aria-hidden="true">
+        {slides.map((src,index)=>
+          <img
+            key={src}
+            className={"landing-slide"+(index===activeSlide?" active":"")}
+            src={src}
+            alt=""
+            onError={e=>{e.currentTarget.style.display="none"}}
+          />
+        )}
+      </div>
+      <section className="landing-content">
+        <h1 className="landing-title">WANDER INDIA</h1>
+        <p className="landing-tagline">Discover India Beyond the Ordinary</p>
+        <button className="landing-explore-button" onClick={onExplore}>
+          EXPLORE INDIA
+        </button>
+      </section>
+    </main>
+  );
+}
+
+const EXPLORE_DESTINATION_ORDER=["jaipur","amritsar","goa","manali","varanasi"];
+
+function ExploreIndia({dests,photos,onDestination,onHome}) {
+  const [query,setQuery]=useState("");
+  const destinations=EXPLORE_DESTINATION_ORDER
+    .map(slug=>dests.find(d=>d.slug===slug))
+    .filter(Boolean);
+  const normalizedQuery=query.trim().toLowerCase();
+  const filtered=destinations.filter(d=>
+    [d.name,d.slug,d.tagline].filter(Boolean).join(" ").toLowerCase().includes(normalizedQuery)
+  );
+
+  return (
+    <main className="explore-page">
+      <header className="explore-topbar">
+        <button className="explore-wordmark" onClick={onHome}>WANDER INDIA</button>
+        <button className="explore-back" onClick={onHome}>← Home</button>
+      </header>
+
+      <div className="explore-content">
+        <section className="explore-intro">
+          <div>
+            <span className="explore-eyebrow">YOUR INDIA JOURNEY STARTS HERE</span>
+            <h1>Explore India</h1>
+            <p>Find your next unforgettable destination.</p>
+          </div>
+          <label className="explore-search">
+            <span className="explore-search-icon" aria-hidden="true">⌕</span>
+            <input
+              type="search"
+              aria-label="Search destinations"
+              placeholder="Search destinations"
+              value={query}
+              onChange={e=>setQuery(e.target.value)}
+            />
+          </label>
+        </section>
+
+        <section aria-labelledby="featured-destinations-heading">
+          <div className="explore-section-heading">
+            <h2 id="featured-destinations-heading">Featured Destinations</h2>
+            <span className="explore-result-count">
+              {filtered.length} {filtered.length===1?"destination":"destinations"}
+            </span>
+          </div>
+
+          <div className="explore-destination-grid">
+            {filtered.length ? filtered.map(d=>
+              <button
+                key={d.slug}
+                className="explore-destination-card"
+                onClick={()=>onDestination(d)}
+              >
+                <span className="explore-destination-image">
+                  <span className="explore-photo-fallback">{d.name}</span>
+                  {photos[d.slug]?.[0] &&
+                    <img
+                      src={photos[d.slug][0]}
+                      alt={d.name+" destination"}
+                      loading="lazy"
+                      onError={e=>{e.currentTarget.style.display="none"}}
+                    />}
+                </span>
+                <span className="explore-card-copy">
+                  <strong>{d.name}</strong>
+                  {d.tagline&&<span>{d.tagline}</span>}
+                </span>
+              </button>
+            ):(
+              <div className="explore-empty" role="status">
+                No destinations match “{query}”. Try another search.
+              </div>
+            )}
+          </div>
+        </section>
+      </div>
+    </main>
+  );
+}
+
+function DestinationDetail({dest,gallery,fallbackPhotos,galleryLoading,onBack,onNavigate}) {
+  const scene=destinationScene(dest);
+  const photos=[...new Set([...gallery,...fallbackPhotos].filter(Boolean))];
+  const cover=photos[0];
+  const galleryPhotos=[
+    photos[0],
+    photos[1]||photos[0],
+    photos[2]||photos[1]||photos[0]
+  ];
+
+  const exploreCards=[
+    ["📍","Popular Places","Discover the destination’s most-loved sights.","popular"],
+    ["✦","Hidden Gems","Find quieter places worth adding to your journey.","hidden"],
+    ["🍽️","Food & Culture","Explore local flavours, markets and traditions.","food"],
+    ["✺","Experiences","Browse nature, outdoor and memorable activities.","experiences"]
+  ];
+
+  const planCards=[
+    ["🌤️","Best Time to Visit","Find a season that suits your trip.","best-time"],
+    ["🧭","Itinerary","Build a route from places saved to your trip.","itinerary"],
+    ["₹","Budget Planner","Estimate costs for your travel style.","budget"]
+  ];
+
+  const navigateTo=target=>{
+    window.scrollTo(0,0);
+    onNavigate(target);
+  };
+
+  return (
+    <main className="destination-detail">
+      <header className="destination-detail-topbar">
+        <span className="destination-detail-wordmark">WANDER INDIA</span>
+        <div className="destination-detail-actions">
+          <button
+            className="destination-detail-for-you"
+            onClick={()=>navigateTo("foryou")}
+          >
+            For You
+          </button>
+          <button className="destination-detail-back" onClick={onBack}>
+            ← Back to Explore
+          </button>
+        </div>
+      </header>
+
+      <section className="destination-detail-hero">
+        {cover&&
+          <img
+            className="destination-detail-hero-image"
+            src={cover}
+            alt={dest.name+" landscape"}
+          />}
+        <div className="destination-detail-hero-copy">
+          <span className="destination-detail-eyebrow">YOUR NEXT ADVENTURE STARTS HERE</span>
+          <h1>{dest.name}</h1>
+          <p className="destination-detail-tagline">
+            {dest.tagline||scene.description}
+          </p>
+          <span className="destination-detail-count">
+            ✦ {dest.count||0} places to discover
+          </span>
+        </div>
+      </section>
+
+      <div className="destination-detail-content">
+        <section className="destination-detail-section" aria-labelledby="destination-gallery-heading">
+          <div className="destination-detail-section-heading">
+            <div>
+              <span>SCENES FROM {dest.name.toUpperCase()}</span>
+              <h2 id="destination-gallery-heading">A closer look</h2>
+            </div>
+            <p>{scene.description}</p>
+          </div>
+
+          <div className="destination-detail-gallery" aria-label={dest.name+" photo gallery"}>
+            {galleryPhotos.map((photo,index)=>
+              <div className="destination-detail-gallery-item" key={index}>
+                <span className="destination-detail-gallery-fallback">
+                  {galleryLoading?"Finding destination photos…":dest.name}
+                </span>
+                {photo&&
+                  <img
+                    src={photo}
+                    alt={dest.name+" travel view "+(index+1)}
+                    onError={e=>{e.currentTarget.style.display="none"}}
+                  />}
+              </div>
+            )}
+          </div>
+        </section>
+
+        <section className="destination-detail-section" aria-labelledby="destination-explore-heading">
+          <div className="destination-detail-section-heading">
+            <div>
+              <span>MAKE IT YOUR OWN</span>
+              <h2 id="destination-explore-heading">Explore this destination</h2>
+            </div>
+            <p>Choose what you want to discover and explore places selected for {dest.name}.</p>
+          </div>
+          <div className="destination-detail-card-grid">
+            {exploreCards.map(([icon,title,description,target])=>
+              <button
+                className="destination-detail-nav-card"
+                key={target}
+                onClick={()=>navigateTo(target)}
+              >
+                <span className="destination-detail-nav-icon" aria-hidden="true">{icon}</span>
+                <strong>{title}</strong>
+                <span>{description}</span>
+              </button>
+            )}
+          </div>
+        </section>
+
+        <section className="destination-detail-section" aria-labelledby="destination-plan-heading">
+          <div className="destination-detail-section-heading">
+            <div>
+              <span>PLAN YOUR VISIT</span>
+              <h2 id="destination-plan-heading">Make the most of your trip</h2>
+            </div>
+          </div>
+          <div className="destination-detail-plan-grid">
+            {planCards.map(([icon,title,description,target])=>
+              <button
+                className="destination-detail-nav-card"
+                key={target}
+                onClick={()=>navigateTo(target)}
+              >
+                <span className="destination-detail-nav-icon" aria-hidden="true">{icon}</span>
+                <strong>{title}</strong>
+                <span>{description}</span>
+              </button>
+            )}
+          </div>
+        </section>
+      </div>
+    </main>
+  );
+}
+
+function Trip({
+  dest,trip,toggle,plan,planLoading,planError,days,setDays,travelers,setTravelers,
+  level,setLevel,total,setTotal,budget,budgetLoading,setSel,clear,focus=null,premium=false
+}){
+
+  const tooMany=trip.length>days*6;
+  const showItinerary=focus!=="budget";
+  const showBudget=focus!=="itinerary";
+  const panelClass="box"+(premium?" planner-panel":"");
 
   return <>
 
-    <div className="box">
-      <h3>What do you enjoy?</h3>
+    {showItinerary&&
+      <div id="trip-itinerary" className={panelClass+" trip-planner-anchor"}>
+        <h3>Your trip</h3>
 
-      <div className="chips">
-        {INTERESTS.map(([k,l])=>
-          <button key={k}
-            className={"pill"+(prefs.interests.includes(k)?" on":"")}
-            onClick={()=>flip(k)}>
-            {l}
-          </button>
-        )}
-      </div>
+        <div className="row">
+          <div style={{flex:1}}>
+            <label className="f" htmlFor="d2">Days</label>
+            <input id="d2" type="number" min="1" max="10"
+              value={days}
+              onChange={e=>setDays(Math.max(1,Math.min(10,+e.target.value||1)))}/>
+          </div>
 
-      <label className="f" htmlFor="hp">Famous spots ↔ Hidden gems</label>
-
-      <input id="hp" type="range" min="0" max="1" step="0.1"
-        value={prefs.hidden}
-        onChange={e=>setPrefs({...prefs,hidden:+e.target.value})}
-      />
-
-      <div className="row" style={{marginTop:6}}>
-        <div style={{flex:1}}>
-          <label className="f" htmlFor="dy">Days</label>
-          <input id="dy" type="number" min="1" max="10"
-            value={days} readOnly/>
+          <div style={{flex:1}}>
+            <label className="f" htmlFor="tv">Travellers</label>
+            <input id="tv" type="number" min="1" max="20"
+              value={travelers}
+              onChange={e=>setTravelers(Math.max(1,Math.min(20,+e.target.value||1)))}/>
+          </div>
         </div>
 
-        <div style={{flex:1}}>
-          <label className="f" htmlFor="lv">Budget style</label>
-          <select id="lv" value={level}
-            onChange={e=>setLevel(e.target.value)}>
-            <option value="budget">Budget</option>
-            <option value="mid">Comfortable</option>
-            <option value="premium">Premium</option>
-          </select>
-        </div>
-      </div>
+        {trip.length===0?
+          <div className="empty">Nothing here yet. Browse places and tap + to build your trip.</div>:
+          <>
+            <p className="mute">
+              {trip.length} places saved. Days are grouped by how close places are to each other.
+            </p>
 
-      <div style={{marginTop:12}}>
-        <button className="btn" onClick={go} disabled={busy}>
-          {busy?"Finding…":"Show my picks"}
-        </button>
-      </div>
-    </div>
+            {tooMany&&
+              <div className="err">That's a lot for {days} day(s). Remove a few places or add days.</div>
+            }
 
-    
-    {res && <>
-      {res.sights.length === 0 && res.food.length === 0 &&
-        <div className="empty">
-          No recommendations found for this destination.
-          Try selecting different interests or exploring another destination.
+            <button className="btn alt sm" onClick={clear}>Clear all</button>
+          </>
+        }
+      </div>
+    }
+
+    {showItinerary&&<>
+      {planError&&<div className="err" role="alert">{planError}</div>}
+      {planLoading&&<p className="mute" role="status">Building your itinerary…</p>}
+      {!planLoading&&!planError&&trip.length>0&&plan.length===0&&
+        <div className="empty" role="status">
+          No itinerary was returned for these saved places. Try changing your places or trip length.
         </div>
       }
 
-      {res.sights.length > 0 && <>
-        <h3 style={{margin:"6px 0 8px"}}>Places for you</h3>
-        {res.sights.map(p =>
-          <Card key={p.id} p={p}
-            onSel={q => setSel(q)}
-            inTrip={inTrip(p)}
-            toggle={toggle}/>
-        )}
-      </>}
+      {plan.map(d=>
+        <div className={"day"+(premium?" planner-day":"")} key={d.day}>
+          <h3>Day {d.day}
+            <span className="mute" style={{fontWeight:400}}>
+              about {d.km} km between stops
+            </span>
+          </h3>
 
-      {res.food.length > 0 && <>
-        <h3 style={{margin:"14px 0 8px"}}>Food for you</h3>
-        {res.food.map(p =>
-          <Card key={p.id} p={p}
-            onSel={q => setSel(q)}
-            inTrip={inTrip(p)}
-            toggle={toggle}/>
-        )}
-      </>}
+          {d.places.map(p=>
+            <div key={p.id}>
+              <Card p={p} onSel={setSel}
+                inTrip={trip.some(t=>t.id===p.id)}
+                toggle={q=>toggle(q)}
+                showDescription={premium}
+                variant={premium?"premium":"default"}/>
 
-      {(res.sights.length > 0 || res.food.length > 0) &&
-        <button className="btn" onClick={addAll}>
-          Build a {days}-day plan from these picks
-        </button>
-      }
+              {p.suggested&&
+                <p className="mute" style={{margin:"-4px 0 8px 6px"}}>
+                  Suggested meal stop near this day's route. Tap + to keep it.
+                </p>
+              }
+            </div>
+          )}
+        </div>
+      )}
     </>}
 
+    {showBudget&&
+      <div id="trip-budget" className={panelClass+" trip-planner-anchor"} style={{marginTop:16}}>
+        <h3>Budget <span className="tag-est">Estimate, not verified</span></h3>
+
+        {focus==="budget"&&
+          <>
+            <p className="mute">
+              Estimate for {days} day{days===1?"":"s"} and {travelers} traveller{travelers===1?"":"s"}.
+              {trip.length>0&&" "+trip.length+" saved places in your trip."}
+            </p>
+            <div className="row">
+              <div style={{flex:1}}>
+                <label className="f" htmlFor="budget-days">Days</label>
+                <input id="budget-days" type="number" min="1" max="10"
+                  value={days}
+                  onChange={e=>setDays(Math.max(1,Math.min(10,+e.target.value||1)))}/>
+              </div>
+              <div style={{flex:1}}>
+                <label className="f" htmlFor="budget-travelers">Travellers</label>
+                <input id="budget-travelers" type="number" min="1" max="20"
+                  value={travelers}
+                  onChange={e=>setTravelers(Math.max(1,Math.min(20,+e.target.value||1)))}/>
+              </div>
+            </div>
+            {trip.length>0&&
+              <button className="btn alt sm" onClick={clear}>Clear saved places</button>
+            }
+          </>
+        }
+
+        <div className="row">
+          <div style={{flex:1}}>
+            <label className="f" htmlFor="bl">Style</label>
+            <select id="bl" value={level}
+              onChange={e=>setLevel(e.target.value)}>
+              <option value="budget">Budget</option>
+              <option value="mid">Comfortable</option>
+              <option value="premium">Premium</option>
+            </select>
+          </div>
+
+          <div style={{flex:1}}>
+            <label className="f" htmlFor="tb">Your total budget (₹)</label>
+            <input id="tb" type="number" min="0"
+              placeholder="optional"
+              value={total}
+              onChange={e=>setTotal(e.target.value)}/>
+          </div>
+        </div>
+
+        {budgetLoading?
+          <p className="mute" role="status">Calculating budget…</p>:
+          budget?<>
+          <table style={{marginTop:10}}>
+            <tbody>
+              {Object.entries(budget.items).map(([k,v])=>
+                <tr key={k}>
+                  <td>{k}</td>
+                  <td>{inr(v.low)} – {inr(v.high)}</td>
+                </tr>
+              )}
+
+              <tr>
+                <td><b>Total ({budget.level_name})</b></td>
+                <td><b>{inr(budget.total.low)} – {inr(budget.total.high)}</b></td>
+              </tr>
+            </tbody>
+          </table>
+
+          {budget.fit==="within"&&
+            <p style={{color:"var(--success)"}}><b>Your budget covers this estimate.</b></p>
+          }
+
+          {budget.fit==="tight"&&
+            <p style={{color:"var(--warning)"}}>
+              <b>Tight:</b> it covers the middle estimate but not the high end.
+            </p>
+          }
+
+          {budget.fit==="over"&&
+            <p style={{color:"var(--danger)"}}>
+              <b>Over budget:</b> about {inr(budget.total.estimate-budget.total_budget)} short at this style. Try fewer days or the Budget style.
+            </p>
+          }
+
+          <p className="mute">
+            {budget.note} Accommodation counts {Math.max(days-1,0)} night(s), 2 people per room.
+          </p>
+        </>:<div className="empty" role="status">Budget estimate is unavailable. Check the error above and try again.</div>}
+
+      </div>
+    }
   </>;
 }
 
-function Trip({dest,trip,toggle,plan,days,setDays,travelers,setTravelers,level,setLevel,total,setTotal,budget,setSel,clear}){
+function DestinationSectionPage({
+  dest,gallery,fallbackPhotos,section,places,filters,setFilters,origin,setOrigin,
+  sel,setSel,trip,toggle,placesLoading,placesError,plan,planLoading,planError,
+  days,setDays,travelers,setTravelers,level,setLevel,total,setTotal,budget,
+  budgetLoading,err,clearTrip,prefs,setPrefs,setErr,setTrip,onBack,onNavigate
+}){
 
-  const tooMany=trip.length>days*6;
+  const titles={
+    popular:"Popular Places",
+    hidden:"Hidden Gems",
+    food:"Food & Culture",
+    experiences:"Experiences",
+    foryou:"For You",
+    "best-time":"Best Time to Visit",
+    itinerary:"Itinerary Planner",
+    budget:"Budget Planner",
+    trip:"My Trip"
+  };
+  const descriptions={
+    popular:`Browse popular places listed for ${dest.name}.`,
+    hidden:`Explore hidden gems classified from the available place data for ${dest.name}.`,
+    food:`Find food and cultural places listed for ${dest.name}.`,
+    experiences:`Browse activities and attractions listed for ${dest.name}.`,
+    foryou:`Recommendations chosen for your interests in ${dest.name}.`,
+    "best-time":`Season guidance for planning a visit to ${dest.name}.`,
+    itinerary:`Build a day-by-day route from places saved for ${dest.name}.`,
+    budget:`Estimate trip costs for ${dest.name} and adjust the plan to your travel style.`,
+    trip:`Manage saved places, itinerary and budget for ${dest.name}.`
+  };
+  const photos=[...new Set([...gallery,...fallbackPhotos].filter(Boolean))];
+  const hasPlaces=["popular","hidden","food","experiences"].includes(section);
 
-  return <>
-
-    <div className="box">
-      <h3>Your trip</h3>
-
-      <div className="row">
-        <div style={{flex:1}}>
-          <label className="f" htmlFor="d2">Days</label>
-          <input id="d2" type="number" min="1" max="10"
-            value={days}
-            onChange={e=>setDays(Math.max(1,Math.min(10,+e.target.value||1)))}/>
-        </div>
-
-        <div style={{flex:1}}>
-          <label className="f" htmlFor="tv">Travellers</label>
-          <input id="tv" type="number" min="1" max="20"
-            value={travelers}
-            onChange={e=>setTravelers(Math.max(1,Math.min(20,+e.target.value||1)))}/>
-        </div>
+  return <main className="section-page">
+    <header className="section-page-topbar">
+      <button className="section-page-back" onClick={sel?()=>setSel(null):onBack}>
+        {sel?"← Back to "+titles[section]:"← Back to "+dest.name}
+      </button>
+      <div className="section-page-brand">
+        <span className="section-page-logo">W</span>
+        <span>WANDER INDIA</span>
       </div>
+      <div className="section-page-actions">
+        <button onClick={()=>onNavigate("foryou")}>For You</button>
+        <button onClick={()=>onNavigate("trip")}>
+          My Trip <span>{trip.length}</span>
+        </button>
+      </div>
+    </header>
 
-      {trip.length===0?
-        <div className="empty">Nothing here yet. Tap + on any place in Discover or For You.</div>:
-        <>
-          <p className="mute">
-            {trip.length} places saved. Days are grouped by how close places are to each other.
-          </p>
-
-          {tooMany&&
-            <div className="err">That's a lot for {days} day(s). Remove a few places or add days.</div>
-          }
-
-          <button className="btn alt sm" onClick={clear}>Clear all</button>
-        </>
-      }
-    </div>
-
-    {plan.map(d=>
-      <div className="day" key={d.day}>
-        <h3>Day {d.day}
-          <span className="mute" style={{fontWeight:400}}>
-            about {d.km} km between stops
-          </span>
-        </h3>
-
-        {d.places.map(p=>
-          <div key={p.id}>
-            <Card p={p} onSel={setSel}
-              inTrip={trip.some(t=>t.id===p.id)}
-              toggle={q=>toggle(q)}/>
-
-            {p.suggested&&
-              <p className="mute" style={{margin:"-4px 0 8px 6px"}}>
-                Suggested meal stop near this day's route. Tap + to keep it.
-              </p>
+    <div className="section-page-content">
+      {!sel&&
+        <section className="section-page-hero">
+          <div className="section-page-hero-copy">
+            <span className="section-page-eyebrow">{dest.name} · DESTINATION GUIDE</span>
+            <h1>{titles[section]||"Explore"}</h1>
+            <p>{descriptions[section]||`Explore ${dest.name} and plan your visit.`}</p>
+            {dest.tagline&&<p className="section-page-tagline">{dest.tagline}</p>}
+            {hasPlaces&&
+              <span className="section-page-count">
+                {placesLoading?"Finding places…":places.length+" places"}
+              </span>
             }
           </div>
-        )}
+          <div className="section-page-cover">
+            {photos.length>0?
+              <img src={photos[0]} alt={dest.name+" destination"} />:
+              <div className="section-page-cover-fallback" aria-label={dest.name}>
+                {dest.name}
+              </div>
+            }
+            <span>{dest.name}</span>
+          </div>
+        </section>
+      }
+
+      <div className="section-page-main">
+        {!sel&&err&&<div className="err" role="alert">{err}</div>}
+
+        {sel&&section!=="foryou"&&
+          <Detail p={sel}
+            onClose={()=>setSel(null)}
+            inTrip={trip.some(t=>t.id===sel.id)}
+            toggle={toggle}
+            origin={origin}
+            premium={true}/>
+        }
+
+        {hasPlaces&&!sel&&
+          <DestinationPlaces
+            dest={dest}
+            places={places}
+            filters={filters}
+            setFilters={setFilters}
+            origin={origin}
+            setOrigin={setOrigin}
+            sel={sel}
+            setSel={setSel}
+            trip={trip}
+            toggle={toggle}
+            placesLoading={placesLoading}
+            placesError={placesError}
+            categoryOptions={
+              section==="food"?
+                FOOD_CULTURE_CATEGORIES:
+                section==="experiences"?
+                  EXPERIENCE_CATEGORIES:
+                  Object.keys(CATS)
+            }
+          />
+        }
+
+        {section==="foryou"&&
+          <ForYou
+            dest={dest}
+            origin={origin}
+            prefs={prefs}
+            setPrefs={setPrefs}
+            level={level}
+            setLevel={setLevel}
+            days={days}
+            trip={trip}
+            toggle={toggle}
+            setSel={setSel}
+            sel={sel}
+            setErr={setErr}
+            setTrip={setTrip}
+            onNavigate={onNavigate}
+            premium={true}/>
+        }
+
+        {!sel&&section==="best-time"&&
+          (getBestTime(dest)?
+            <BestTimeCard dest={dest}/>:
+            <div className="section-page-empty">
+              <span aria-hidden="true">🌤️</span>
+              <h2>Season details aren’t available yet</h2>
+              <p>No destination-specific best-time information is available for {dest.name}.</p>
+            </div>
+          )
+        }
+
+        {!sel&&(section==="itinerary"||section==="budget"||section==="trip")&&<>
+          <Trip
+            dest={dest}
+            trip={trip}
+            toggle={toggle}
+            plan={plan}
+            planLoading={planLoading}
+            planError={planError}
+            days={days}
+            setDays={setDays}
+            travelers={travelers}
+            setTravelers={setTravelers}
+            level={level}
+            setLevel={setLevel}
+            total={total}
+            setTotal={setTotal}
+            budget={budget}
+            budgetLoading={budgetLoading}
+            setSel={setSel}
+            clear={clearTrip}
+            focus={section==="trip"?null:section}
+            premium={true}/>
+        </>}
       </div>
-    )}
-
-    <div className="box" style={{marginTop:16}}>
-      <h3>Budget <span className="tag-est">Estimate, not verified</span></h3>
-
-      <div className="row">
-        <div style={{flex:1}}>
-          <label className="f" htmlFor="bl">Style</label>
-          <select id="bl" value={level}
-            onChange={e=>setLevel(e.target.value)}>
-            <option value="budget">Budget</option>
-            <option value="mid">Comfortable</option>
-            <option value="premium">Premium</option>
-          </select>
-        </div>
-
-        <div style={{flex:1}}>
-          <label className="f" htmlFor="tb">Your total budget (₹)</label>
-          <input id="tb" type="number" min="0"
-            placeholder="optional"
-            value={total}
-            onChange={e=>setTotal(e.target.value)}/>
-        </div>
-      </div>
-
-      {budget?<>
-        <table style={{marginTop:10}}>
-          <tbody>
-            {Object.entries(budget.items).map(([k,v])=>
-              <tr key={k}>
-                <td>{k}</td>
-                <td>{inr(v.low)} – {inr(v.high)}</td>
-              </tr>
-            )}
-
-            <tr>
-              <td><b>Total ({budget.level_name})</b></td>
-              <td><b>{inr(budget.total.low)} – {inr(budget.total.high)}</b></td>
-            </tr>
-          </tbody>
-        </table>
-
-        {budget.fit==="within"&&
-          <p style={{color:"#1f6b3d"}}><b>Your budget covers this estimate.</b></p>
-        }
-
-        {budget.fit==="tight"&&
-          <p style={{color:"#8a5a00"}}>
-            <b>Tight:</b> it covers the middle estimate but not the high end.
-          </p>
-        }
-
-        {budget.fit==="over"&&
-          <p style={{color:"#8a1c12"}}>
-            <b>Over budget:</b> about {inr(budget.total.estimate-budget.total_budget)} short at this style. Try fewer days or the Budget style.
-          </p>
-        }
-
-        <p className="mute">
-          {budget.note} Accommodation counts {Math.max(days-1,0)} night(s), 2 people per room.
-        </p>
-      </>:<p className="mute">Calculating…</p>}
-
     </div>
-  </>;
+  </main>;
 }
 
 function App(){
 
   const [dest,setDest]=useState(null),
   [dests,setDests]=useState([]),
+  [screen,setScreen]=useState("landing"),
   [tab,setTab]=useState("discover"),
   [places,setPlaces]=useState([]),
   [err,setErr]=useState("");
+  const [placesLoading,setPlacesLoading]=useState(false);
+  const [placesError,setPlacesError]=useState("");
+  const [detailReturn,setDetailReturn]=useState(false);
+  const [detailSection,setDetailSection]=useState(null);
+  const [tripFocus,setTripFocus]=useState(null);
   const [gallery,setGallery]=useState([]);
   const [galleryLoading,setGalleryLoading]=useState(false);
+  const [landingPhotos,setLandingPhotos]=useState({});
+  const [scenicSlides,setScenicSlides]=useState([]);
+  const [activeScenicSlide,setActiveScenicSlide]=useState(0);
 
   const [filters,setFilters]=useState({
     q:"",
@@ -1872,7 +4526,10 @@ function App(){
   });
 
   const [plan,setPlan]=useState([]),
-  [budget,setBudget]=useState(null);
+  [planLoading,setPlanLoading]=useState(false),
+  [planError,setPlanError]=useState(""),
+  [budget,setBudget]=useState(null),
+  [budgetLoading,setBudgetLoading]=useState(false);
 
   useEffect(()=>{
     api("/api/destinations").then(d=>{
@@ -1896,6 +4553,59 @@ function App(){
     }).catch(e=>setErr("Can't reach the server: "+e.message));
 
   },[]);
+
+  useEffect(()=>{
+    let cancelled=false;
+    const searches=[
+      "Patagonia mountain landscape",
+      "tropical beach coastline",
+      "alpine lake mountain landscape",
+      "forest landscape waterfall",
+      "desert sand dunes landscape"
+    ];
+
+    Promise.all(searches.map(async query=>{
+      const params=new URLSearchParams({
+        action:"query",
+        generator:"search",
+        gsrsearch:query,
+        gsrnamespace:"6",
+        gsrlimit:"5",
+        prop:"imageinfo",
+        iiprop:"url",
+        iiurlwidth:"2000",
+        format:"json",
+        origin:"*"
+      });
+
+      try{
+        const response=await fetch("https://commons.wikimedia.org/w/api.php?"+params.toString());
+        if(!response.ok)return [];
+        const data=await response.json();
+        return Object.values(data.query?.pages||{})
+          .filter(p=>p.imageinfo?.[0]?.thumburl)
+          .map(p=>p.imageinfo[0].thumburl)
+          .slice(0,1);
+      }catch(e){
+        return [];
+      }
+    })).then(results=>{
+      if(cancelled)return;
+      const photos=[...new Set(results.flat())];
+      setScenicSlides(photos);
+      setActiveScenicSlide(0);
+    });
+
+    return()=>{cancelled=true;};
+  },[]);
+
+  useEffect(()=>{
+    if(scenicSlides.length<2)return;
+    const timer=setInterval(()=>{
+      setActiveScenicSlide(index=>(index+1)%scenicSlides.length);
+    },6500);
+    return()=>clearInterval(timer);
+  },[scenicSlides.length]);
 
 
   useEffect(()=>{
@@ -1942,8 +4652,57 @@ function App(){
   },[dest]);
 
   useEffect(()=>{
+    if(!dests.length)return;
+
+    let cancelled=false;
+
+    Promise.all(dests.map(async d=>{
+      const scene=destinationScene(d);
+      const params=new URLSearchParams({
+        action:"query",
+        generator:"search",
+        gsrsearch:scene.query,
+        gsrnamespace:"6",
+        gsrlimit:"6",
+        prop:"imageinfo",
+        iiprop:"url",
+        iiurlwidth:"1200",
+        format:"json",
+        origin:"*"
+      });
+
+      try{
+        const response=await fetch("https://commons.wikimedia.org/w/api.php?"+params.toString());
+        if(!response.ok)return [d.slug,[]];
+        const data=await response.json();
+        const photos=Object.values(data.query?.pages||{})
+          .filter(p=>p.imageinfo?.[0]?.thumburl)
+          .map(p=>p.imageinfo[0].thumburl)
+          .slice(0,3);
+        return [d.slug,photos];
+      }catch(e){
+        return [d.slug,[]];
+      }
+    })).then(entries=>{
+      if(!cancelled)setLandingPhotos(Object.fromEntries(entries));
+    });
+
+    return()=>{cancelled=true;};
+  },[dests]);
+
+  useEffect(()=>{
+
+    if(detailSection==="best-time"){
+      setPlacesLoading(false);
+      setPlacesError("");
+      return;
+    }
 
     if(!dest)return;
+
+    let cancelled=false;
+    setPlacesLoading(true);
+    setPlacesError("");
 
     const t=setTimeout(()=>{
 
@@ -1953,7 +4712,13 @@ function App(){
 
       if(filters.q)p.set("q",filters.q);
 
-      if(filters.cats.length)p.set("category",filters.cats.join(","));
+      const scopedCategories=detailSection==="food"?
+        FOOD_CULTURE_CATEGORIES:
+        detailSection==="experiences"?
+          EXPERIENCE_CATEGORIES:
+          [];
+      const selectedCategories=filters.cats.length?filters.cats:scopedCategories;
+      if(selectedCategories.length)p.set("category",selectedCategories.join(","));
 
       if(filters.gem!=="all")p.set("gem",filters.gem);
 
@@ -1964,16 +4729,24 @@ function App(){
 
       api("/api/places?"+p)
         .then(d=>{
+          if(cancelled)return;
           setPlaces(d.places);
-          setErr("");
         })
-        .catch(e=>setErr("Couldn't load places: "+e.message));
+        .catch(e=>{
+          if(!cancelled)setPlacesError("Couldn't load places: "+e.message);
+        })
+        .finally(()=>{
+          if(!cancelled)setPlacesLoading(false);
+        });
 
     },250);
 
-    return()=>clearTimeout(t);
+    return()=>{
+      cancelled=true;
+      clearTimeout(t);
+    };
 
-  },[dest,filters,origin]);
+  },[dest,filters,origin,detailSection]);
 
   useEffect(()=>{
     try{
@@ -1989,19 +4762,16 @@ function App(){
 
   const pick=d=>{
 
-    if(!dest||d.slug===dest.slug)return;
+    if(!dest||d.slug===dest.slug)return true;
 
-    if(trip.length&&!window.confirm("Switching destination clears your current trip. Continue?"))return;
+    if(trip.length&&!window.confirm("Switching destination clears your current trip. Continue?"))return false;
 
     setTrip([]);
     setPlan([]);
     setSel(null);
-    setFilters({
-      q:"",
-      cats:[],
-      gem:"all"
-    });
+    setFilters(placeFiltersForView(detailSection));
     setDest(d);
+    return true;
   };
 
   useEffect(()=>{
@@ -2010,8 +4780,15 @@ function App(){
 
     if(!trip.length){
       setPlan([]);
+      setPlanLoading(false);
+      setPlanError("");
       return;
     }
+
+    let cancelled=false;
+    setPlan([]);
+    setPlanLoading(true);
+    setPlanError("");
 
     const t=setTimeout(()=>
       api("/api/itinerary",{
@@ -2019,18 +4796,32 @@ function App(){
         place_ids:trip.map(p=>p.id),
         days
       })
-      .then(d=>setPlan(d.days))
-      .catch(e=>setErr("Couldn't build the plan: "+e.message)),
+      .then(d=>{
+        if(!cancelled)setPlan(d.days);
+      })
+      .catch(e=>{
+        if(!cancelled)setPlanError("Couldn't build the plan: "+e.message);
+      })
+      .finally(()=>{
+        if(!cancelled)setPlanLoading(false);
+      }),
       300
     );
 
-    return()=>clearTimeout(t);
+    return()=>{
+      cancelled=true;
+      clearTimeout(t);
+    };
 
   },[dest,trip,days]);
 
   useEffect(()=>{
 
     if(!dest)return;
+
+    let cancelled=false;
+    setBudget(null);
+    setBudgetLoading(true);
 
     const t=setTimeout(()=>
       api("/api/budget",{
@@ -2040,22 +4831,40 @@ function App(){
         level,
         total_budget:total||null
       })
-      .then(setBudget)
-      .catch(e=>setErr(e.message)),
+      .then(d=>{
+        if(!cancelled)setBudget(d);
+      })
+      .catch(e=>{
+        if(!cancelled)setErr(e.message);
+      })
+      .finally(()=>{
+        if(!cancelled)setBudgetLoading(false);
+      }),
       250
     );
 
-    return()=>clearTimeout(t);
+    return()=>{
+      cancelled=true;
+      clearTimeout(t);
+    };
 
   },[dest,days,travelers,level,total]);
+
+  useEffect(()=>{
+    if(screen!=="destination"||tab!=="trip"||!tripFocus)return;
+    const target=document.getElementById("trip-"+tripFocus);
+    if(!target)return;
+    window.scrollTo({
+      top:Math.max(0,target.getBoundingClientRect().top+window.scrollY-82),
+      behavior:"smooth"
+    });
+  },[screen,tab,tripFocus]);
 
   const toggle=p=>setTrip(t=>
     t.some(x=>x.id===p.id)?
       t.filter(x=>x.id!==p.id):
       [...t,p]
   );
-
-  const mapPlaces=tab==="trip"&&trip.length?trip:places;
 
   const common={
     dest,
@@ -2064,7 +4873,174 @@ function App(){
     setSel
   };
 
+  const openView=view=>{
+    if(view==="landing"){
+      setDetailReturn(false);
+      setDetailSection(null);
+      setTripFocus(null);
+      setScreen("landing");
+      return;
+    }
+
+    if(view==="explore"){
+      setDetailReturn(false);
+      setDetailSection(null);
+      setTripFocus(null);
+      setScreen("explore");
+      return;
+    }
+
+    if(!dest){
+      setDetailReturn(false);
+      setDetailSection(null);
+      setTripFocus(null);
+      setScreen("explore");
+      return;
+    }
+
+    const destinationView=view==="discover"?"popular":view;
+    setScreen("destination");
+    setDetailReturn(true);
+    setDetailSection(destinationView);
+    setSel(null);
+
+    if(destinationView==="foryou"){
+      setTripFocus(null);
+      setTab("foryou");
+      return;
+    }
+    if(destinationView==="trip"||destinationView==="itinerary"||destinationView==="budget"){
+      setTripFocus(destinationView==="itinerary"||destinationView==="budget"?destinationView:null);
+      setTab("trip");
+      return;
+    }
+
+    setTripFocus(null);
+    setTab("discover");
+    setFilters(placeFiltersForView(destinationView));
+  };
+
+  const openDetailSection=view=>{
+    setErr("");
+    openView(view);
+  };
+
+  const returnToDetail=()=>{
+    setDetailReturn(false);
+    setDetailSection(null);
+    setTripFocus(null);
+    setSel(null);
+    window.scrollTo(0,0);
+    setScreen("detail");
+  };
+
+  const openDestination=d=>{
+    if(!pick(d))return;
+    setDetailReturn(false);
+    setDetailSection(null);
+    setTripFocus(null);
+    window.scrollTo(0,0);
+    setScreen("detail");
+  };
+
+  const selectTab=next=>{
+    openView(next==="discover"?"popular":next==="foryou"?"foryou":"trip");
+  };
+
+  const visibleSection=tab==="trip"?
+    (detailSection==="itinerary"||detailSection==="budget"?detailSection:"trip"):
+    tab==="foryou"?"foryou":detailSection;
+
+  if(screen==="landing"){
+    return <Landing
+      slides={scenicSlides}
+      activeSlide={activeScenicSlide}
+      onExplore={()=>openView("explore")}
+    />;
+  }
+
+  if(screen==="explore"){
+    return <ExploreIndia
+      dests={dests}
+      photos={landingPhotos}
+      onDestination={openDestination}
+      onHome={()=>setScreen("landing")}
+    />;
+  }
+
+  if(screen==="detail"&&dest){
+    return <DestinationDetail
+      dest={dest}
+      gallery={gallery}
+      fallbackPhotos={landingPhotos[dest.slug]||[]}
+      galleryLoading={galleryLoading}
+      onBack={()=>{
+        setDetailReturn(false);
+        setDetailSection(null);
+        setTripFocus(null);
+        window.scrollTo(0,0);
+        setScreen("explore");
+      }}
+      onNavigate={openDetailSection}
+    />;
+  }
+
+  if(screen==="destination"&&dest){
+    return <DestinationSectionPage
+      dest={dest}
+      gallery={gallery}
+      fallbackPhotos={landingPhotos[dest.slug]||[]}
+      section={DESTINATION_SECTIONS.includes(visibleSection)?visibleSection:"popular"}
+      places={places}
+      filters={filters}
+      setFilters={setFilters}
+      origin={origin}
+      setOrigin={setOrigin}
+      sel={sel}
+      setSel={setSel}
+      trip={trip}
+      toggle={toggle}
+      placesLoading={placesLoading}
+      placesError={placesError}
+      plan={plan}
+      planLoading={planLoading}
+      planError={planError}
+      days={days}
+      setDays={setDays}
+      travelers={travelers}
+      setTravelers={setTravelers}
+      level={level}
+      setLevel={setLevel}
+      total={total}
+      setTotal={setTotal}
+      budget={budget}
+      budgetLoading={budgetLoading}
+      err={err}
+      clearTrip={()=>setTrip([])}
+      prefs={prefs}
+      setPrefs={setPrefs}
+      setErr={setErr}
+      setTrip={setTrip}
+      onBack={returnToDetail}
+      onNavigate={openDetailSection}
+    />;
+  }
+
   return <div className="app">
+
+    <nav className="screen-nav" aria-label="Wander India screens">
+      {detailReturn&&
+        <button onClick={returnToDetail}>← Back to {dest?dest.name:"destination"}</button>
+      }
+      <button onClick={()=>openView("landing")}>← Home</button>
+      <button onClick={()=>openView("explore")}>Explore India</button>
+      <button onClick={()=>openView("popular")}>Popular Places</button>
+      <button onClick={()=>openView("hidden")}>Hidden Gems</button>
+      <button onClick={()=>openView("food")}>Food & Culture</button>
+      <button onClick={()=>openView("experiences")}>Experiences</button>
+      <button onClick={()=>openView("foryou")}>For You</button>
+      <button onClick={()=>openView("trip")}>Trip & Budget</button>
+    </nav>
 
     <aside className="side">
 
@@ -2178,7 +5154,7 @@ function App(){
             role="tab"
             aria-selected={tab===k}
             className={tab===k?"on":""}
-            onClick={()=>setTab(k)}>
+            onClick={()=>selectTab(k)}>
             {l}
           </button>
         )}
@@ -2186,6 +5162,13 @@ function App(){
       </div>
 
       <div className="body">
+
+        {visibleSection&&
+          <div className="section-context">
+            <span>{dest?dest.name:"India"}</span>
+            <h2>{DETAIL_SECTION_TITLES[visibleSection]||"Explore"}</h2>
+          </div>
+        }
 
         {err&&<div className="err" role="alert">{err}</div>}
 
@@ -2198,33 +5181,20 @@ function App(){
             origin={origin}
             setOrigin={setOrigin}
             sel={sel}
+            placesLoading={placesLoading}
+            placesError={placesError}
+            categoryOptions={
+              visibleSection==="food"?
+                FOOD_CULTURE_CATEGORIES:
+                visibleSection==="experiences"?
+                  EXPERIENCE_CATEGORIES:
+                  Object.keys(CATS)
+            }
+            showDescriptions={detailReturn&&tab==="discover"}
+            showAllPlaces={detailReturn&&tab==="discover"}
+            noResultsMessage={`No ${DETAIL_SECTION_TITLES[visibleSection]||"places"} match in ${dest?dest.name:"this destination"}. Adjust your search or filters.`}
           />
         }
-
-        {tab==="foryou"&&<>
-          {sel&&
-            <Detail p={sel}
-              onClose={()=>setSel(null)}
-              inTrip={trip.some(t=>t.id===sel.id)}
-              toggle={toggle}
-              origin={origin}/>
-          }
-
-          {dest&&
-            <ForYou
-              {...common}
-              origin={origin}
-              prefs={prefs}
-              setPrefs={setPrefs}
-              level={level}
-              setLevel={setLevel}
-              days={days}
-              setErr={setErr}
-              setTab={setTab}
-              setTrip={setTrip}
-            />
-          }
-        </>}
 
         {tab==="trip"&&<>
           {sel&&
@@ -2238,6 +5208,8 @@ function App(){
           <Trip
             {...common}
             plan={plan}
+            planLoading={planLoading}
+            planError={planError}
             days={days}
             setDays={setDays}
             travelers={travelers}
@@ -2247,6 +5219,7 @@ function App(){
             total={total}
             setTotal={setTotal}
             budget={budget}
+            budgetLoading={budgetLoading}
             clear={()=>setTrip([])}
           />
         </>}
