@@ -93,23 +93,29 @@ def unwanted_title(title):
     return any(term in title for term in UNWANTED_TERMS)
 
 
-def relevant_title(title, place_name):
-    title_words = set(re.findall(r"[a-z0-9]+", title.lower()))
-    name_words = [
-        word for word in re.findall(r"[a-z0-9]+", place_name.lower())
-        if len(word) > 1
-        and word not in {"the", "of", "and", "at", "in", "shri", "sri"}
-    ]
 
-    if not name_words:
+def relevant_title(title, place_name, destination=""):
+    def words(value):
+        return set(re.findall(r"[a-z0-9]+", value.lower()))
+
+    ignored = {"the", "of", "and", "at", "in", "shri", "sri"}
+    name_words = words(place_name) - ignored
+    title_words = words(title)
+
+    if not name_words or not name_words.issubset(title_words):
         return False
 
-    matches = sum(word in title_words for word in name_words)
+    ambiguous = {
+        "ram", "raja", "naya", "gola", "ganesh",
+        "janki", "jain", "balaji", "lanka"
+    }
 
-    if len(name_words) == 1:
-        return matches == 1
+    if name_words & ambiguous:
+        destination_words = words(destination)
+        city_terms = {"varanasi", "banaras", "benares", "kashi"}
+        return bool(title_words & (destination_words | city_terms))
 
-    return matches >= max(2, len(name_words) * 0.75)
+    return True
 
 
 def make_photo(page, info):
@@ -135,6 +141,7 @@ def make_photo(page, info):
 
 def extract_photos(pages, place, strict_match=False):
     photos = []
+    seen_urls = set()
 
     for page in pages.values():
         title = page.get("title", "")
@@ -142,7 +149,9 @@ def extract_photos(pages, place, strict_match=False):
         if unwanted_title(title):
             continue
 
-        if strict_match and not relevant_title(title, place.name):
+        if strict_match and not relevant_title(
+            title, place.name, place.destination.name
+        ):
             continue
 
         image_info = page.get("imageinfo", [])
@@ -158,8 +167,9 @@ def extract_photos(pages, place, strict_match=False):
 
         photo = make_photo(page, info)
 
-        if photo["url"]:
+        if photo["url"] and photo["url"] not in seen_urls:
             photos.append(photo)
+            seen_urls.add(photo["url"])
 
         if len(photos) >= MAX_PHOTOS:
             break
@@ -184,29 +194,77 @@ def fetch_commons_photos(category, place):
     )
 
     pages = data.get("query", {}).get("pages", {})
-    return extract_photos(pages, place)
+    return extract_photos(pages, place, strict_match=True)
 
 
 def search_commons_photos(place):
-    query = f'intitle:"{place.name}" "{place.destination.name}"'
+    name = place.name.strip()
+    destination = place.destination.name
 
+    known_aliases = {
+        "dashashvamedh ghat": [
+            "Dashashwamedh Ghat", "Dasaswamedh Ghat"
+        ],
+        "naya ghat": ["Naya Ghat Varanasi", "Naya Ghat Banaras"],
+    }
+    aliases = known_aliases.get(name.lower(), [])
+    search_names = [name] + aliases
+
+    queries = []
+    for alias in search_names:
+        queries.extend([
+            f'intitle:"{alias}"',
+            f'"{alias}" {destination}',
+            f'"{alias}" Varanasi Ganga',
+        ])
+
+    for query in dict.fromkeys(queries):
+        data = api_get(
+            COMMONS_API,
+            {
+                "action": "query",
+                "format": "json",
+                "generator": "search",
+                "gsrsearch": query,
+                "gsrnamespace": 6,
+                "gsrlimit": 50,
+                "prop": "imageinfo",
+                "iiprop": "url|extmetadata|mime",
+                "iiurlwidth": 900,
+            },
+        )
+        pages = data.get("query", {}).get("pages", {})
+        photos = extract_photos(pages, place, strict_match=False)
+
+        if photos:
+            return photos
+
+    return []
+
+
+def discover_commons_category(place):
     data = api_get(
         COMMONS_API,
         {
             "action": "query",
-            "generator": "search",
-            "gsrsearch": query,
-            "gsrnamespace": 6,
-            "gsrlimit": 50,
-            "prop": "imageinfo",
-            "iiprop": "url|extmetadata|mime",
-            "iiurlwidth": 900,
             "format": "json",
+            "generator": "search",
+            "gsrsearch": f'intitle:"{place.name}"',
+            "gsrnamespace": 14,
+            "gsrlimit": 10,
         },
     )
 
     pages = data.get("query", {}).get("pages", {})
-    return extract_photos(pages, place, strict_match=True)
+
+    for page in pages.values():
+        title = page.get("title", "")
+        category = title.removeprefix("Category:").strip()
+
+        if category and relevant_title(title, place.name):
+            return category
+
+    return None
 
 
 def fetch_place_photos(place):
@@ -216,6 +274,9 @@ def fetch_place_photos(place):
     if place.wikidata:
         category = get_commons_category(place.wikidata)
 
+    if not category:
+        category = discover_commons_category(place)
+
     if category:
         photos = fetch_commons_photos(category, place)
 
@@ -223,6 +284,64 @@ def fetch_place_photos(place):
         photos = search_commons_photos(place)
 
     return photos, category
+
+
+def fetch_category_fallback(place):
+    # Generic photos are allowed only for food and cafe categories.
+    if place.category not in {"cafe", "restaurant", "street_food"}:
+        return []
+
+    destination = place.destination.name
+    name = place.name.lower()
+
+    if place.category == "cafe":
+        subject = "cafe coffee desserts cosy interior"
+    elif place.category == "restaurant":
+        if any(word in name for word in ("bhojanalay", "dhaba", "thali", "traditional")):
+            subject = "traditional Indian restaurant thali dining"
+        else:
+            subject = "Indian restaurant food dining"
+    elif place.category == "street_food":
+        subject = "Indian street food chaat kachori jalebi snacks"
+    elif place.category == "ghat":
+        subject = "Varanasi Ganga ghat river boats"
+    elif place.category == "temple":
+        subject = "Indian temple architecture"
+    elif place.category == "heritage":
+        subject = "Indian heritage historic architecture"
+    elif place.category == "market":
+        subject = "Indian traditional market colourful shops"
+    elif place.category == "attraction":
+        subject = "Varanasi tourist attraction scenery"
+    else:
+        subject = f"{destination} travel photography"
+
+    query = f"{destination} {subject}"
+
+    params = {
+        "action": "query",
+        "format": "json",
+        "generator": "search",
+        "gsrsearch": query,
+        "gsrnamespace": 6,
+        "gsrlimit": 50,
+        "prop": "imageinfo",
+        "iiprop": "url|extmetadata|mime",
+        "iiurlwidth": 900,
+    }
+    data = api_get(COMMONS_API, params)
+    pages = data.get("query", {}).get("pages", {})
+    photos = extract_photos(pages, place, strict_match=False)
+
+    if place.category == "ghat":
+        photos = [
+            photo for photo in photos
+            if any(term in photo["title"].lower()
+                   for term in ("ghat", "ganga", "varanasi", "banaras"))
+            and "barge" not in photo["title"].lower()
+        ]
+
+    return photos
 
 
 class Command(BaseCommand):
@@ -234,6 +353,7 @@ class Command(BaseCommand):
         parser.add_argument("--all", action="store_true")
         parser.add_argument("--limit", type=int)
         parser.add_argument("--offset", type=int, default=0)
+        parser.add_argument("--fix-duplicates", action="store_true")
 
     def handle(self, *args, **options):
         selected = sum([
@@ -246,6 +366,8 @@ class Command(BaseCommand):
             raise CommandError(
                 "Choose exactly one: --place-id, --destination SLUG, or --all."
             )
+        if options["fix_duplicates"] and not options["destination"]:
+            raise CommandError("Use --fix-duplicates with --destination SLUG.")
 
         if options["place_id"] is not None:
             places = Place.objects.filter(pk=options["place_id"])
@@ -266,6 +388,45 @@ class Command(BaseCommand):
         if options["limit"] is not None and options["limit"] < 1:
             raise CommandError("--limit must be at least 1.")
 
+        total = places.count()
+
+        if total == 0:
+            raise CommandError("No matching places found.")
+
+        used_urls = set()
+        if not options["fix_duplicates"]:
+            if options["destination"]:
+                existing_places = Place.objects.filter(
+                    destination__slug=options["destination"]
+                )
+            elif options["all"]:
+                existing_places = Place.objects.all()
+            else:
+                selected_place = places.first()
+                existing_places = (
+                    Place.objects.filter(destination=selected_place.destination)
+                    if selected_place else Place.objects.none()
+                )
+
+            used_urls.update(
+                existing_places.exclude(image_url="")
+                .values_list("image_url", flat=True)
+            )
+
+        if options["fix_duplicates"]:
+            all_places = Place.objects.filter(
+                destination__slug=options["destination"]
+            ).exclude(image_url="").order_by("id")
+            seen = set()
+            duplicate_ids = set()
+            for item in all_places:
+                if item.image_url in seen:
+                    duplicate_ids.add(item.id)
+                seen.add(item.image_url)
+                used_urls.add(item.image_url)
+
+            places = places.filter(id__in=duplicate_ids)
+
         start = options["offset"]
         if options["limit"] is not None:
             places = places[start:start + options["limit"]]
@@ -273,8 +434,10 @@ class Command(BaseCommand):
             places = places[start:]
 
         total = places.count()
-
         if total == 0:
+            if options["fix_duplicates"]:
+                self.stdout.write("No duplicate cover URLs found.")
+                return
             raise CommandError("No matching places found.")
 
         self.stdout.write(f"Starting photo fetch for {total} places.")
@@ -284,18 +447,84 @@ class Command(BaseCommand):
         saved_photos = 0
         skipped = 0
         failed = 0
+        fallback_cache = {}
+        fallback_index = {}
 
         for place in places:
             processed += 1
 
-            # Never fetch more photos if a cover OR gallery already exists.
-            if place.image_url or place.gallery_images:
+            if options["fix_duplicates"]:
+                self.stdout.write(f"[{processed}/{total}] Checking {place.name}")
+                try:
+                    landmark_categories = {
+                        "ghat", "temple", "heritage", "market", "attraction"
+                    }
+
+                    if place.category in landmark_categories:
+                        candidates, commons_category = fetch_place_photos(place)
+                    else:
+                        key = place.category
+                        if key not in fallback_cache:
+                            fallback_cache[key] = fetch_category_fallback(place)
+                            fallback_index[key] = 0
+                        candidates = fallback_cache[key][fallback_index[key]:]
+
+                    replacement = next(
+                        (photo for photo in candidates if photo["url"] not in used_urls),
+                        None,
+                    )
+                    if replacement:
+                        if place.category not in landmark_categories:
+                            fallback_index[key] += candidates.index(replacement) + 1
+                        place.image_url = replacement["url"]
+                        place.save(update_fields=["image_url"])
+                        used_urls.add(replacement["url"])
+                        saved_places += 1
+                        saved_photos += 1
+                        self.stdout.write(self.style.SUCCESS(
+                            f"  Replaced with: {replacement['title']}"
+                        ))
+                    else:
+                        skipped += 1
+                        self.stdout.write(
+                            "  No unique replacement found; keeping existing cover."
+                        )
+                except requests.RequestException as error:
+                    failed += 1
+                    self.stderr.write(self.style.WARNING(str(error)))
+                except (ValueError, KeyError, TypeError) as error:
+                    failed += 1
+                    self.stderr.write(self.style.WARNING(str(error)))
+                time.sleep(PAUSE_SECONDS)
+                continue
+
+            # Keep existing covers; use the first gallery photo if cover is missing.
+            if place.image_url:
                 skipped += 1
                 self.stdout.write(
-                    f"[{processed}/{total}] Skipping {place.name}: "
-                    "photo already exists."
+                    f"[{processed}/{total}] Skipping {place.name}: cover already exists."
                 )
                 continue
+
+            if place.gallery_images:
+                first_photo = place.gallery_images[0]
+                if (
+                    isinstance(first_photo, dict)
+                    and first_photo.get("url")
+                    and first_photo["url"] not in used_urls
+                ):
+                    place.image_url = first_photo["url"]
+                    used_urls.add(first_photo["url"])
+                    place.save(update_fields=["image_url"])
+                    saved_places += 1
+                    self.stdout.write(self.style.SUCCESS(
+                        f"[{processed}/{total}] Set cover from existing gallery: {place.name}"
+                    ))
+                    continue
+
+                self.stdout.write(
+                    f"[{processed}/{total}] Existing gallery photo is duplicate/invalid; searching for a replacement."
+                )
 
             self.stdout.write(
                 f"[{processed}/{total}] "
@@ -304,6 +533,10 @@ class Command(BaseCommand):
 
             try:
                 photos, category = fetch_place_photos(place)
+                photos = [
+                    photo for photo in photos
+                    if photo["url"] not in used_urls
+                ]
 
                 if category:
                     self.stdout.write(f"  Commons category: {category}")
@@ -311,8 +544,28 @@ class Command(BaseCommand):
                     self.stdout.write("  Using place-name search.")
 
                 if not photos:
-                    self.stdout.write("  No relevant photos found.")
-                    continue
+                    key = place.category
+                    if key not in fallback_cache:
+                        fallback_cache[key] = fetch_category_fallback(place)
+                        fallback_index[key] = 0
+
+                    pool = fallback_cache[key]
+                    if not pool:
+                        self.stdout.write("  No category fallback photos found.")
+                        continue
+
+                    available = [
+                        photo for photo in pool
+                        if photo["url"] not in used_urls
+                    ]
+                    if not available:
+                        self.stdout.write("  No unused category photos left.")
+                        continue
+
+                    photos = [available[0]]
+                    fallback_index[key] += 1
+                    self.stdout.write("  Using category-specific Varanasi fallback.")
+
 
                 place.gallery_images = photos[:MAX_PHOTOS]
                 update_fields = ["gallery_images"]
@@ -323,6 +576,8 @@ class Command(BaseCommand):
                     update_fields.append("image_url")
 
                 place.save(update_fields=update_fields)
+                if place.image_url:
+                    used_urls.add(place.image_url)
 
                 saved_places += 1
                 saved_photos += len(place.gallery_images)
