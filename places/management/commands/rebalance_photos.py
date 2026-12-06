@@ -9,15 +9,18 @@ COMMONS_API = "https://commons.wikimedia.org/w/api.php"
 HEADERS = {"User-Agent": "WanderIndiaPhotoTool/1.0"}
 
 CATEGORY_QUERIES = {
-    "ghat": ["Varanasi Ganga ghat", "Varanasi riverfront Ganges", "Banaras ghats boats"],
+    "ghat": ["river ghat riverfront", "riverfront boats steps", "riverside architecture"],
     "restaurant": ["Indian vegetarian restaurant food thali", "Indian restaurant dining food", "Indian thali cuisine"],
-    "cafe": ["Indian cafe coffee interior", "coffee shop cafe India", "cafe desserts India"],
-    "street_food": ["Indian street food chaat", "Indian snacks street food", "Banarasi food kachori jalebi"],
-    "temple": ["Varanasi Hindu temple architecture", "Kashi temple Varanasi", "Banaras temple"],
-    "heritage": ["Varanasi heritage architecture", "Banaras historic buildings", "Varanasi old city architecture"],
-    "fort": ["Varanasi fort palace architecture", "Indian heritage fort architecture"],
-    "market": ["Varanasi market bazaar", "Banaras street market", "Indian bazaar market"],
-    "attraction": ["Varanasi tourism landmarks", "Varanasi city Ganges", "Banaras architecture"],
+    "cafe": ["Indian cafe coffee interior", "coffee shop cafe India", "cafe desserts India", "India coffee house cafe", "Jaipur cafe restaurant interior", "Indian bakery cafe"],
+    "street_food": ["Indian street food chaat", "Indian snacks street food", "Indian street food dishes"],
+    "temple": ["Hindu temple architecture", "historic temple architecture", "Indian temple"],
+    "heritage": ["heritage architecture historic buildings", "old city architecture", "historic Indian buildings"],
+    "fort": ["fort palace architecture", "Indian heritage fort architecture"],
+    "viewpoint": ["Jaipur city panoramic view", "Rajasthan hill viewpoint", "India scenic viewpoint", "Jaipur landscape aerial"],
+    "waterfall": ["waterfall", "India waterfall", "water cascade nature", "Rajasthan waterfall"],
+    "nature": ["Jaipur garden landscape", "Rajasthan nature landscape", "India park garden"],
+    "market": ["market bazaar shopping street", "traditional street market", "Indian bazaar", "Jaipur bazaar market", "Rajasthan traditional market", "India shopping street"],
+    "attraction": ["tourism landmarks", "tourist attractions architecture", "city landmarks"],
 }
 
 UNWANTED = re.compile(
