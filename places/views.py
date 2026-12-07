@@ -1,10 +1,14 @@
 import json
 
 import requests
+from django.core.paginator import Paginator
+from django.db.models import Q
+from django.db.models.fields.json import KeyTextTransform
+from django.db.models.functions import Lower, Trim
 from django.http import JsonResponse
 from django.shortcuts import render
 from django.views.decorators.csrf import csrf_exempt
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_GET, require_POST
 
 from . import budget, itinerary, recommender
 from .geo import haversine
@@ -82,6 +86,98 @@ def serialize(p, origin=None):
     return d
 
      
+
+ACCESSIBILITY_FILTER_VALUES = {
+    "wheelchair": {"yes", "no", "limited", "unknown"},
+}
+ACCESSIBILITY_KNOWN_VALUES = {
+    "wheelchair": {"yes", "no", "limited"},
+}
+ACCESSIBILITY_PAGE_SIZE = 30
+ACCESSIBILITY_MAX_PAGE_SIZE = 100
+
+
+def _wheelchair_status(value):
+    if not isinstance(value, str):
+        return "unknown"
+    normalized = value.strip().casefold()
+    return normalized if normalized in ACCESSIBILITY_KNOWN_VALUES["wheelchair"] else "unknown"
+
+
+def _filter_accessibility_status(places, annotation, status, known_values):
+    if status == "unknown":
+        return places.filter(
+            Q(**{f"{annotation}__isnull": True})
+            | ~Q(**{f"{annotation}__in": known_values})
+        )
+    return places.filter(**{annotation: status})
+
+
+def _serialize_accessibility_place(place):
+    tags = place.tags if isinstance(place.tags, dict) else {}
+    return {
+        "id": place.id,
+        "name": place.name,
+        "category": place.category,
+        "source_url": f"https://www.openstreetmap.org/{place.osm_type}/{place.osm_id}",
+        "wheelchair_status": _wheelchair_status(tags.get("wheelchair")),
+    }
+
+
+@require_GET
+def api_accessibility(request):
+    params = request.GET
+    destination = (params.get("destination") or "goa").strip()
+    wheelchair = params.get("wheelchair", "").strip().casefold()
+    if wheelchair and wheelchair not in ACCESSIBILITY_FILTER_VALUES["wheelchair"]:
+        return JsonResponse({"error": "Invalid wheelchair filter."}, status=400)
+
+    try:
+        page_number = int(params.get("page", "1"))
+        page_size = int(params.get("page_size", str(ACCESSIBILITY_PAGE_SIZE)))
+    except (TypeError, ValueError):
+        return JsonResponse(
+            {"error": "Page and page_size must be positive integers."},
+            status=400,
+        )
+    if page_number < 1 or page_size < 1:
+        return JsonResponse(
+            {"error": "Page and page_size must be positive integers."},
+            status=400,
+        )
+    page_size = min(page_size, ACCESSIBILITY_MAX_PAGE_SIZE)
+
+    places = Place.objects.filter(destination__slug=destination)
+    if params.get("q", "").strip():
+        places = places.filter(name__icontains=params["q"].strip())
+    if wheelchair:
+        annotation = "_wheelchair_value"
+        places = places.annotate(**{
+            annotation: Lower(Trim(KeyTextTransform("wheelchair", "tags")))
+        })
+        places = _filter_accessibility_status(
+            places,
+            annotation,
+            wheelchair,
+            ACCESSIBILITY_KNOWN_VALUES["wheelchair"],
+        )
+
+    paginator = Paginator(places.order_by("id"), page_size)
+    if page_number > paginator.num_pages:
+        return JsonResponse({"error": "Page does not exist."}, status=404)
+    page = paginator.page(page_number)
+    return JsonResponse({
+        "results": [_serialize_accessibility_place(place) for place in page.object_list],
+        "pagination": {
+            "page": page.number,
+            "page_size": page_size,
+            "total": paginator.count,
+            "pages": paginator.num_pages,
+            "has_next": page.has_next(),
+            "has_previous": page.has_previous(),
+        },
+    })
+
 
 def api_destinations(request):
     return JsonResponse({"destinations": [
