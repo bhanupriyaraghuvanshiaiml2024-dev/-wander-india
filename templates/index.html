@@ -3526,6 +3526,18 @@ function Card({
 function Detail({p,onClose,inTrip,toggle,origin,premium=false}){
 
   const c=CATS[p.category]||CATS.attraction;
+  const hoursValue=typeof p.hours==="string"?p.hours.trim():"";
+  const unavailableHours=[
+    "opening hours not available",
+    "information not available",
+    "not available",
+    "not reported",
+    "unknown"
+  ];
+  const openingHours=hoursValue&&
+    !unavailableHours.includes(hoursValue.toLowerCase())?
+      hoursValue:
+      "Opening hours not available";
   const [photoIndex,setPhotoIndex]=useState(0);
   const photos=p.gallery||[];
   const activePhoto=photos[photoIndex];
@@ -3602,6 +3614,8 @@ function Detail({p,onClose,inTrip,toggle,origin,premium=false}){
         {p.address || "Information not available"}
       </p>
 
+      <p><b>Opening Hours:</b> {openingHours}</p>
+
       <p>
         <b>Best time to visit:</b>{" "}
         {p.best_time || "Best time information currently unavailable."}
@@ -3612,8 +3626,6 @@ function Detail({p,onClose,inTrip,toggle,origin,premium=false}){
       {p.cuisine && (
         <p><b>Cuisine:</b> {p.cuisine.replace(/;/g, ", ")}</p>
       )}
-
-      {p.hours && <p><b>Opening hours:</b> {p.hours}</p>}
 
       <p className="mute">Ratings and reviews: none available in open data, so none are shown.</p>
 
