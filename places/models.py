@@ -37,6 +37,7 @@ class Place(models.Model):
     tags = models.JSONField(default=dict)
     gem_score = models.FloatField(default=0)
     is_hidden_gem = models.BooleanField(default=False, db_index=True)
+    classification_locked = models.BooleanField(default=False, db_index=True)
     gem_reason = models.CharField(max_length=400, blank=True)
 
     class Meta:

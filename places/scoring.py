@@ -1,16 +1,14 @@
-
-"""Category mapping and the transparent hidden-gem score.
-
-Hidden gem = interesting kind of place (interest) + little documentation
-in open data (popularity proxy).
-
-The proxy is the number of Wikipedia language editions (via Wikidata).
-It is an estimate, not visitor counts.
-"""
+"""Two-label classification for sightseeing destinations."""
 
 from .models import Place
 
 FOOD = {"restaurant", "cafe", "street_food"}
+NON_SIGHTSEEING = FOOD | {"market"}
+
+GEM_CATEGORIES = {
+    "ghat", "temple", "waterfall", "fort", "viewpoint",
+    "nature", "heritage", "beach", "attraction",
+}
 
 BASE = {
     "ghat": 3.0,
@@ -24,160 +22,111 @@ BASE = {
     "attraction": 2.0,
 }
 
-
 def categorize(t):
-    name_words = (
-        str(t.get("name", ""))
-        .lower()
-        .replace("-", " ")
-        .split()
-    )
+    name_words = str(t.get("name", "")).lower().replace("-", " ").split()
 
-    # Ghats
     if "ghat" in name_words:
         return "ghat"
-
-    # Natural places
     if t.get("natural") == "beach":
         return "beach"
-
     if t.get("waterway") == "waterfall":
         return "waterfall"
 
-    # Historical places
     historic = t.get("historic")
-
     if historic in ("fort", "castle"):
         return "fort"
-
-    # Keep temples separate from general heritage.
     if historic == "temple":
         return "temple"
-
-    if historic in (
-        "ruins",
-        "monument",
-        "archaeological_site",
-        "palace",
-        "city_gate",
-    ):
+    if historic in ("ruins", "monument", "archaeological_site", "palace", "city_gate"):
         return "heritage"
 
-    # Ghats identified through man-made tags
-    if (
-        t.get("man_made") == "pier"
-        and "ghat" in str(t.get("name", "")).lower()
-    ):
-        return "ghat"
-
-    # Places of worship
     if t.get("amenity") == "place_of_worship":
         return "temple"
-
-    # Nature and attractions
     if t.get("tourism") == "viewpoint":
         return "viewpoint"
-
     if t.get("leisure") == "nature_reserve":
         return "nature"
-
     if t.get("tourism") == "attraction":
         return "attraction"
-
-    # Food and shopping
-    amenity = t.get("amenity")
 
     return {
         "restaurant": "restaurant",
         "cafe": "cafe",
         "fast_food": "street_food",
         "marketplace": "market",
-    }.get(amenity)
+    }.get(t.get("amenity"))
 
 
 def score_place(p):
     tags = p.tags or {}
-    p.gem_reason = ""
+    category = p.category
+    sitelinks = max(0, p.sitelinks or 0)
 
-    # Food places
-    if p.category in FOOD:
-        chain = (
-            tags.get("brand")
-            or tags.get("brand:wikidata")
-            or p.wikidata
-        )
-
-        p.is_hidden_gem = not chain
-        p.gem_score = 0.0 if chain else 1.0
-
-        if not chain:
-            p.gem_reason = (
-                "Independent local spot: no chain brand and "
-                "no Wikipedia/Wikidata entry in open data."
-            )
-
-        return
-
-    # Markets are not classified as hidden gems.
-    if p.category == "market":
+    # Food businesses and markets are never Hidden Gems.
+    if category in NON_SIGHTSEEING:
         p.is_hidden_gem = False
         p.gem_score = 0.0
+        p.gem_reason = "Food and market listings are shown separately from sightseeing classifications."
         return
 
-    # Hidden-gem scoring
-    interest = (
-        BASE.get(p.category, 2.0)
-        + min(len(tags), 12) * 0.1
+    # Only sightseeing categories can receive either sightseeing label.
+    if category not in GEM_CATEGORIES:
+        p.is_hidden_gem = False
+        p.gem_score = 0.0
+        p.gem_reason = "This listing is outside the sightseeing classification."
+        return
+
+    has_wikipedia = bool(tags.get("wikipedia"))
+    has_strong_documentation = has_wikipedia or sitelinks >= 6
+
+    distinctive = (
+        tags.get("historic") in {
+            "fort", "castle", "ruins", "monument",
+            "archaeological_site", "memorial",
+        }
+        or tags.get("heritage") not in (None, "", "no", "0")
+        or tags.get("site") in {"archaeological", "fortification"}
+        or tags.get("waterway") == "waterfall"
+        or tags.get("leisure") == "nature_reserve"
+        or tags.get("boundary") == "protected_area"
+        or tags.get("natural") in {"waterfall", "cave", "hot_spring"}
     )
 
-    popularity = p.sitelinks + (
-        3 if p.wikidata else 0
-    )
-
-    p.gem_score = round(
-        interest / (1 + popularity),
-        3
-    )
-
-    p.is_hidden_gem = popularity < 6
-
-    kind = p.category.replace("_", " ")
-
-    if p.is_hidden_gem:
-        cover = (
-            "no Wikipedia/Wikidata entry"
-            if not p.wikidata
-            else f"only {p.sitelinks} Wikipedia language edition(s)"
-        )
-
+    if has_strong_documentation:
+        p.is_hidden_gem = False
+        p.gem_score = round(1 / (1 + sitelinks), 3)
         p.gem_reason = (
-            f"Mapped in OpenStreetMap as a {kind} with {cover}, "
-            "so it is likely less visited. "
-            "(Estimated from open data, not visitor counts.)"
+            "Strong Wikipedia documentation suggests wider recognition. "
+            "This is an online-documentation proxy, not visitor data."
         )
-
+    elif distinctive:
+        p.is_hidden_gem = True
+        p.gem_score = round(BASE.get(category, 2.0) / (1 + sitelinks), 3)
+        p.gem_reason = (
+            "Distinctive heritage or natural features with limited "
+            "Wikipedia documentation. Local significance still needs review."
+        )
     else:
+        p.is_hidden_gem = False
+        p.gem_score = 0.0
         p.gem_reason = (
-            f"Well-known {kind}: documented in "
-            f"{p.sitelinks} Wikipedia language editions."
+            "Not enough evidence to verify Hidden Gem status. "
+            "Manual review recommended."
         )
 
 
 def apply_scores(dest):
-    places = list(
-        Place.objects.filter(destination=dest)
-    )
+    places = list(Place.objects.filter(destination=dest))
 
     for place in places:
-        score_place(place)
+        if not place.classification_locked:
+            score_place(place)
+
+    unlocked = [p for p in places if not p.classification_locked]
 
     Place.objects.bulk_update(
-        places,
-        [
-            "gem_score",
-            "is_hidden_gem",
-            "gem_reason",
-        ],
+        unlocked,
+        ["gem_score", "is_hidden_gem", "gem_reason"]
     )
 
-    return len(places)
+    return len(unlocked)

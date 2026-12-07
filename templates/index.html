@@ -3079,6 +3079,7 @@ street_food:["Street food","#9B3F31","🌮"],
 market:["Market","#2F6765","🛍️"]
 };
 
+const SIGHTSEEING_CATEGORIES=["ghat","temple","waterfall","fort","viewpoint","nature","heritage","beach","attraction"];
 const FOOD_CULTURE_CATEGORIES=[
   "restaurant","cafe","street_food","market","heritage","temple","ghat"
 ];
@@ -4359,7 +4360,7 @@ function Trip({
 }
 
 function DestinationSectionPage({
-  dest,gallery,fallbackPhotos,section,places,filters,setFilters,origin,setOrigin,
+  dest,gallery,fallbackPhotos,section,places,availableCategories,filters,setFilters,origin,setOrigin,
   sel,setSel,trip,toggle,placesLoading,placesError,plan,planLoading,planError,
   days,setDays,travelers,setTravelers,level,setLevel,total,setTotal,budget,
   budgetLoading,err,clearTrip,prefs,setPrefs,setErr,setTrip,onBack,onNavigate
@@ -4460,11 +4461,12 @@ function DestinationSectionPage({
             placesLoading={placesLoading}
             placesError={placesError}
             categoryOptions={
-              section==="food"?
+              (section==="food"?
                 FOOD_CULTURE_CATEGORIES:
                 section==="experiences"?
                   EXPERIENCE_CATEGORIES:
-                  Object.keys(CATS)
+                  SIGHTSEEING_CATEGORIES
+              ).filter(category=>availableCategories.includes(category))
             }
           />
         }
@@ -4534,6 +4536,7 @@ function App(){
   [screen,setScreen]=useState("landing"),
   [tab,setTab]=useState("discover"),
   [places,setPlaces]=useState([]),
+  [availableCategories,setAvailableCategories]=useState([]),
   [err,setErr]=useState("");
   const [placesLoading,setPlacesLoading]=useState(false);
   const [placesError,setPlacesError]=useState("");
@@ -4779,6 +4782,7 @@ function App(){
         .then(d=>{
           if(cancelled)return;
           setPlaces(d.places);
+          setAvailableCategories(d.available_categories||[]);
         })
         .catch(e=>{
           if(!cancelled)setPlacesError("Couldn't load places: "+e.message);
@@ -5040,6 +5044,7 @@ function App(){
       fallbackPhotos={landingPhotos[dest.slug]||[]}
       section={DESTINATION_SECTIONS.includes(visibleSection)?visibleSection:"popular"}
       places={places}
+      availableCategories={availableCategories}
       filters={filters}
       setFilters={setFilters}
       origin={origin}
@@ -5232,11 +5237,12 @@ function App(){
             placesLoading={placesLoading}
             placesError={placesError}
             categoryOptions={
-              visibleSection==="food"?
+              (visibleSection==="food"?
                 FOOD_CULTURE_CATEGORIES:
                 visibleSection==="experiences"?
                   EXPERIENCE_CATEGORIES:
-                  Object.keys(CATS)
+                  SIGHTSEEING_CATEGORIES
+              ).filter(category=>availableCategories.includes(category))
             }
             showDescriptions={detailReturn&&tab==="discover"}
             showAllPlaces={detailReturn&&tab==="discover"}

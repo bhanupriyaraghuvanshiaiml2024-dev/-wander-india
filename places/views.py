@@ -92,19 +92,47 @@ def api_destinations(request):
 def api_places(request):
     g = request.GET
     qs = Place.objects.filter(destination__slug=g.get("destination", "goa"))
+    available_categories = list(
+        qs.values_list("category", flat=True).distinct()
+    )
+
     if g.get("category"):
         qs = qs.filter(category__in=g["category"].split(","))
+
+    sightseeing_categories = [
+        "ghat", "temple", "waterfall", "fort", "viewpoint",
+        "nature", "heritage", "beach", "attraction",
+    ]
+
     if g.get("gem") == "hidden":
-        qs = qs.filter(is_hidden_gem=True)
+        qs = qs.filter(
+            is_hidden_gem=True,
+            category__in=sightseeing_categories,
+        )
     elif g.get("gem") == "popular":
-        qs = qs.filter(is_hidden_gem=False)
+        qs = qs.filter(
+            is_hidden_gem=False,
+            category__in=[
+                "ghat", "temple", "waterfall", "fort", "viewpoint",
+                "nature", "heritage", "beach", "attraction",
+            ],
+        )
+    elif not g.get("category"):
+        qs = qs.exclude(category__in=["restaurant", "cafe", "street_food", "market"])
+
     if g.get("q"):
         qs = qs.filter(name__icontains=g["q"])
+
     origin = _origin(g)
     data = [serialize(p, origin) for p in qs]
+
     if origin:
         data.sort(key=lambda d: d["distance_km"])
-    return JsonResponse({"places": data})
+
+    return JsonResponse({
+        "places": data,
+        "available_categories": available_categories,
+    })
 
 
 def api_geocode(request):
