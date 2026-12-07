@@ -1,0 +1,2507 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wander India: find places beyond the postcards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+
+:root{
+  --ink:#2F1B50;
+  --blue:#56347F;
+  --palm:#8057AC;
+  --gold:#D5AD70;
+  --bg:#F2EDFA;
+  --card:#FFFDFF;
+  --line:#DED2EF;
+  --mute:#786C86;
+  --accent:#A77BD2;
+}
+
+*{box-sizing:border-box}
+
+html,body{min-height:100%;margin:0}
+
+body{
+  font-family:Figtree,system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  font-size:16px;
+}
+
+h1,h2,h3{
+  font-family:"Bricolage Grotesque",Figtree,sans-serif;
+  margin:0;
+}
+
+.app{
+  display:block;
+  min-height:100vh;
+  height:auto;
+}
+
+.side{
+  display:flex;
+  flex-direction:column;
+  background:var(--bg);
+  min-height:0;
+}
+
+.head{
+  padding:26px 28px 14px;
+}
+
+.head h1{
+  font-size:34px;
+  letter-spacing:-1px;
+  font-weight:700;
+}
+
+.head p{
+  margin:5px 0 14px;
+  color:var(--mute);
+  font-size:16px;
+}
+
+.tabs{
+  display:flex;
+  gap:8px;
+  padding:0 28px;
+  border-bottom:1px solid var(--line);
+  background:var(--bg);
+}
+
+.tabs button{
+  flex:1;
+  border:0;
+  background:none;
+  padding:15px 8px;
+  font:600 16px Figtree;
+  color:var(--mute);
+  cursor:pointer;
+  border-bottom:3px solid transparent;
+  transition:.2s;
+}
+
+.tabs button.on{
+  color:var(--blue);
+  border-color:var(--accent);
+}
+
+.body{
+  flex:1;
+  overflow:auto;
+  padding:22px 28px 48px;
+  max-width:1600px;
+  width:100%;
+  margin:auto;
+}
+
+input,select{
+  font:inherit;
+  padding:12px 14px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:#fff;
+  color:var(--ink);
+  width:100%;
+}
+
+input:focus,select:focus{
+  border-color:var(--blue);
+  outline:none;
+  box-shadow:0 0 0 3px #245c4b18;
+}
+
+button{font:inherit;cursor:pointer}
+
+:focus-visible{
+  outline:3px solid var(--gold);
+  outline-offset:2px;
+}
+
+.btn{
+  background:var(--blue);
+  color:#fff;
+  border:0;
+  border-radius:10px;
+  padding:11px 18px;
+  font-weight:600;
+  transition:.2s;
+}
+
+.btn:hover{
+  background:#183d35;
+  transform:translateY(-1px);
+}
+
+.btn.alt{
+  background:#fff;
+  color:var(--blue);
+  border:1px solid var(--blue);
+}
+
+.btn.sm{
+  padding:7px 12px;
+  font-size:14px;
+}
+
+.row{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+.box{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:18px;
+  margin-bottom:16px;
+  box-shadow:0 3px 12px #20352f08;
+}
+
+.box h3{
+  font-size:20px;
+  margin-bottom:8px;
+}
+
+.mute{
+  color:var(--mute);
+  font-size:14px;
+}
+
+.chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin:14px 0;
+}
+
+.pill{
+  border:1px solid var(--line);
+  background:#fff;
+  border-radius:999px;
+  padding:8px 15px;
+  font-size:14px;
+  font-weight:600;
+  transition:.2s;
+}
+
+.pill:hover{
+  border-color:var(--blue);
+  color:var(--blue);
+}
+
+.pill.on{
+  background:var(--blue);
+  color:#fff;
+  border-color:var(--blue);
+}
+
+.seg{
+  display:flex;
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow:hidden;
+  margin:14px 0;
+  background:#fff;
+}
+
+.seg button{
+  flex:1;
+  border:0;
+  background:#fff;
+  padding:12px;
+  font-weight:600;
+  font-size:15px;
+  color:var(--mute);
+  transition:.2s;
+}
+
+.seg button.on{
+  background:var(--blue);
+  color:#fff;
+}
+
+
+/* ===== Modern place cards ===== */
+
+.places-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+  margin-top:12px;
+}
+
+.card{
+  display:flex;
+  gap:13px;
+  align-items:center;
+  min-width:0;
+  min-height:126px;
+  padding:12px;
+  margin:0;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:15px;
+  cursor:pointer;
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+  box-shadow:0 2px 8px #20352f08;
+}
+
+.card:hover{
+  border-color:var(--palm);
+  box-shadow:0 7px 18px #20352f14;
+  transform:translateY(-3px);
+}
+
+.card img,
+.card .ph{
+  width:112px;
+  height:100px;
+  min-width:112px;
+  border-radius:11px;
+  object-fit:cover;
+  object-position:center;
+  flex:none;
+  background:#eee9df;
+  display:grid;
+  place-items:center;
+  font-size:27px;
+}
+
+.cb{
+  flex:1;
+  min-width:0;
+}
+
+.t{
+  font-size:16px;
+  line-height:1.35;
+  font-weight:700;
+  overflow:hidden;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+}
+
+.m{
+  display:flex;
+  gap:7px;
+  align-items:center;
+  flex-wrap:wrap;
+  font-size:12px;
+  color:var(--mute);
+  margin-top:7px;
+}
+
+.chip{
+  color:#fff;
+  border-radius:6px;
+  padding:4px 8px;
+  font-weight:600;
+  font-size:11px;
+}
+
+.gem{
+  background:#fff1cf;
+  color:#805a13;
+  border-radius:6px;
+  padding:4px 8px;
+  font-weight:600;
+  font-size:11px;
+}
+
+.add{
+  width:33px;
+  height:33px;
+  border-radius:50%;
+  border:1px solid var(--blue);
+  background:#fff;
+  color:var(--blue);
+  font-size:19px;
+  flex:none;
+}
+
+.add.on{
+  background:var(--palm);
+  border-color:var(--palm);
+  color:#fff;
+}
+
+@media(max-width:760px){
+  .places-grid{
+    grid-template-columns:1fr;
+  }
+}
+
+@media(max-width:480px){
+  .card img,
+  .card .ph{
+    width:88px;
+    height:88px;
+    min-width:88px;
+  }
+
+  .card{
+    min-height:110px;
+    gap:10px;
+    padding:10px;
+  }
+}
+
+
+.add.on{
+  background:var(--palm);
+  border-color:var(--palm);
+  color:#fff;
+}
+
+
+
+
+.detail{
+  display: grid;
+  grid-template-columns: 40% 60%;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 12px #20352f0a;
+  align-items: stretch;
+}
+
+.detail > img,
+.detail > .ph{
+  width: 100%;
+  height: 380px;
+  min-width: 0;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  background: #f5f5f5;
+  border-radius: 0;
+}
+
+.detail .in{
+  padding: 18px 22px;
+  min-width: 0;
+  max-height: 380px;
+  overflow-y: auto;
+}
+
+.detail p{
+  margin: 10px 0;
+  line-height: 1.65;
+}
+
+@media(max-width:650px){
+  .detail{
+    grid-template-columns: 1fr;
+  }
+
+  .detail > img,
+  .detail > .ph{
+    height: 260px;
+  }
+
+  .detail .in{
+    max-height: none;
+    padding: 18px;
+  }
+}
+
+
+.detail p{
+  margin:10px 0;
+  line-height:1.65;
+}
+
+.links{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:14px;
+}
+
+.links a{
+  color:var(--blue);
+  font-weight:600;
+  font-size:14px;
+}
+
+.err{
+  background:#fde8e6;
+  color:#8a1c12;
+  border-radius:10px;
+  padding:12px 14px;
+  margin-bottom:14px;
+  font-size:14px;
+}
+
+.empty{
+  text-align:center;
+  color:var(--mute);
+  padding:30px 12px;
+}
+
+.day h3{
+  margin:18px 0 10px;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+td{
+  padding:10px 0;
+  border-bottom:1px solid var(--line);
+}
+
+td:last-child{
+  text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+
+.tag-est{
+  background:#fff1cf;
+  color:#805a13;
+  border-radius:7px;
+  padding:3px 9px;
+  font-size:12px;
+  font-weight:600;
+}
+
+label.f{
+  display:block;
+  font-weight:600;
+  font-size:14px;
+  margin:12px 0 5px;
+}
+
+.head{
+  padding:22px 28px 18px;
+  background:#f6f3eb;
+}
+
+.brand-row{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:20px;
+}
+
+.brand-logo{
+  width:43px;
+  height:43px;
+  display:grid;
+  place-items:center;
+  background:#245c4b;
+  color:white;
+  font-size:24px;
+  font-weight:700;
+  border-radius:13px;
+  font-family:"Bricolage Grotesque";
+}
+
+.brand-name{
+  font-weight:700;
+  letter-spacing:1.5px;
+  font-size:15px;
+}
+
+.brand-caption{
+  color:var(--mute);
+  font-size:12px;
+  margin-top:3px;
+}
+
+.brand-tag{
+  margin-left:auto;
+  font-size:10px;
+  letter-spacing:1px;
+  color:var(--mute);
+}
+
+/* Bigger destination hero image */
+.hero {
+  height: 520px !important;
+  min-height: 520px !important;
+  width: 100%;
+  overflow: hidden;
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.hero-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    90deg,
+    #102b27dd 0%,
+    #183d3570 50%,
+    #183d3510 100%
+  );
+  z-index:-1;
+}
+
+.hero-content{
+  padding:38px;
+  color:white;
+  max-width:700px;
+}
+
+.hero-label{
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:2px;
+  color:#f5d49a;
+}
+
+.hero h1{
+  font-size:clamp(38px,6vw,64px);
+  letter-spacing:-2px;
+  margin:12px 0;
+  color:white;
+}
+
+.hero-content p{
+  font-size:17px;
+  line-height:1.5;
+  color:#f5f0e6;
+  margin:0 0 18px;
+}
+
+.hero-count{
+  display:inline-block;
+  padding:9px 14px;
+  border:1px solid #ffffff70;
+  border-radius:30px;
+  font-size:13px;
+  color:white;
+  background:#ffffff18;
+}
+
+.hero-number{
+  position:absolute;
+  right:24px;
+  top:24px;
+  color:#ffffffb0;
+  font-size:11px;
+  letter-spacing:2px;
+  writing-mode:vertical-rl;
+}
+
+.destination-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:22px 0 12px;
+  gap:10px;
+}
+
+.destination-heading span:first-child{
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1px;
+}
+
+.destination-heading span:last-child{
+  color:var(--mute);
+  font-size:12px;
+}
+
+.destination-group{
+  margin-bottom:12px;
+}
+
+.destination-label{
+  font-size:12px;
+  color:var(--mute);
+  font-weight:600;
+  margin-bottom:7px;
+}
+
+@media(max-width:860px){
+  .head{padding:16px 14px}
+  .brand-tag{display:none}
+  .hero{min-height:250px}
+  .hero-content{padding:24px}
+  .hero h1{font-size:40px}
+  .hero-content p{font-size:15px}
+  .hero-number{display:none}
+}
+
+@media(max-width:860px){
+  .head{padding:20px 16px 12px}
+  .head h1{font-size:28px}
+  .tabs{padding:0 10px}
+  .body{padding:16px 14px 35px}
+  .box{padding:14px}
+  .card{gap:11px}
+  .card img,.ph{width:64px;height:64px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important;transition:none!important}
+}
+
+.destination-intro{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 8px 22px;
+}
+
+.intro-label{
+  color:var(--accent);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1.5px;
+}
+
+.destination-intro h2{
+  font-size:25px;
+  margin:5px 0;
+}
+
+.destination-intro p{
+  margin:0;
+  color:var(--mute);
+  font-size:16px;
+}
+
+.intro-icon{
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  background:#e9eee6;
+  color:var(--blue);
+  display:grid;
+  place-items:center;
+  font-size:23px;
+}
+
+.destination-heading{
+  margin:8px 0 14px;
+}
+
+
+/* ===== Destination category layout ===== */
+
+.destination-panels{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+  margin-top:14px;
+  align-items:stretch;
+}
+
+.destination-panel{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:20px;
+  margin:0;
+  min-width:0;
+  transition:.2s;
+}
+
+.destination-panel:hover{
+  border-color:#b8cbbd;
+  box-shadow:0 7px 20px #20352f10;
+}
+
+.destination-panel-head{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  margin-bottom:17px;
+}
+
+.destination-icon{
+  width:50px;
+  height:50px;
+  flex:none;
+  border-radius:14px;
+  background:#f4f0e5;
+  display:grid;
+  place-items:center;
+  font-size:27px;
+}
+
+.destination-label{
+  font-size:20px;
+  font-weight:700;
+  color:var(--ink);
+}
+
+.destination-description{
+  font-size:14px;
+  color:var(--mute);
+  margin-top:4px;
+}
+
+.destination-total{
+  margin-left:auto;
+  font-size:12px;
+  color:var(--mute);
+  white-space:nowrap;
+}
+
+.destination-options{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.destination-option{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-height:48px;
+  padding:12px 17px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:#faf9f5;
+  color:var(--ink);
+  font-size:16px;
+  font-weight:600;
+  transition:.2s;
+}
+
+.destination-option:hover{
+  border-color:var(--palm);
+  background:#f0f5ef;
+  transform:translateY(-2px);
+}
+
+.destination-option.selected{
+  background:var(--blue);
+  color:white;
+  border-color:var(--blue);
+  box-shadow:0 3px 9px #245c4b20;
+}
+
+@media(max-width:760px){
+  .destination-panels{
+    grid-template-columns:1fr;
+  }
+}
+
+@media(max-width:480px){
+  .destination-panel{
+    padding:16px;
+  }
+
+  .destination-label{
+    font-size:18px;
+  }
+
+  .destination-option{
+    min-height:44px;
+    padding:10px 13px;
+    font-size:14px;
+  }
+}
+
+
+/* ===== Destination introduction and photo collage ===== */
+.destination-hero{
+  display:grid;
+  grid-template-columns:minmax(300px,.88fr) minmax(0,1.12fr);
+  align-items:center;
+  gap:34px;
+  min-height:390px;
+  padding:34px;
+  margin:0 0 22px;
+  border-radius:22px;
+  background:#eeeae0;
+  overflow:hidden;
+}
+.destination-copy{min-width:0;padding:12px 0}
+.destination-eyebrow{
+  display:inline-block;
+  margin-bottom:16px;
+  color:var(--accent);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:2px;
+}
+.destination-copy h1{
+  color:var(--blue);
+  font-size:clamp(42px,5vw,68px);
+  line-height:1.02;
+  letter-spacing:-2px;
+  margin:0 0 18px;
+}
+.destination-copy p{
+  max-width:520px;
+  margin:0;
+  color:#626b63;
+  font-size:18px;
+  line-height:1.65;
+}
+.destination-meta{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:12px;
+  margin-top:24px;
+}
+.destination-meta span:first-child{
+  padding:10px 15px;
+  border:1px solid #245c4b50;
+  border-radius:30px;
+  color:var(--blue);
+  font-size:14px;
+  font-weight:700;
+}
+.destination-meta span:last-child{
+  color:var(--mute);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1.2px;
+}
+.destination-gallery{
+  display:grid;
+  grid-template-columns:1.35fr 1fr;
+  grid-template-rows:repeat(2,minmax(130px,170px));
+  gap:12px;
+  min-width:0;
+}
+.destination-gallery img,
+.gallery-placeholder{
+  width:100%;
+  height:100%;
+  min-height:0;
+  object-fit:cover;
+  border-radius:16px;
+  background:#d8d9ce;
+}
+.destination-gallery .gallery-main{grid-row:1 / 3}
+.destination-gallery img{display:block}
+.gallery-placeholder{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+  color:#315648;
+  font-weight:700;
+  text-align:center;
+  background:linear-gradient(145deg,#d9e0d4,#eee1cc);
+}
+.gallery-placeholder.gallery-main{font-size:22px}
+.gallery-placeholder.gallery-small{font-size:15px}
+.destination-heading{margin:22px 0 14px}
+.destination-heading span:first-child{font-size:13px}
+.destination-heading span:last-child{font-size:13px}
+
+@media(max-width:900px){
+  .destination-hero{
+    grid-template-columns:1fr;
+    gap:22px;
+    padding:26px;
+  }
+  .destination-copy{padding:4px 0}
+  .destination-copy h1{font-size:48px}
+  .destination-gallery{
+    grid-template-rows:repeat(2,minmax(110px,145px));
+  }
+}
+@media(max-width:560px){
+  .destination-hero{padding:21px 17px;border-radius:16px}
+  .destination-copy h1{font-size:40px}
+  .destination-copy p{font-size:16px}
+  .destination-meta{margin-top:17px}
+  .destination-meta span:last-child{display:none}
+  .destination-gallery{
+    grid-template-columns:1.2fr 1fr;
+    grid-template-rows:repeat(2,105px);
+    gap:8px;
+  }
+  .destination-gallery img,.gallery-placeholder{border-radius:11px}
+}
+
+/* ===== Compact Discover filters ===== */
+
+.body{
+  padding-top:16px;
+}
+
+.body > input[aria-label="Search places"]{
+  padding:11px 15px;
+  border-radius:12px;
+  margin-bottom:2px;
+}
+
+.seg{
+  margin:10px 0;
+  border-radius:11px;
+}
+
+.seg button{
+  padding:10px 12px;
+  font-size:14px;
+}
+
+.chips{
+  display:flex;
+  flex-wrap:nowrap;
+  gap:8px;
+  margin:11px 0;
+  padding:2px 0 8px;
+  overflow-x:auto;
+  scrollbar-width:thin;
+  scrollbar-color:#b8c7bb transparent;
+}
+
+.pill{
+  flex:none;
+  white-space:nowrap;
+  padding:8px 12px;
+  font-size:13px;
+}
+
+.body > .mute{
+  margin:9px 0 12px;
+}
+
+@media(max-width:650px){
+  .body{
+    padding:12px 12px 30px;
+  }
+
+  .seg button{
+    padding:10px 5px;
+    font-size:13px;
+  }
+}
+/* Category buttons - improve readability */
+
+.pill{
+  font-size:15px;
+  font-weight:600;
+  padding:10px 14px;
+}
+
+.chips{
+  gap:10px;
+  margin:13px 0;
+  padding-bottom:9px;
+}
+
+.seg button{
+  font-size:15px;
+  padding:12px;
+}
+
+@media(max-width:650px){
+  .pill{
+    font-size:14px;
+    padding:9px 12px;
+  }
+}
+
+/* ===== Location section typography ===== */
+
+.box h3{
+  font-size:23px;
+  margin-bottom:10px;
+}
+
+.box > .mute{
+  font-size:16px;
+  line-height:1.5;
+}
+
+.box .btn{
+  font-size:16px;
+  padding:13px 20px;
+}
+
+.box label.f{
+  font-size:16px;
+  margin:15px 0 7px;
+}
+
+.box input{
+  font-size:17px;
+  padding:14px 16px;
+}
+
+@media(max-width:650px){
+  .box h3{
+    font-size:21px;
+  }
+
+  .box .btn{
+    font-size:15px;
+  }
+}
+
+/* ===== Destination category layout ===== */
+
+.destination-panels{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+  margin-top:12px;
+}
+
+.destination-panel{
+  margin:0;
+  padding:20px;
+  border-radius:17px;
+  transition:.2s;
+}
+
+.destination-panel:hover{
+  border-color:#b8cbbd;
+  box-shadow:0 6px 18px #20352f0d;
+}
+
+.destination-panel-head{
+  margin-bottom:18px;
+}
+
+.destination-icon{
+  width:48px;
+  height:48px;
+  font-size:25px;
+}
+
+.destination-label{
+  font-size:19px;
+}
+
+.destination-description{
+  font-size:14px;
+}
+
+.destination-total{
+  font-size:12px;
+}
+
+.destination-options{
+  gap:10px;
+}
+
+.destination-option{
+  min-height:46px;
+  padding:11px 15px;
+  font-size:15px;
+  border-radius:11px;
+}
+
+.destination-option.selected{
+  box-shadow:0 3px 9px #245c4b20;
+}
+
+@media(max-width:700px){
+  .destination-panels{
+    grid-template-columns:1fr;
+  }
+}
+
+/* ===== Best Time to Visit ===== */
+
+.best-time-card {
+  background: #FFFDFF;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px 26px;
+  margin: 0 0 24px;
+  box-shadow: 0 3px 12px #56347f0a;
+}
+
+.best-time-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 15px;
+}
+
+.best-time-icon {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: #F2EDFA;
+  border-radius: 14px;
+  font-size: 25px;
+}
+
+.best-time-eyebrow {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.best-time-heading h2 {
+  color: var(--blue);
+  font-size: 21px;
+  margin-top: 4px;
+}
+
+.best-time-months {
+  color: var(--blue);
+  font-family: "Bricolage Grotesque";
+  font-size: 30px;
+  font-weight: 700;
+  margin: 8px 0;
+}
+
+.best-time-highlight {
+  display: inline-block;
+  background: #F2EDFA;
+  color: var(--blue);
+  border-radius: 20px;
+  padding: 8px 13px;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 4px 0 10px;
+}
+
+.best-time-description {
+  color: var(--mute);
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 8px 0;
+}
+
+.best-time-note {
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 600;
+  margin: 8px 0 0;
+}
+
+.best-time-seasons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.best-time-season {
+  padding: 16px;
+  background: #F7F3FC;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+}
+
+.best-time-season-label {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.best-time-season h3 {
+  color: var(--blue);
+  font-size: 22px;
+  margin: 8px 0;
+}
+
+.best-time-season p {
+  color: var(--mute);
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+@media(max-width:600px) {
+  .best-time-card {
+    padding: 18px;
+  }
+
+  .best-time-heading h2 {
+    font-size: 18px;
+  }
+
+  .best-time-seasons {
+    grid-template-columns: 1fr;
+  }
+
+  .best-time-months {
+    font-size: 26px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.24.7/babel.min.js"></script>
+
+{% verbatim %}
+<script type="text/babel">
+
+const {useState,useEffect,useRef}=React;
+
+const CATS={
+temple:["Temple / shrine","#b5462a","🛕"],
+ghat:["Ghat","#2a6f97","🪔"],
+beach:["Beach","#1d7fb8","🏖️"],
+waterfall:["Waterfall","#0e9aa7","💧"],
+fort:["Fort","#8a5a1f","🏰"],
+heritage:["Heritage","#9c6b14","🏛️"],
+viewpoint:["Viewpoint","#6b4fbb","🌄"],
+nature:["Nature","#2f7d4f","🌿"],
+attraction:["Attraction","#c0392b","📍"],
+restaurant:["Restaurant","#d9731a","🍽️"],
+cafe:["Cafe","#7a4a2b","☕"],
+street_food:["Street food","#c2185b","🌮"],
+market:["Market","#a23b8c","🛍️"]
+};
+
+const INTERESTS=[
+["spiritual","🙏 Spiritual"],
+["nature","🌿 Nature"],
+["adventure","🧗 Adventure"],
+["history","🏰 History"],
+["culture","🎭 Culture"],
+["beaches","🏖️ Beaches"],
+["food","🍽️ Food"],
+["shopping","🛍️ Shopping"]
+];
+
+
+// Destination-specific photo searches. Images are retrieved from Wikimedia Commons.
+const DESTINATION_SCENES = {
+  varanasi: {
+    query: "Varanasi ghats Ganga river India",
+    description: "Experience the timeless ghats, the sacred Ganga and the living culture of one of India's oldest cities."
+  },
+  jaipur: {
+    query: "Jaipur Hawa Mahal Amber Fort Rajasthan",
+    description: "Explore royal forts, pink-hued streets, colourful markets and the architecture of Rajasthan."
+  },
+  goa: {
+    query: "Goa India beach coastline palm trees",
+    description: "Slow down by the coast, discover quiet beaches and enjoy Goa's laid-back culture."
+  },
+  udaipur: {
+    query: "Udaipur Lake Pichola City Palace Rajasthan",
+    description: "Discover lakeside palaces, old-city lanes and the romantic views of the City of Lakes."
+  },
+  agra: {
+    query: "Taj Mahal Agra India",
+    description: "Explore grand Mughal architecture and the stories behind India's celebrated heritage."
+  },
+  delhi: {
+    query: "Delhi India Gate Humayun Tomb Red Fort",
+    description: "Move through centuries of history, monumental architecture, markets and modern city life."
+  },
+  mumbai: {
+    query: "Mumbai Gateway of India Marine Drive",
+    description: "Feel the energy of the city, from its waterfront landmarks to its neighbourhood streets."
+  },
+  rishikesh: {
+    query: "Rishikesh Ganga river suspension bridge India",
+    description: "Find riverside calm, Himalayan foothills, adventure and the spiritual atmosphere of the Ganga."
+  },
+  manali: {
+    query: "Manali Himachal Pradesh mountains valley",
+    description: "Take in mountain views, pine forests and the relaxed rhythm of the Himalayan valley."
+  },
+  shimla: {
+    query: "Shimla Himachal Pradesh Mall Road mountains",
+    description: "Wander through hillside streets, colonial-era architecture and scenic mountain viewpoints."
+  },
+  amritsar: {
+    query: "Golden Temple Amritsar Punjab",
+    description: "Discover the warmth, food and history surrounding the beautiful Golden Temple."
+  },
+  mysore: {
+    query: "Mysore Palace Karnataka India",
+    description: "Explore ornate palace architecture, gardens and the cultural heritage of Karnataka."
+  },
+  kerala: {
+    query: "Kerala backwaters houseboat India",
+    description: "Experience peaceful backwaters, lush landscapes and the distinct culture of Kerala."
+  }
+};
+
+function destinationScene(destination) {
+  const slug = (destination?.slug || "").toLowerCase();
+  const name = (destination?.name || "").toLowerCase();
+  const key = Object.keys(DESTINATION_SCENES).find(
+    k => slug.includes(k) || name.includes(k)
+  );
+  if (key) return DESTINATION_SCENES[key];
+  return {
+    query: `${destination?.name || "India"} India landscape landmark`,
+    description: destination?.tagline || "Find places beyond the postcards and discover experiences worth remembering."
+  };
+}
+
+const BEST_TIME = {
+  jaipur: {
+    title: "October – March",
+    highlight: "November & February",
+    description: "The weather is pleasant for exploring forts, palaces, colourful markets and outdoor attractions.",
+    note: "Especially ideal months for sightseeing."
+  },
+
+  amritsar: {
+    title: "October – March",
+    highlight: "Festival season",
+    description: "Enjoy comfortable weather while exploring the Golden Temple and experiencing the city's cultural celebrations.",
+    note: "Diwali and Guru Nanak Jayanti add to the experience."
+  },
+
+  goa: {
+    title: "November – April",
+    highlight: "November, December & January",
+    description: "Enjoy pleasant beach weather, coastal experiences, water activities and Goa's vibrant culture.",
+    note: "Popular travel season for beach holidays."
+  },
+
+  manali: {
+    seasons: [
+      {
+        title: "March – June",
+        label: "Summer & sightseeing",
+        description: "Pleasant weather for mountain views, sightseeing, nature walks and outdoor activities."
+      },
+      {
+        title: "December – February",
+        label: "Winter & snowfall",
+        description: "A winter experience with snow-covered landscapes and opportunities to enjoy the snowy mountains."
+      }
+    ]
+  },
+
+  varanasi: {
+    title: "October – March",
+    highlight: "November is especially ideal",
+    description: "Pleasant weather for exploring the ghats, enjoying Ganga boat rides and visiting temples.",
+    note: "November is special for Dev Deepawali celebrations."
+  }
+};
+
+function getBestTime(destination) {
+  const slug = (destination?.slug || "").toLowerCase();
+  const name = (destination?.name || "").toLowerCase();
+
+  if (slug.includes("jaipur") || name.includes("jaipur"))
+    return BEST_TIME.jaipur;
+
+  if (slug.includes("amritsar") || name.includes("amritsar"))
+    return BEST_TIME.amritsar;
+
+  if (slug.includes("goa") || name.includes("goa"))
+    return BEST_TIME.goa;
+
+  if (slug.includes("manali") || name.includes("manali"))
+    return BEST_TIME.manali;
+
+  if (slug.includes("varanasi") || name.includes("varanasi") || name.includes("banaras"))
+    return BEST_TIME.varanasi;
+
+  return null;
+}
+
+function BestTimeCard({dest}) {
+  const info = getBestTime(dest);
+
+  if (!info) return null;
+
+  return (
+    <section className="best-time-card">
+      <div className="best-time-heading">
+        <div className="best-time-icon">🌤️</div>
+        <div>
+          <span className="best-time-eyebrow">PLAN YOUR VISIT</span>
+          <h2>Best Time to Visit {dest.name}</h2>
+        </div>
+      </div>
+
+      {info.seasons ? (
+        <div className="best-time-seasons">
+          {info.seasons.map((season, index) => (
+            <div className="best-time-season" key={index}>
+              <span className="best-time-season-label">
+                {season.label}
+              </span>
+              <h3>{season.title}</h3>
+              <p>{season.description}</p>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <>
+          <div className="best-time-months">{info.title}</div>
+          <div className="best-time-highlight">
+            ✦ {info.highlight}
+          </div>
+          <p className="best-time-description">
+            {info.description}
+          </p>
+          <p className="best-time-note">{info.note}</p>
+        </>
+      )}
+    </section>
+  );
+}
+
+const inr=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+
+async function api(path,body){
+  const r=await fetch(path,body?{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(body)
+  }:undefined);
+
+  const j=await r.json().catch(()=>({}));
+
+  if(!r.ok) throw new Error(j.error||("Server error "+r.status));
+
+  return j;
+}
+
+function hav(a,b,c,d){
+  const R=6371,p=Math.PI/180,
+  x=Math.sin((c-a)*p/2)**2+
+  Math.cos(a*p)*Math.cos(c*p)*Math.sin((d-b)*p/2)**2;
+
+  return 2*R*Math.asin(Math.sqrt(x));
+}
+
+const gmaps=(p,o)=>
+  "https://www.google.com/maps/dir/?api=1&destination="+
+  p.lat+","+p.lng+
+  (o?"&origin="+o.lat+","+o.lng:"");
+
+
+function Card({p,onSel,inTrip,toggle}){
+
+  const c=CATS[p.category]||CATS.attraction;
+
+  return <div className="card" onClick={()=>onSel(p)}>
+
+   
+
+
+{p.image?
+  <img
+    src={p.image}
+    alt={p.name}
+    onError={e=>{e.target.style.display="none"}}
+  />:
+  <div className="ph">{c[2]}</div>
+}
+
+
+
+
+    <div className="cb">
+      <div className="t">{p.name}</div>
+
+      <div className="m">
+        <span className="chip" style={{background:c[1]}}>{c[0]}</span>
+
+        {p.hidden_gem&&<span className="gem">💎 Hidden gem</span>}
+
+        {p.distance_km!=null&&<span>{p.distance_km} km away</span>}
+      </div>
+
+      {p.reasons&&<div className="m">{p.reasons.join(", ")}</div>}
+    </div>
+
+    <button
+      className={"add"+(inTrip?" on":"")}
+      aria-label={inTrip?"Remove from trip":"Add to trip"}
+      onClick={e=>{
+        e.stopPropagation();
+        toggle(p);
+      }}
+    >
+      {inTrip?"✓":"+"}
+    </button>
+  </div>;
+}
+
+function Detail({p,onClose,inTrip,toggle,origin}){
+
+  const c=CATS[p.category]||CATS.attraction;
+
+  return <div className="detail">
+
+   {p.image?
+  <img
+    src={p.image}
+    alt={p.name}
+    onError={e=>{e.target.style.display="none"}}
+  />:
+  <div className="ph">{c[2]}</div>
+}
+
+    <div className="in">
+
+      <div className="row" style={{justifyContent:"space-between"}}>
+        <h2 style={{fontSize:20}}>{p.name}</h2>
+        <button className="btn alt sm" onClick={onClose}>Close</button>
+      </div>
+
+      <div className="m">
+        <span className="chip" style={{background:c[1]}}>{c[0]}</span>
+
+        {p.hidden_gem&&<span className="gem">💎 Hidden gem</span>}
+
+        {p.distance_km!=null&&
+          <span>{p.distance_km} km straight-line from {origin?origin.label:"you"}</span>
+        }
+      </div>
+
+      <p>{p.description || "Information not available"}</p>
+
+      <p>
+        <b>Place type:</b>{" "}
+        {p.place_type || (p.hidden_gem ? "Hidden Gem" : "Popular Place")}
+      </p>
+
+      <p>
+        <b>Address:</b>{" "}
+        {p.address || "Information not available"}
+      </p>
+
+      <p>
+        <b>Best time to visit:</b>{" "}
+        {p.best_time || "Best time information currently unavailable."}
+      </p>
+
+      {p.why && <p><b>Why it stands out:</b> {p.why}</p>}
+
+      {p.cuisine && (
+        <p><b>Cuisine:</b> {p.cuisine.replace(/;/g, ", ")}</p>
+      )}
+
+      {p.hours && <p><b>Opening hours:</b> {p.hours}</p>}
+
+      <p className="mute">Ratings and reviews: none available in open data, so none are shown.</p>
+
+      <div className="links">
+        <button className="btn sm" onClick={()=>toggle(p)}>
+          {inTrip?"Remove from trip":"Add to trip"}
+        </button>
+
+        <a href={gmaps(p,origin)} target="_blank" rel="noopener">Open in Google Maps</a>
+
+        {p.website&&<a href={p.website} target="_blank" rel="noopener">Website</a>}
+
+        <a href={p.source_url} target="_blank" rel="noopener">OpenStreetMap</a>
+      </div>
+
+    </div>
+  </div>;
+}
+
+function LocationBox({origin,setOrigin,dest}){
+
+  const [text,setText]=useState(""),
+  [msg,setMsg]=useState(""),
+  [opts,setOpts]=useState([]);
+
+  const locate=()=>{
+
+    if(!navigator.geolocation){
+      setMsg("This browser can't share location. Type a starting place instead.");
+      return;
+    }
+
+    setMsg("Waiting for your permission…");
+
+    navigator.geolocation.getCurrentPosition(
+
+      p=>{
+        setOrigin({
+          lat:p.coords.latitude,
+          lng:p.coords.longitude,
+          label:"your location"
+        });
+
+        setMsg("");
+        setOpts([]);
+      },
+
+      e=>setMsg("Couldn't get your location ("+e.message+"). Type a starting place instead."),
+
+      {timeout:10000}
+    );
+  };
+
+  const search=async()=>{
+
+    if(!text.trim())return;
+
+    try{
+      const d=await api("/api/geocode?q="+encodeURIComponent(text));
+
+      setOpts(d.results);
+      setMsg(d.results.length?"":"No match. Try a nearby city name.");
+    }
+
+    catch(e){
+      setMsg(e.message);
+    }
+  };
+
+  const km=origin&&dest?
+    Math.round(hav(origin.lat,origin.lng,dest.lat,dest.lng)):null;
+
+  return <div className="box">
+
+    <h3>Planning to come, or already here?</h3>
+
+    <p className="mute" style={{margin:"0 0 8px"}}>
+      Location is optional. We only ask when you tap the button, and we don't store it.
+    </p>
+
+    <div className="row">
+      <button className="btn" onClick={locate}>
+        I'm in {dest?dest.name:"the area"}: use my location
+      </button>
+    </div>
+
+    <label className="f" htmlFor="start">Or type where you're starting from</label>
+
+    <div className="row" style={{flexWrap:"nowrap"}}>
+      <input id="start" value={text}
+        placeholder="e.g. Pune"
+        onChange={e=>setText(e.target.value)}
+        onKeyDown={e=>e.key==="Enter"&&search()}
+      />
+
+      <button className="btn alt" onClick={search}>Find</button>
+    </div>
+
+    {msg&&<p className="mute">{msg}</p>}
+
+    {opts.map((o,i)=>
+      <div key={i} className="card"
+        onClick={()=>{
+          setOrigin({
+            lat:o.lat,
+            lng:o.lng,
+            label:o.name.split(",")[0]
+          });
+          setOpts([]);
+        }}>
+        <div className="cb">
+          <div className="t">{o.name}</div>
+        </div>
+      </div>
+    )}
+
+    {origin&&
+      <p style={{margin:"8px 0 0"}}>
+        Starting from <b>{origin.label}</b>
+        {km!=null&&<>
+          · about <b>{km} km</b> to {dest.name} in a straight line (by road it will be longer)
+        </>}
+
+        <button className="btn alt sm" onClick={()=>setOrigin(null)}>Clear</button>
+      </p>
+    }
+
+  </div>;
+}
+
+function Discover({dest,places,filters,setFilters,origin,setOrigin,sel,setSel,trip,toggle}){
+
+  const setCat=c=>setFilters(f=>({
+    ...f,
+    cats:f.cats.includes(c)?
+      f.cats.filter(x=>x!==c):
+      [...f.cats,c]
+  }));
+
+  const inTrip=p=>trip.some(t=>t.id===p.id);
+
+  return <>
+
+    <LocationBox origin={origin} setOrigin={setOrigin} dest={dest}/>
+
+    {sel&&
+      <Detail p={sel}
+        onClose={()=>setSel(null)}
+        inTrip={inTrip(sel)}
+        toggle={toggle}
+        origin={origin}/>
+    }
+
+    <input aria-label="Search places"
+      placeholder={"Search places in "+(dest?dest.name:"India")}
+      value={filters.q}
+      onChange={e=>setFilters({...filters,q:e.target.value})}
+    />
+
+    <div className="seg" role="group" aria-label="Popularity">
+      {[["all","All"],["popular","Popular"],["hidden","💎 Hidden gems"]].map(([k,l])=>
+        <button key={k}
+          className={filters.gem===k?"on":""}
+          onClick={()=>setFilters({...filters,gem:k})}>
+          {l}
+        </button>
+      )}
+    </div>
+
+    <div className="chips">
+      {Object.entries(CATS).map(([k,v])=>
+        <button key={k}
+          className={"pill"+(filters.cats.includes(k)?" on":"")}
+          onClick={()=>setCat(k)}>
+          {v[2]} {v[0]}
+        </button>
+      )}
+    </div>
+
+    <p className="mute">
+      {places.length} places
+      {places.length>80?" (showing the first 80, use filters to narrow)":""}
+    </p>
+
+   
+{places.length===0?
+  <div className="empty">
+    No places match. Clear a filter or search a different name.
+  </div>:
+  <div className="places-grid">
+    {places.slice(0,80).map(p=>
+      <Card key={p.id} p={p}
+        onSel={setSel}
+        inTrip={inTrip(p)}
+        toggle={toggle}/>
+    )}
+  </div>
+}
+
+
+  </>;
+}
+
+function ForYou({dest,origin,prefs,setPrefs,level,setLevel,days,trip,toggle,setSel,setErr,setTab,setTrip}){
+
+  const [res,setRes]=useState(null),
+  [busy,setBusy]=useState(false);
+
+  const inTrip=p=>trip.some(t=>t.id===p.id);
+
+  const flip=k=>setPrefs(p=>({
+    ...p,
+    interests:p.interests.includes(k)?
+      p.interests.filter(x=>x!==k):
+      [...p.interests,k]
+  }));
+
+  const go=async()=>{
+
+    if(!prefs.interests.length){
+      setErr("Pick at least one interest first.");
+      return;
+    }
+
+    setBusy(true);
+    setErr("");
+    setRes(null);
+
+    try{
+      setRes(await api("/api/recommend",{
+        destination:dest.slug,
+        interests:prefs.interests,
+        hidden_pref:prefs.hidden,
+        lat:origin&&origin.lat,
+        lng:origin&&origin.lng
+      }));
+    }
+
+    catch(e){
+      setErr("Recommendations failed: "+e.message);
+    }
+
+    setBusy(false);
+  };
+
+  const addAll=()=>{
+    const pick=res.sights.slice(0,days*3).concat(res.food.slice(0,days));
+
+    setTrip(t=>[
+      ...t,
+      ...pick.filter(p=>!t.some(x=>x.id===p.id))
+    ]);
+
+    setTab("trip");
+  };
+
+  return <>
+
+    <div className="box">
+      <h3>What do you enjoy?</h3>
+
+      <div className="chips">
+        {INTERESTS.map(([k,l])=>
+          <button key={k}
+            className={"pill"+(prefs.interests.includes(k)?" on":"")}
+            onClick={()=>flip(k)}>
+            {l}
+          </button>
+        )}
+      </div>
+
+      <label className="f" htmlFor="hp">Famous spots ↔ Hidden gems</label>
+
+      <input id="hp" type="range" min="0" max="1" step="0.1"
+        value={prefs.hidden}
+        onChange={e=>setPrefs({...prefs,hidden:+e.target.value})}
+      />
+
+      <div className="row" style={{marginTop:6}}>
+        <div style={{flex:1}}>
+          <label className="f" htmlFor="dy">Days</label>
+          <input id="dy" type="number" min="1" max="10"
+            value={days} readOnly/>
+        </div>
+
+        <div style={{flex:1}}>
+          <label className="f" htmlFor="lv">Budget style</label>
+          <select id="lv" value={level}
+            onChange={e=>setLevel(e.target.value)}>
+            <option value="budget">Budget</option>
+            <option value="mid">Comfortable</option>
+            <option value="premium">Premium</option>
+          </select>
+        </div>
+      </div>
+
+      <div style={{marginTop:12}}>
+        <button className="btn" onClick={go} disabled={busy}>
+          {busy?"Finding…":"Show my picks"}
+        </button>
+      </div>
+    </div>
+
+    
+    {res && <>
+      {res.sights.length === 0 && res.food.length === 0 &&
+        <div className="empty">
+          No recommendations found for this destination.
+          Try selecting different interests or exploring another destination.
+        </div>
+      }
+
+      {res.sights.length > 0 && <>
+        <h3 style={{margin:"6px 0 8px"}}>Places for you</h3>
+        {res.sights.map(p =>
+          <Card key={p.id} p={p}
+            onSel={q => setSel(q)}
+            inTrip={inTrip(p)}
+            toggle={toggle}/>
+        )}
+      </>}
+
+      {res.food.length > 0 && <>
+        <h3 style={{margin:"14px 0 8px"}}>Food for you</h3>
+        {res.food.map(p =>
+          <Card key={p.id} p={p}
+            onSel={q => setSel(q)}
+            inTrip={inTrip(p)}
+            toggle={toggle}/>
+        )}
+      </>}
+
+      {(res.sights.length > 0 || res.food.length > 0) &&
+        <button className="btn" onClick={addAll}>
+          Build a {days}-day plan from these picks
+        </button>
+      }
+    </>}
+
+  </>;
+}
+
+function Trip({dest,trip,toggle,plan,days,setDays,travelers,setTravelers,level,setLevel,total,setTotal,budget,setSel,clear}){
+
+  const tooMany=trip.length>days*6;
+
+  return <>
+
+    <div className="box">
+      <h3>Your trip</h3>
+
+      <div className="row">
+        <div style={{flex:1}}>
+          <label className="f" htmlFor="d2">Days</label>
+          <input id="d2" type="number" min="1" max="10"
+            value={days}
+            onChange={e=>setDays(Math.max(1,Math.min(10,+e.target.value||1)))}/>
+        </div>
+
+        <div style={{flex:1}}>
+          <label className="f" htmlFor="tv">Travellers</label>
+          <input id="tv" type="number" min="1" max="20"
+            value={travelers}
+            onChange={e=>setTravelers(Math.max(1,Math.min(20,+e.target.value||1)))}/>
+        </div>
+      </div>
+
+      {trip.length===0?
+        <div className="empty">Nothing here yet. Tap + on any place in Discover or For You.</div>:
+        <>
+          <p className="mute">
+            {trip.length} places saved. Days are grouped by how close places are to each other.
+          </p>
+
+          {tooMany&&
+            <div className="err">That's a lot for {days} day(s). Remove a few places or add days.</div>
+          }
+
+          <button className="btn alt sm" onClick={clear}>Clear all</button>
+        </>
+      }
+    </div>
+
+    {plan.map(d=>
+      <div className="day" key={d.day}>
+        <h3>Day {d.day}
+          <span className="mute" style={{fontWeight:400}}>
+            about {d.km} km between stops
+          </span>
+        </h3>
+
+        {d.places.map(p=>
+          <div key={p.id}>
+            <Card p={p} onSel={setSel}
+              inTrip={trip.some(t=>t.id===p.id)}
+              toggle={q=>toggle(q)}/>
+
+            {p.suggested&&
+              <p className="mute" style={{margin:"-4px 0 8px 6px"}}>
+                Suggested meal stop near this day's route. Tap + to keep it.
+              </p>
+            }
+          </div>
+        )}
+      </div>
+    )}
+
+    <div className="box" style={{marginTop:16}}>
+      <h3>Budget <span className="tag-est">Estimate, not verified</span></h3>
+
+      <div className="row">
+        <div style={{flex:1}}>
+          <label className="f" htmlFor="bl">Style</label>
+          <select id="bl" value={level}
+            onChange={e=>setLevel(e.target.value)}>
+            <option value="budget">Budget</option>
+            <option value="mid">Comfortable</option>
+            <option value="premium">Premium</option>
+          </select>
+        </div>
+
+        <div style={{flex:1}}>
+          <label className="f" htmlFor="tb">Your total budget (₹)</label>
+          <input id="tb" type="number" min="0"
+            placeholder="optional"
+            value={total}
+            onChange={e=>setTotal(e.target.value)}/>
+        </div>
+      </div>
+
+      {budget?<>
+        <table style={{marginTop:10}}>
+          <tbody>
+            {Object.entries(budget.items).map(([k,v])=>
+              <tr key={k}>
+                <td>{k}</td>
+                <td>{inr(v.low)} – {inr(v.high)}</td>
+              </tr>
+            )}
+
+            <tr>
+              <td><b>Total ({budget.level_name})</b></td>
+              <td><b>{inr(budget.total.low)} – {inr(budget.total.high)}</b></td>
+            </tr>
+          </tbody>
+        </table>
+
+        {budget.fit==="within"&&
+          <p style={{color:"#1f6b3d"}}><b>Your budget covers this estimate.</b></p>
+        }
+
+        {budget.fit==="tight"&&
+          <p style={{color:"#8a5a00"}}>
+            <b>Tight:</b> it covers the middle estimate but not the high end.
+          </p>
+        }
+
+        {budget.fit==="over"&&
+          <p style={{color:"#8a1c12"}}>
+            <b>Over budget:</b> about {inr(budget.total.estimate-budget.total_budget)} short at this style. Try fewer days or the Budget style.
+          </p>
+        }
+
+        <p className="mute">
+          {budget.note} Accommodation counts {Math.max(days-1,0)} night(s), 2 people per room.
+        </p>
+      </>:<p className="mute">Calculating…</p>}
+
+    </div>
+  </>;
+}
+
+function App(){
+
+  const [dest,setDest]=useState(null),
+  [dests,setDests]=useState([]),
+  [tab,setTab]=useState("discover"),
+  [places,setPlaces]=useState([]),
+  [err,setErr]=useState("");
+  const [gallery,setGallery]=useState([]);
+  const [galleryLoading,setGalleryLoading]=useState(false);
+
+  const [filters,setFilters]=useState({
+    q:"",
+    cats:[],
+    gem:"all"
+  });
+
+  const [origin,setOrigin]=useState(null),
+  [sel,setSel]=useState(null);
+
+  const [trip,setTrip]=useState(()=>{
+    try{
+      return JSON.parse(localStorage.getItem("trip")||"[]");
+    }catch(e){
+      return [];
+    }
+  });
+
+  const [days,setDays]=useState(3),
+  [travelers,setTravelers]=useState(2),
+  [level,setLevel]=useState("mid"),
+  [total,setTotal]=useState("");
+
+  const [prefs,setPrefs]=useState({
+    interests:[],
+    hidden:0.6
+  });
+
+  const [plan,setPlan]=useState([]),
+  [budget,setBudget]=useState(null);
+
+  useEffect(()=>{
+    api("/api/destinations").then(d=>{
+
+      if(!d.destinations.length){
+        setErr("No destinations yet. Run: python manage.py ingest all");
+      }else{
+        setDests(d.destinations);
+
+        let saved=null;
+
+        try{
+          saved=localStorage.getItem("tripDest");
+        }catch(e){}
+
+        setDest(
+          d.destinations.find(x=>x.slug===saved)||d.destinations[0]
+        );
+      }
+
+    }).catch(e=>setErr("Can't reach the server: "+e.message));
+
+  },[]);
+
+
+  useEffect(()=>{
+    if(!dest)return;
+
+    let cancelled=false;
+    const scene=destinationScene(dest);
+    setGallery([]);
+    setGalleryLoading(true);
+
+    const params=new URLSearchParams({
+      action:"query",
+      generator:"search",
+      gsrsearch:scene.query,
+      gsrnamespace:"6",
+      gsrlimit:"12",
+      prop:"imageinfo",
+      iiprop:"url",
+      iiurlwidth:"1200",
+      format:"json",
+      origin:"*"
+    });
+
+    fetch("https://commons.wikimedia.org/w/api.php?"+params.toString())
+      .then(r=>{
+        if(!r.ok)throw new Error("Photo search unavailable");
+        return r.json();
+      })
+      .then(data=>{
+        const photos=Object.values(data.query?.pages||{})
+          .filter(p=>p.imageinfo?.[0]?.thumburl)
+          .map(p=>p.imageinfo[0].thumburl)
+          .slice(0,3);
+        if(!cancelled)setGallery(photos);
+      })
+      .catch(()=>{
+        if(!cancelled)setGallery([]);
+      })
+      .finally(()=>{
+        if(!cancelled)setGalleryLoading(false);
+      });
+
+    return()=>{cancelled=true;};
+  },[dest]);
+
+  useEffect(()=>{
+
+    if(!dest)return;
+
+    const t=setTimeout(()=>{
+
+      const p=new URLSearchParams({
+        destination:dest.slug
+      });
+
+      if(filters.q)p.set("q",filters.q);
+
+      if(filters.cats.length)p.set("category",filters.cats.join(","));
+
+      if(filters.gem!=="all")p.set("gem",filters.gem);
+
+      if(origin){
+        p.set("lat",origin.lat);
+        p.set("lng",origin.lng);
+      }
+
+      api("/api/places?"+p)
+        .then(d=>{
+          setPlaces(d.places);
+          setErr("");
+        })
+        .catch(e=>setErr("Couldn't load places: "+e.message));
+
+    },250);
+
+    return()=>clearTimeout(t);
+
+  },[dest,filters,origin]);
+
+  useEffect(()=>{
+    try{
+      localStorage.setItem("trip",JSON.stringify(trip));
+    }catch(e){}
+  },[trip]);
+
+  useEffect(()=>{
+    try{
+      if(dest)localStorage.setItem("tripDest",dest.slug);
+    }catch(e){}
+  },[dest]);
+
+  const pick=d=>{
+
+    if(!dest||d.slug===dest.slug)return;
+
+    if(trip.length&&!window.confirm("Switching destination clears your current trip. Continue?"))return;
+
+    setTrip([]);
+    setPlan([]);
+    setSel(null);
+    setFilters({
+      q:"",
+      cats:[],
+      gem:"all"
+    });
+    setDest(d);
+  };
+
+  useEffect(()=>{
+
+    if(!dest)return;
+
+    if(!trip.length){
+      setPlan([]);
+      return;
+    }
+
+    const t=setTimeout(()=>
+      api("/api/itinerary",{
+        destination:dest.slug,
+        place_ids:trip.map(p=>p.id),
+        days
+      })
+      .then(d=>setPlan(d.days))
+      .catch(e=>setErr("Couldn't build the plan: "+e.message)),
+      300
+    );
+
+    return()=>clearTimeout(t);
+
+  },[dest,trip,days]);
+
+  useEffect(()=>{
+
+    if(!dest)return;
+
+    const t=setTimeout(()=>
+      api("/api/budget",{
+        destination:dest.slug,
+        days,
+        travelers,
+        level,
+        total_budget:total||null
+      })
+      .then(setBudget)
+      .catch(e=>setErr(e.message)),
+      250
+    );
+
+    return()=>clearTimeout(t);
+
+  },[dest,days,travelers,level,total]);
+
+  const toggle=p=>setTrip(t=>
+    t.some(x=>x.id===p.id)?
+      t.filter(x=>x.id!==p.id):
+      [...t,p]
+  );
+
+  const mapPlaces=tab==="trip"&&trip.length?trip:places;
+
+  const common={
+    dest,
+    trip,
+    toggle,
+    setSel
+  };
+
+  return <div className="app">
+
+    <aside className="side">
+
+      
+
+<div className="head">
+
+  <div className="brand-row">
+    <div className="brand-logo">W</div>
+    <div>
+      <div className="brand-name">WANDER INDIA</div>
+      <div className="brand-caption">Discover beyond the ordinary</div>
+    </div>
+    <span className="brand-tag">TRAVEL • EXPLORE • EXPERIENCE</span>
+  </div>
+
+  <section className="destination-hero">
+    <div className="destination-copy">
+      <span className="destination-eyebrow">YOUR NEXT ADVENTURE STARTS HERE</span>
+      <h1>{dest?dest.name:"Explore India"}</h1>
+      <p>
+        {dest?destinationScene(dest).description:
+          "Find places beyond the postcards and discover experiences worth remembering."}
+      </p>
+      <div className="destination-meta">
+        <span>✦ {dest?dest.count:0} places to discover</span>
+        <span>TRAVEL • EXPLORE • EXPERIENCE</span>
+      </div>
+    </div>
+
+    <div className="destination-gallery" aria-label="Destination photo gallery">
+      {gallery.length>0 ? <>
+        <img className="gallery-main" src={gallery[0]}
+          alt={(dest?dest.name:"India")+" destination view"} />
+        <img className="gallery-small gallery-top" src={gallery[1]||gallery[0]}
+          alt={(dest?dest.name:"India")+" travel view"} />
+        <img className="gallery-small gallery-bottom" src={gallery[2]||gallery[1]||gallery[0]}
+          alt={(dest?dest.name:"India")+" local attraction"} />
+      </> : <>
+        <div className="gallery-placeholder gallery-main">
+          <span>{galleryLoading?"Finding destination photos…":(dest?dest.name:"India")}</span>
+        </div>
+        <div className="gallery-placeholder gallery-small gallery-top">Discover</div>
+        <div className="gallery-placeholder gallery-small gallery-bottom">Explore</div>
+      </>}
+    </div>
+  </section>
+
+  <BestTimeCard dest={dest}/>
+
+  <div className="destination-heading">
+    <span>CHOOSE YOUR NEXT EXPERIENCE</span>
+    <span>Explore your way</span>
+  </div>
+
+<div className="destination-panels">
+  {[
+    ["traditional","🛕","Traditional","Culture, heritage & history"],
+    ["leisure","🏖️","Leisure","Nature, relaxation & adventure"]
+  ].map(([g,icon,label,description])=>{
+
+    const list=dests.filter(x=>x.style===g);
+
+    return list.length ? (
+      <div key={g} className="destination-panel">
+
+        <div className="destination-panel-head">
+          <div className="destination-icon">{icon}</div>
+
+          <div>
+            <div className="destination-label">{label}</div>
+            <div className="destination-description">
+              {description}
+            </div>
+          </div>
+
+          <span className="destination-total">
+            {list.length} destinations
+          </span>
+        </div>
+
+        <div className="destination-options">
+          {list.map(x=>
+            <button
+              key={x.slug}
+              className={"destination-option"+(
+                dest && dest.slug===x.slug ? " selected" : ""
+              )}
+              onClick={()=>pick(x)}
+            >
+              {x.name}
+              {dest && dest.slug===x.slug && <span>✓</span>}
+            </button>
+          )}
+        </div>
+
+      </div>
+    ) : null;
+  })}
+
+
+</div>
+
+</div> {/* Closing head */}
+
+<div className="tabs" role="tablist">
+        {[
+          ["discover","Discover"],
+          ["foryou","For you"],
+          ["trip","My trip ("+trip.length+")"]
+        ].map(([k,l])=>
+          <button key={k}
+            role="tab"
+            aria-selected={tab===k}
+            className={tab===k?"on":""}
+            onClick={()=>setTab(k)}>
+            {l}
+          </button>
+        )}
+
+      </div>
+
+      <div className="body">
+
+        {err&&<div className="err" role="alert">{err}</div>}
+
+        {tab==="discover"&&
+          <Discover
+            {...common}
+            places={places}
+            filters={filters}
+            setFilters={setFilters}
+            origin={origin}
+            setOrigin={setOrigin}
+            sel={sel}
+          />
+        }
+
+        {tab==="foryou"&&<>
+          {sel&&
+            <Detail p={sel}
+              onClose={()=>setSel(null)}
+              inTrip={trip.some(t=>t.id===sel.id)}
+              toggle={toggle}
+              origin={origin}/>
+          }
+
+          {dest&&
+            <ForYou
+              {...common}
+              origin={origin}
+              prefs={prefs}
+              setPrefs={setPrefs}
+              level={level}
+              setLevel={setLevel}
+              days={days}
+              setErr={setErr}
+              setTab={setTab}
+              setTrip={setTrip}
+            />
+          }
+        </>}
+
+        {tab==="trip"&&<>
+          {sel&&
+            <Detail p={sel}
+              onClose={()=>setSel(null)}
+              inTrip={trip.some(t=>t.id===sel.id)}
+              toggle={toggle}
+              origin={origin}/>
+          }
+
+          <Trip
+            {...common}
+            plan={plan}
+            days={days}
+            setDays={setDays}
+            travelers={travelers}
+            setTravelers={setTravelers}
+            level={level}
+            setLevel={setLevel}
+            total={total}
+            setTotal={setTotal}
+            budget={budget}
+            clear={()=>setTrip([])}
+          />
+        </>}
+
+        <p className="mute" style={{marginTop:24}}>
+          Data: OpenStreetMap, Wikidata, Wikipedia, Wikimedia Commons.
+          Hidden gems are estimated from how little a place is documented online.
+        </p>
+
+      </div>
+    </aside>
+  </div>;
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+
+</script>
+{% endverbatim %}
+
+</body>
+</html>

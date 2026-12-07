@@ -30,6 +30,7 @@ class Place(models.Model):
     opening_hours = models.CharField(max_length=255, blank=True)
     website = models.URLField(max_length=500, blank=True)
     description = models.TextField(blank=True)
+    historical_info = models.TextField(blank=True, default="")
     image_url = models.URLField(max_length=700, blank=True)
     gallery_images = models.JSONField(default=list, blank=True)
     wikidata = models.CharField(max_length=20, blank=True)
