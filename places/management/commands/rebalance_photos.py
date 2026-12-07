@@ -9,18 +9,26 @@ COMMONS_API = "https://commons.wikimedia.org/w/api.php"
 HEADERS = {"User-Agent": "WanderIndiaPhotoTool/1.0"}
 
 CATEGORY_QUERIES = {
-    "ghat": ["river ghat riverfront", "riverfront boats steps", "riverside architecture"],
-    "restaurant": ["Indian vegetarian restaurant food thali", "Indian restaurant dining food", "Indian thali cuisine"],
-    "cafe": ["Indian cafe coffee interior", "coffee shop cafe India", "cafe desserts India", "India coffee house cafe", "Jaipur cafe restaurant interior", "Indian bakery cafe"],
-    "street_food": ["Indian street food chaat", "Indian snacks street food", "Indian street food dishes"],
-    "temple": ["Hindu temple architecture", "historic temple architecture", "Indian temple"],
-    "heritage": ["heritage architecture historic buildings", "old city architecture", "historic Indian buildings"],
-    "fort": ["fort palace architecture", "Indian heritage fort architecture"],
-    "viewpoint": ["Jaipur city panoramic view", "Rajasthan hill viewpoint", "India scenic viewpoint", "Jaipur landscape aerial"],
-    "waterfall": ["waterfall", "India waterfall", "water cascade nature", "Rajasthan waterfall"],
-    "nature": ["Jaipur garden landscape", "Rajasthan nature landscape", "India park garden"],
-    "market": ["market bazaar shopping street", "traditional street market", "Indian bazaar", "Jaipur bazaar market", "Rajasthan traditional market", "India shopping street"],
-    "attraction": ["tourism landmarks", "tourist attractions architecture", "city landmarks"],
+    'ghat': ['river ghat riverfront', 'riverfront boats steps', 'riverside architecture'],
+    'restaurant': ['Goa restaurant food', 'Goan seafood restaurant', 'Goan cuisine traditional food', 'Goa vegetarian restaurant', 'Indian restaurant interior dining', 'Indian restaurant food photography', 'Indian curry rice thali', 'Indian traditional cuisine dishes', 'Indian vegetarian restaurant food thali', 'Indian restaurant dining food', 'Indian thali cuisine', 'Indian buffet restaurant food', 'Indian street side restaurant food', 'Indian food platter', 'Indian meal plate cuisine', 'Goan fish curry traditional food', 'Indian curry dishes photography', 'Indian dining table food'],
+    'cafe': ['Goa cafe interior', 'Goa beach shack cafe', 'Goa coffee shop', 'cafe coffee interior', 'coffee shop cafe', 'cafe desserts', 'Indian bakery cafe'],
+    'street_food': ['Goan street food', 'Goa local food market', 'Goan snacks traditional food', 'Indian street food chaat', 'Indian snacks street food', 'Indian street food dishes'],
+    'temple': ['Hindu temple architecture', 'historic temple architecture', 'Indian temple'],
+    'heritage': ['heritage architecture historic buildings', 'traditional local houses', 'historic Indian buildings'],
+    'fort': ['fort palace architecture', 'Indian heritage fort architecture'],
+    'viewpoint': ['mountain panoramic view', 'hill viewpoint', 'India scenic viewpoint', 'valley aerial view'],
+    'waterfall': ['waterfall', 'India waterfall', 'water cascade nature'],
+    'nature': ['mountain nature landscape', 'India park garden', 'scenic natural landscape'],
+    'market': ['market bazaar shopping street', 'traditional street market', 'Indian bazaar', 'India shopping street'],
+    'attraction': ['tourism landmarks', 'tourist attractions architecture', 'city landmarks'],
+    'beach': ['beach coastline', 'tropical beach sea shore', 'Goa beach seaside', 'Goa coastline aerial', 'Palolem beach Goa', 'Baga beach Goa', 'Agonda beach Goa'],
+    'church': ['Goa church Portuguese architecture', 'Old Goa Basilica Bom Jesus', 'Goa white church'],
+    'heritage': ['Goa Portuguese heritage houses', 'Goa Latin Quarter Fontainhas', 'Goa colonial architecture'],
+    'fort': ['Goa Aguada Fort', 'Goa Chapora Fort', 'Goa historic fort'],
+    'market': ['Goa Anjuna flea market', 'Goa Mapusa market', 'Goa local bazaar'],
+    'nature': ['Goa spice plantation', 'Goa tropical forest', 'Goa wildlife sanctuary'],
+    'waterfall': ['Dudhsagar waterfall Goa', 'Goa waterfall nature'],
+    'viewpoint': ['Goa scenic viewpoint', 'Goa coastline viewpoint', 'Goa sunset view'],
 }
 
 UNWANTED = re.compile(
@@ -29,7 +37,7 @@ UNWANTED = re.compile(
 )
 
 
-def fetch_query(query, max_pages=2):
+def fetch_query(query, max_pages=5):
     photos = []
     seen = set()
     continuation = {}

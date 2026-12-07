@@ -32,7 +32,7 @@ class Command(BaseCommand):
         if not isinstance(rows, list):
             raise CommandError("Export must contain a JSON list.")
 
-        allowed = {"jaipur", "amritsar", "varanasi"}
+        allowed = {"goa", "manali"}
         prepared = []
         seen = set()
 
